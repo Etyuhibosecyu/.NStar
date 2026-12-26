@@ -2,9 +2,12 @@
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<Nullable>enable</Nullable>
+		<DebugType>portable</DebugType>
+		<WarningLevel>8</WarningLevel>
 	</PropertyGroup>
 	<ItemGroup>
-	  <PackageReference Include="McNeight.MathM" Version="1.0.0" />
+		<InternalsVisibleTo Include="RedStarMath.Complex" />
+		<PackageReference Include="McNeight.MathM" Version="1.0.0" />
 		<ProjectReference Include="..\NStar.Mpir\NStar.Mpir.csproj" />
 	</ItemGroup>
 </Project>

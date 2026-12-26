@@ -238,9 +238,9 @@ public class ListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			var array = RedStarLinq.FillArray(random.Next(0, 14), x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var array = RedStarSoftLinq.FillArray(random.Next(0, 14), x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var a = array.ToList();
-			var b = RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b = RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var b2 = (string[])b.Clone();
 			var c = (string[])b.Clone();
 			var c2 = (string[])b.Clone();
@@ -252,7 +252,7 @@ public class ListTests
 			Assert.IsTrue(E.SequenceEqual(array, a));
 			Assert.IsTrue(E.SequenceEqual(b2, b));
 			Assert.IsTrue(E.SequenceEqual(c2, c));
-			var b3 = (Array)RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b3 = (Array)RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			b2 = (string[])b3.Clone();
 			var c3 = (Array)b3.Clone();
 			c2 = (string[])b3.Clone();
@@ -1034,7 +1034,7 @@ public class ListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 1001), _ => random.Next());
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 1001), _ => random.Next());
 			var a = arr.ToList();
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
@@ -1092,8 +1092,8 @@ public class ListTests
 		List<int> a = default!;
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 101), _ => random.Next());
-			a = RedStarLinq.ToList(arr);
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 101), _ => random.Next());
+			a = RedStarSoftLinq.ToList(arr);
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
@@ -1116,8 +1116,8 @@ public class ListTests
 		List<int> a = default!;
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 101), _ => random.Next());
-			a = RedStarLinq.ToList(arr);
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 101), _ => random.Next());
+			a = RedStarSoftLinq.ToList(arr);
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));

@@ -219,12 +219,12 @@ public class BigBitList : BigList<bool, BigBitList, BitList>
 	}
 
 	public BigBitList(MpzT capacity, uint[] values, int subbranchesBitLength = -1, int leafSizeBitLength = -1)
-		: this(RedStarLinqMath.Max(capacity, values.Length * BitsPerInt), values.AsSpan(),
+		: this(RedStarSoftLinqMath.Max(capacity, values.Length * BitsPerInt), values.AsSpan(),
 		subbranchesBitLength, leafSizeBitLength)
 	{ }
 
 	public BigBitList(MpzT capacity, ReadOnlySpan<uint> values, int subbranchesBitLength = -1,
-		int leafSizeBitLength = -1) : this(RedStarLinqMath.Max(capacity, values.Length * BitsPerInt),
+		int leafSizeBitLength = -1) : this(RedStarSoftLinqMath.Max(capacity, values.Length * BitsPerInt),
 		subbranchesBitLength, leafSizeBitLength)
 	{
 		using CustomBigList<uint> list = new(values);

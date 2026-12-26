@@ -428,7 +428,6 @@ public abstract class BaseIndexable<T> : IReadOnlyList<T>, IDisposable
 	public virtual bool Equals(IEnumerable<T>? collection, int index, bool toEnd = false) =>
 		EqualsInternal(collection, index, toEnd);
 
-	/// <inheritdoc/>
 	public override bool Equals(object? obj) => ReferenceEquals(this, obj) || obj switch
 	{
 		null => false,
@@ -687,7 +686,6 @@ public abstract class BaseIndexable<T> : IReadOnlyList<T>, IDisposable
 
 	private Enumerator GetEnumeratorInternal() => new(this);
 
-	/// <inheritdoc/>
 	public override int GetHashCode()
 	{
 		var hash = 486187739;
@@ -885,10 +883,10 @@ public abstract class BaseIndexable<T> : IReadOnlyList<T>, IDisposable
 		else if (collection is G.IList<T> list2)
 			list = list2.GetSlice();
 		else
-			list = RedStarLinq.ToList(collection);
+			list = RedStarSoftLinq.ToList(collection);
 		var m = collectionLength = list.Count;
-		var suffshift = RedStarLinq.FillArray(m, m + 1);
-		var z = RedStarLinq.FillArray(0, m);
+		var suffshift = RedStarSoftLinq.FillArray(m, m + 1);
+		var z = RedStarSoftLinq.FillArray(0, m);
 		for (int j = 1, maxZidx = 0, maxZ = 0; j < m; ++j)
 		{
 			if (j <= maxZ)
@@ -1879,7 +1877,7 @@ public abstract class BaseIndexable<T, TCertain> : BaseIndexable<T>, IEquatable<
 /// Представляет базовый абстрактный класс для всех коллекций в фреймворке .NStar,
 /// которые могут быть проиндексированы и изменены.
 /// Сюда относятся все <see cref="BaseIndexable{T, TCertain}"/>, кроме некоторых технических типов, возвращаемых
-/// некоторыми RedStarLinq-экстентами: разнообразные списки, буферы, срез, строка и прочие.
+/// некоторыми RedStarSoftLinq-экстентами: разнообразные списки, буферы, срез, строка и прочие.
 /// Тем не менее, в некоторых коллекциях, технически относимых сюда (например, ParallelHashSet&lt;T&gt;),
 /// на индексацию лучше забить, так как она не имеет практического смысла.
 /// </summary>

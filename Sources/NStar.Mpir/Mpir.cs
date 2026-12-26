@@ -33,7 +33,11 @@ public static partial class Mpir
 	// making sure it's initialized before it's used in that file.
 	// So, regardless of whether the CLR initializes the static fields of
 	// mpir.cs or xmpir.cs first, <hxmpir> should always be initialized first.
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning disable S1144
 	private static readonly nint dummy = InitializeHxmpir();
+#pragma warning restore S1144
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 
 	private static nint InitializeHxmpir()
 	{
@@ -159,7 +163,7 @@ public static partial class Mpir
 		var negative = MpzCmpSi(op, 0) < 0;
 		if (negative)
 			op += One << (op.BitLength + 7) / 8 * 8;
-		var bufSize = (int)Math.Min(MpzSizeinbase(op, 256), 2147483647);
+		var bufSize = (int)Min(MpzSizeinbase(op, 256), 2147483647);
 		var destBuf = new byte[bufSize];
 		fixed (void* destPtr = destBuf)
 		{

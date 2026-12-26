@@ -284,7 +284,7 @@ public unsafe class BitList : BaseList<bool, BitList>
 		}
 		else
 		{
-			var toArray = RedStarLinq.ToArray(ints);
+			var toArray = RedStarSoftLinq.ToArray(ints);
 			_items = GC.AllocateUninitializedArray<uint>(toArray.Length);
 			fixed (int* ptr = toArray)
 			fixed (uint* itemsPtr = _items)
@@ -307,7 +307,7 @@ public unsafe class BitList : BaseList<bool, BitList>
 		}
 		else
 		{
-			var toArray = RedStarLinq.ToArray(uints);
+			var toArray = RedStarSoftLinq.ToArray(uints);
 			_items = GC.AllocateUninitializedArray<uint>(toArray.Length);
 			fixed (uint* ptr = toArray)
 			fixed (uint* itemsPtr = _items)
@@ -316,7 +316,6 @@ public unsafe class BitList : BaseList<bool, BitList>
 		}
 	}
 
-	/// <inheritdoc/>
 	public override int Capacity
 	{
 		get => (_items?.Length ?? 0) * BitsPerInt;
@@ -639,7 +638,6 @@ public unsafe class BitList : BaseList<bool, BitList>
 		Changed();
 	}
 
-	/// <inheritdoc/>
 	public override bool Equals(object? obj)
 	{
 		if (obj is null)
@@ -790,7 +788,6 @@ public unsafe class BitList : BaseList<bool, BitList>
 		return _size == length * BitsPerByte;
 	}
 
-	/// <inheritdoc/>
 	public override int GetHashCode()
 	{
 		if (_items is null || _items.Length < 3)

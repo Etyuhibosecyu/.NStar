@@ -42,16 +42,15 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	}
 
 	/// <summary>Initializes a new MpuT to string s, parsed as an integer in the specified base.</summary>
-	public MpuT(string? s, uint @base)
+	public MpuT(ReadOnlySpan<char> s, uint @base)
 	{
-		var s2 = s ?? "0";
-		if (s2.Contains('-'))
+		if (s.Contains('-'))
 			throw new ArgumentException(NoNegativeNumbers, nameof(s));
-		val = Mpir.MpuInitSetStr(s2, @base);
+		val = Mpir.MpuInitSetStr(s, @base);
 	}
 
 	/// <summary>Initializes a new MpuT to string s, parsed as an integer in base 10.</summary>
-	public MpuT(string? s) : this(s, DefaultStringBase) { }
+	public MpuT(ReadOnlySpan<char> s) : this(s, DefaultStringBase) { }
 	/// <summary>Initializes a new MpuT to the BigInteger op.</summary>
 	public MpuT(BigInteger op) : this(op < 0
 		? throw new ArgumentException(NoNegativeNumbers, nameof(op)) : op.ToByteArray(), -1) { }
@@ -246,6 +245,9 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 		_ => throw new ArgumentException("Cannot compare to " + obj.GetType()),
 	};
 
+	public int CompareTo(byte other) => Mpir.MpzCmpUi(this, other);
+	public int CompareTo(short other) => Mpir.MpzCmpSi(this, other);
+	public int CompareTo(ushort other) => Mpir.MpzCmpUi(this, other);
 	public int CompareTo(int other) => Mpir.MpuCmpSi(this, other);
 	public int CompareTo(uint other) => Mpir.MpuCmpUi(this, other);
 
@@ -267,7 +269,17 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	public int CompareTo(float other) => Mpir.MpuCmpD(this, (double)other);
 	public int CompareTo(double other) => Mpir.MpuCmpD(this, other);
-	public int CompareTo(decimal other) => Mpir.MpuCmpD(this, (double)other);
+
+	public int CompareTo(decimal other)
+	{
+		if (other < 0)
+			return 1;
+		var comp = Mpir.MpzCmp(this, Parse(Truncate(other).ToString()));
+		if (comp == 0 && other != Truncate(other))
+			return -1;
+		return comp;
+	}
+
 	public int CompareTo(MpzT? other) => Mpir.MpzCmp(Unsafe.As<MpzT>(this), other);
 	public int CompareTo(MpuT? other) => Mpir.MpuCmp(this, other);
 
@@ -310,6 +322,7 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 		}
 		catch (Exception) when (!disposing)
 		{
+			// Don't dispose, do nothing
 		}
 		val = 0;
 	}
@@ -373,20 +386,16 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	public MpuT DivideMod(MpuT x, MpuT mod) => this * x.InvertMod(mod) % mod;
 
+	public bool Equals(byte other) => CompareTo(other) == 0;
+	public bool Equals(short other) => CompareTo(other) == 0;
+	public bool Equals(ushort other) => CompareTo(other) == 0;
 	public bool Equals(int other) => CompareTo(other) == 0;
-
 	public bool Equals(uint other) => CompareTo(other) == 0;
-
 	public bool Equals(long other) => CompareTo(other) == 0;
-
 	public bool Equals(ulong other) => CompareTo(other) == 0;
-
 	public bool Equals(double other) => CompareTo(other) == 0;
-
 	public bool Equals(decimal other) => CompareTo(other) == 0;
-
 	public bool Equals(MpzT? other) => Compare(this, other) == 0;
-
 	public bool Equals(MpuT? other) => Compare(this, other) == 0;
 
 	public override bool Equals(object? obj) => obj switch
@@ -405,6 +414,7 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 		byte y => this == y,
 		sbyte sy => this == sy,
 		IConvertible ic => ic.Equals(this),
+		IMpzTEquatable iz => iz.Equals(this),
 		_ => false
 	};
 
@@ -830,14 +840,14 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	public MpuT Or(MpuT x) => this | x;
 	/// <inheritdoc cref="Parse(ReadOnlySpan{char}, IFormatProvider?)"/>
-	public static MpuT Parse(ReadOnlySpan<char> s) => Parse(s.ToString());
-	public static MpuT Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s.ToString(), provider);
+	public static MpuT Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.Integer, null);
+	public static MpuT Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s, NumberStyles.Integer, provider);
 	public static MpuT Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		Parse(s.ToString(), style, provider);
+		new(s);
 	/// <inheritdoc cref="Parse(string, IFormatProvider?)"/>
-	public static MpuT Parse(string s) => new(s);
-	public static MpuT Parse(string s, IFormatProvider? provider) => new(s);
-	public static MpuT Parse(string s, NumberStyles style, IFormatProvider? provider) => new(s);
+	public static MpuT Parse(string s) => Parse(s.AsSpan(), NumberStyles.Integer, null);
+	public static MpuT Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.Integer, provider);
+	public static MpuT Parse(string s, NumberStyles style, IFormatProvider? provider) => Parse(s.AsSpan(), style, provider);
 	public int PopCount() => (int)Mpir.MpuPopcount(this);
 	public static MpuT PopCount(MpuT value) => (MpuT)value.PopCount();
 
@@ -901,7 +911,7 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	public static MpuT PowerOf5(int exponent)
 	{
-		if ((int)Math.Ceiling(exponent * Math.Log2(10)) > 99658)
+		if ((int)Ceiling(exponent * Math.Log2(10)) > 99658)
 			return five.Power(exponent);
 		if (PowersOfFive.TryGetValue(exponent, out var power))
 			return power;
@@ -915,7 +925,7 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	public static MpuT PowerOf10(int exponent)
 	{
-		if ((int)Math.Ceiling(exponent * Math.Log2(10)) > 99658)
+		if ((int)Ceiling(exponent * Math.Log2(10)) > 99658)
 			return ten.Power(exponent);
 		if (PowersOfTen.TryGetValue(exponent, out var power))
 			return power;
@@ -1261,7 +1271,7 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 				long li => (MpuT)li,
 				ulong uli => uli,
 				float f => (MpuT)(MathF.Ceiling(MathF.Abs(f)) * MathF.Sign(f)),
-				double d => (MpuT)(Math.Ceiling(Math.Abs(d)) * Math.Sign(d)),
+				double d => (MpuT)(Ceiling(Math.Abs(d)) * Math.Sign(d)),
 				string s => new(s),
 				_ => throw new InvalidCastException("Поддерживаются следующие типы: " + nameof(MpuT)
 				+ ", byte, sbyte, short, ushort, int, uint, long, ulong, float, double, string."),
@@ -1316,31 +1326,31 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 
 	/// <inheritdoc cref="TryParse(ReadOnlySpan{char}, IFormatProvider?, out MpuT)"/>
 	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out MpuT result) =>
-		TryParse(s.ToString(), out result);
-	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpuT result) => TryParse(s.ToString(), out result);
+		TryParse(s, NumberStyles.Integer, null, out result);
 	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out MpuT result) =>
-		TryParse(s.ToString(), out result);
-
-	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out MpuT)"/>
-	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out MpuT result)
+		TryParse(s, NumberStyles.Integer, provider, out result);
+	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
+		[MaybeNullWhen(false)] out MpuT result)
 	{
 		try
 		{
-			result = Parse(s ?? "");
+			result = Parse(s, style, provider);
 			return true;
 		}
-		catch
+		catch (FormatException)
 		{
 			result = default;
 			return false;
 		}
 	}
 
+	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out MpuT)"/>
+	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out MpuT result) =>
+		TryParse(s.AsSpan(), NumberStyles.Integer, null, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpuT result) => TryParse(s, out result);
+		[MaybeNullWhen(false)] out MpuT result) => TryParse(s.AsSpan(), NumberStyles.Integer, provider, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpuT result) => TryParse(s, out result);
+		[MaybeNullWhen(false)] out MpuT result) => TryParse(s.AsSpan(), NumberStyles.Integer, provider, out result);
 
 	public static bool TryReadBigEndian(ReadOnlySpan<byte> source, bool isUnsigned, out MpuT value)
 	{
@@ -1966,6 +1976,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	}
 
 	public static bool operator ==(MpuT? x, MpuT? y) => (x ?? Zero).CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(byte x, MpuT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(MpuT x, byte y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(short x, MpuT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(MpuT x, short y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(ushort x, MpuT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpuT, MpuT)"/>
+	public static bool operator ==(MpuT x, ushort y) => x.CompareTo(y) == 0;
 	public static bool operator ==(int x, MpuT y) => y.CompareTo(x) == 0;
 	public static bool operator ==(MpuT x, int y) => x.CompareTo(y) == 0;
 	public static bool operator ==(uint x, MpuT y) => y.CompareTo(x) == 0;
@@ -1985,6 +2007,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	public static bool operator ==(decimal x, MpuT y) => y.CompareTo(x) == 0;
 	public static bool operator ==(MpuT x, decimal y) => x.CompareTo(y) == 0;
 	public static bool operator !=(MpuT? x, MpuT? y) => (x ?? Zero).CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(byte x, MpuT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(MpuT x, byte y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(short x, MpuT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(MpuT x, short y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(ushort x, MpuT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpuT, MpuT)"/>
+	public static bool operator !=(MpuT x, ushort y) => x.CompareTo(y) != 0;
 	public static bool operator !=(int x, MpuT y) => y.CompareTo(x) != 0;
 	public static bool operator !=(MpuT x, int y) => x.CompareTo(y) != 0;
 	public static bool operator !=(uint x, MpuT y) => y.CompareTo(x) != 0;
@@ -2004,6 +2038,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	public static bool operator !=(decimal x, MpuT y) => y.CompareTo(x) != 0;
 	public static bool operator !=(MpuT x, decimal y) => x.CompareTo(y) != 0;
 	public static bool operator >=(MpuT x, MpuT y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(byte x, MpuT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(MpuT x, byte y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(short x, MpuT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(MpuT x, short y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(ushort x, MpuT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpuT, MpuT)"/>
+	public static bool operator >=(MpuT x, ushort y) => x.CompareTo(y) >= 0;
 	public static bool operator >=(int x, MpuT y) => y.CompareTo(x) <= 0;
 	public static bool operator >=(MpuT x, int y) => x.CompareTo(y) >= 0;
 	public static bool operator >=(uint x, MpuT y) => y.CompareTo(x) <= 0;
@@ -2023,6 +2069,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	public static bool operator >=(decimal x, MpuT y) => y.CompareTo(x) <= 0;
 	public static bool operator >=(MpuT x, decimal y) => x.CompareTo(y) >= 0;
 	public static bool operator <=(MpuT x, MpuT y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(byte x, MpuT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(MpuT x, byte y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(short x, MpuT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(MpuT x, short y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(ushort x, MpuT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpuT, MpuT)"/>
+	public static bool operator <=(MpuT x, ushort y) => x.CompareTo(y) <= 0;
 	public static bool operator <=(int x, MpuT y) => y.CompareTo(x) >= 0;
 	public static bool operator <=(MpuT x, int y) => x.CompareTo(y) <= 0;
 	public static bool operator <=(uint x, MpuT y) => y.CompareTo(x) >= 0;
@@ -2039,6 +2097,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	public static bool operator <=(decimal x, MpuT y) => y.CompareTo(x) >= 0;
 	public static bool operator <=(MpuT x, decimal y) => x.CompareTo(y) <= 0;
 	public static bool operator >(MpuT x, MpuT y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(byte x, MpuT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(MpuT x, byte y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(short x, MpuT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(MpuT x, short y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(ushort x, MpuT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpuT, MpuT)"/>
+	public static bool operator >(MpuT x, ushort y) => x.CompareTo(y) > 0;
 	public static bool operator >(int x, MpuT y) => y.CompareTo(x) < 0;
 	public static bool operator >(MpuT x, int y) => x.CompareTo(y) > 0;
 	public static bool operator >(uint x, MpuT y) => y.CompareTo(x) < 0;
@@ -2058,6 +2128,18 @@ public sealed class MpuT : IBinaryInteger<MpuT>, ICloneable, IConvertible, IDisp
 	public static bool operator >(decimal x, MpuT y) => y.CompareTo(x) < 0;
 	public static bool operator >(MpuT x, decimal y) => x.CompareTo(y) > 0;
 	public static bool operator <(MpuT x, MpuT y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(byte x, MpuT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(MpuT x, byte y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(short x, MpuT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(MpuT x, short y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(ushort x, MpuT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpuT, MpuT)"/>
+	public static bool operator <(MpuT x, ushort y) => x.CompareTo(y) < 0;
 	public static bool operator <(int x, MpuT y) => y.CompareTo(x) > 0;
 	public static bool operator <(MpuT x, int y) => x.CompareTo(y) < 0;
 	public static bool operator <(uint x, MpuT y) => y.CompareTo(x) > 0;

@@ -9,8 +9,10 @@ using System.Threading.Tasks;
 
 namespace NStar.MathLib;
 
-public static class RedStarLinqMath
+public static class RedStarSoftLinqMath
 {
+	private const string MaxName = "максимум", MinName = "минимум", ProductName = "произведение";
+
 	public static decimal Max<T>(this G.IEnumerable<T> source, Func<T, int, decimal> function)
 	{
 		ArgumentNullException.ThrowIfNull(function);
@@ -25,7 +27,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Max(Math.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			decimal indicator = 0;
@@ -51,7 +53,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Max(Math.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			decimal indicator = 0;
@@ -97,7 +99,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Max(Math.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			double indicator = 0;
@@ -123,7 +125,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Max(Math.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			double indicator = 0;
@@ -169,7 +171,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Max(Math.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = 0;
@@ -195,7 +197,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Max(Math.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = 0;
@@ -241,7 +243,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Max(Math.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			uint indicator = 0;
@@ -267,7 +269,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Max(Math.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			uint indicator = 0;
@@ -313,7 +315,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Max(Math.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			long indicator = 0;
@@ -339,7 +341,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Max(Math.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			long indicator = 0;
@@ -385,7 +387,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => MpzT.Max(function(list2[0]), function(list2[1])),
 					3 => MpzT.Max(MpzT.Max(function(list2[0]), function(list2[1])), function(list2[2])),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -411,7 +413,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => MpzT.Max(function(list3[0]), function(list3[1])),
 					3 => MpzT.Max(MpzT.Max(function(list3[0]), function(list3[1])), function(list3[2])),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -457,7 +459,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => MpzT.Max(function(list2[0], 0), function(list2[1], 1)),
 					3 => MpzT.Max(MpzT.Max(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -483,7 +485,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => MpzT.Max(function(list3[0], 0), function(list3[1], 1)),
 					3 => MpzT.Max(MpzT.Max(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -528,7 +530,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => MpzT.Max(list[0], list[1]),
 					3 => MpzT.Max(MpzT.Max(list[0], list[1]), list[2]),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -553,7 +555,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => MpzT.Max(array[0], array[1]),
 					3 => MpzT.Max(MpzT.Max(array[0], array[1]), array[2]),
-					_ => ZZZInvalidOperation(source, array.Length, "максимум")
+					_ => ZZZInvalidOperation(source, array.Length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -579,7 +581,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => MpzT.Max(list2[0], list2[1]),
 					3 => MpzT.Max(MpzT.Max(list2[0], list2[1]), list2[2]),
-					_ => ZZZInvalidOperation(source, length, "максимум")
+					_ => ZZZInvalidOperation(source, length, MaxName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -635,6 +637,10 @@ public static class RedStarLinqMath
 
 	public static double Mean<T>(this G.IEnumerable<T> source, Func<T, int, MpzT> function) => MeanInternal<T, MpzT, MpzT, double>(source, function);
 
+	public static TNumber Mean<T, TNumber>(this G.IEnumerable<T> source, Func<T, TNumber> function) where TNumber : INumber<TNumber> => MeanInternal<T, TNumber, TNumber, TNumber>(source, function);
+
+	public static TNumber Mean<T, TNumber>(this G.IEnumerable<T> source, Func<T, int, TNumber> function) where TNumber : INumber<TNumber> => MeanInternal<T, TNumber, TNumber, TNumber>(source, function);
+
 	public static decimal Mean(this G.IEnumerable<decimal> source) => MeanInternal<decimal, decimal, decimal>(source);
 
 	public static double Mean(this G.IEnumerable<double> source) => MeanInternal<double, double, double>(source);
@@ -647,7 +653,13 @@ public static class RedStarLinqMath
 
 	public static double Mean(this G.IEnumerable<MpzT> source) => MeanInternal<MpzT, MpzT, double>(source);
 
+	public static TNumber Mean<TNumber>(this G.IEnumerable<TNumber> source) where TNumber : INumber<TNumber> => MeanInternal<TNumber, TNumber, TNumber>(source);
+
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning disable S2436
 	private static TResult MeanInternal<TSource, TFunction, TAccumulator, TResult>(G.IEnumerable<TSource> source, Func<TSource, TFunction> function) where TFunction : INumber<TFunction> where TAccumulator : INumber<TAccumulator> where TResult : INumber<TResult>
+#pragma warning restore S2436
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 	{
 		ArgumentNullException.ThrowIfNull(source);
 		ArgumentNullException.ThrowIfNull(function);
@@ -667,7 +679,11 @@ public static class RedStarLinqMath
 		return TResult.CreateChecked(sum) / TResult.CreateChecked(count);
 	}
 
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning disable S2436
 	private static TResult MeanInternal<TSource, TFunction, TAccumulator, TResult>(G.IEnumerable<TSource> source, Func<TSource, int, TFunction> function) where TFunction : INumber<TFunction> where TAccumulator : INumber<TAccumulator> where TResult : INumber<TResult>
+#pragma warning restore S2436
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 	{
 		ArgumentNullException.ThrowIfNull(source);
 		ArgumentNullException.ThrowIfNull(function);
@@ -710,15 +726,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -727,15 +737,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -744,15 +748,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -761,15 +759,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -778,15 +770,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -795,15 +781,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -812,15 +792,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -829,15 +803,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -846,15 +814,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -863,15 +825,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -880,15 +836,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -897,15 +847,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? 0 : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? 0 : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else
 			return CreateVar(source.ToList(function), out var col).Any() ? col.Sort()[(col.Length - 1) / 2] : 0;
 	}
@@ -927,11 +871,11 @@ public static class RedStarLinqMath
 		if (source is List<double> list)
 			return list.Length == 0 ? 0 : new List<double>(list).Sort()[(list.Length - 1) / 2];
 		else if (source is double[] array)
-			return (double)(array.Length == 0 ? 0 : new List<double>(array).Sort()[(array.Length - 1) / 2]);
+			return array.Length == 0 ? 0 : new List<double>(array).Sort()[(array.Length - 1) / 2];
 		else if (source is G.IList<double> list2)
-			return (double)(double)(list2.Count == 0 ? 0 : new List<double>(list2).Sort()[(list2.Count - 1) / 2]);
+			return list2.Count == 0 ? 0 : new List<double>(list2).Sort()[(list2.Count - 1) / 2];
 		else
-			return (double)(double)(CreateVar(new List<double>(source), out var col).Length == 0 ? 0 : col.Sort()[(col.Length - 1) / 2]);
+			return CreateVar(new List<double>(source), out var col).Length == 0 ? 0 : col.Sort()[(col.Length - 1) / 2];
 	}
 
 	public static int Median(this G.IEnumerable<int> source)
@@ -986,15 +930,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? default : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? default : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else if (source.TryGetLengthEasily(out var length))
 			return length == 0 ? default : source.ToList(function).Sort()[(length - 1) / 2];
 		else
@@ -1005,15 +943,9 @@ public static class RedStarLinqMath
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
-		{
-			var length = list2.Count;
 			return list2.Count == 0 ? default : list2.ToList(function).Sort()[(list2.Count - 1) / 2];
-		}
 		else if (source is G.IReadOnlyList<T> list3)
-		{
-			var length = list3.Count;
 			return list3.Count == 0 ? default : list3.ToList(function).Sort()[(list3.Count - 1) / 2];
-		}
 		else if (source.TryGetLengthEasily(out var length))
 			return length == 0 ? default : source.ToList(function).Sort()[(length - 1) / 2];
 		else
@@ -1048,7 +980,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Min(Math.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			decimal indicator = 0;
@@ -1074,7 +1006,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Min(Math.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			decimal indicator = 0;
@@ -1120,7 +1052,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Min(Math.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			double indicator = 0;
@@ -1146,7 +1078,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Min(Math.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			double indicator = 0;
@@ -1192,7 +1124,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Min(Math.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = 0;
@@ -1218,7 +1150,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Min(Math.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = 0;
@@ -1264,7 +1196,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Min(Math.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			uint indicator = 0;
@@ -1290,7 +1222,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Min(Math.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			uint indicator = 0;
@@ -1336,7 +1268,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => Math.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => Math.Min(Math.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			long indicator = 0;
@@ -1362,7 +1294,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => Math.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => Math.Min(Math.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			long indicator = 0;
@@ -1408,7 +1340,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => MpzT.Min(function(list2[0]), function(list2[1])),
 					3 => MpzT.Min(MpzT.Min(function(list2[0]), function(list2[1])), function(list2[2])),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1434,7 +1366,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => MpzT.Min(function(list3[0]), function(list3[1])),
 					3 => MpzT.Min(MpzT.Min(function(list3[0]), function(list3[1])), function(list3[2])),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1480,7 +1412,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => MpzT.Min(function(list2[0], 0), function(list2[1], 1)),
 					3 => MpzT.Min(MpzT.Min(function(list2[0], 0), function(list2[1], 1)), function(list2[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1506,7 +1438,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => MpzT.Min(function(list3[0], 0), function(list3[1], 1)),
 					3 => MpzT.Min(MpzT.Min(function(list3[0], 0), function(list3[1], 1)), function(list3[2], 2)),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1551,7 +1483,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => MpzT.Min(list[0], list[1]),
 					3 => MpzT.Min(MpzT.Min(list[0], list[1]), list[2]),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1576,7 +1508,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => MpzT.Min(array[0], array[1]),
 					3 => MpzT.Min(MpzT.Min(array[0], array[1]), array[2]),
-					_ => ZZZInvalidOperation(source, array.Length, "минимум")
+					_ => ZZZInvalidOperation(source, array.Length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1602,7 +1534,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => MpzT.Min(list2[0], list2[1]),
 					3 => MpzT.Min(MpzT.Min(list2[0], list2[1]), list2[2]),
-					_ => ZZZInvalidOperation(source, length, "минимум")
+					_ => ZZZInvalidOperation(source, length, MinName)
 				};
 			}
 			var indicator = MpzT.Zero;
@@ -1648,7 +1580,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -1667,7 +1599,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -1702,7 +1634,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -1724,7 +1656,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -1762,7 +1694,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -1781,7 +1713,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -1816,7 +1748,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -1838,7 +1770,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -1876,7 +1808,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -1895,7 +1827,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -1930,7 +1862,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -1952,7 +1884,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -1990,7 +1922,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -2009,7 +1941,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -2044,7 +1976,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -2066,7 +1998,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -2104,7 +2036,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -2123,7 +2055,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -2158,7 +2090,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -2180,7 +2112,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -2218,7 +2150,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0]),
 					2 => function(list2[0]) * function(list2[1]),
 					3 => function(list2[0]) * function(list2[1]) * function(list2[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			MpzT result = 1;
@@ -2237,7 +2169,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0]),
 					2 => function(list3[0]) * function(list3[1]),
 					3 => function(list3[0]) * function(list3[1]) * function(list3[2]),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			MpzT result = 1;
@@ -2272,7 +2204,7 @@ public static class RedStarLinqMath
 					1 => function(list2[0], 0),
 					2 => function(list2[0], 0) * function(list2[1], 1),
 					3 => function(list2[0], 0) * function(list2[1], 1) * function(list2[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			MpzT result = 1;
@@ -2294,7 +2226,7 @@ public static class RedStarLinqMath
 					1 => function(list3[0], 0),
 					2 => function(list3[0], 0) * function(list3[1], 1),
 					3 => function(list3[0], 0) * function(list3[1], 1) * function(list3[2], 2),
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			MpzT result = 1;
@@ -2342,6 +2274,10 @@ public static class RedStarLinqMath
 
 	public static MpzT Sum<T>(this G.IEnumerable<T> source, Func<T, int, MpzT> function) => SumInternal<T, MpzT, MpzT, MpzT>(source, function);
 
+	public static TNumber Sum<T, TNumber>(this G.IEnumerable<T> source, Func<T, TNumber> function) where TNumber : INumber<TNumber> => SumInternal<T, TNumber, TNumber, TNumber>(source, function);
+
+	public static TNumber Sum<T, TNumber>(this G.IEnumerable<T> source, Func<T, int, TNumber> function) where TNumber : INumber<TNumber> => SumInternal<T, TNumber, TNumber, TNumber>(source, function);
+
 	private static TResult SumInternal<TSource, TFunction, TAccumulator, TResult>(G.IEnumerable<TSource> source, Func<TSource, TFunction> function) where TFunction : INumber<TFunction> where TAccumulator : INumber<TAccumulator> where TResult : INumber<TResult>
 	{
 		ArgumentNullException.ThrowIfNull(source);
@@ -2361,6 +2297,20 @@ public static class RedStarLinqMath
 		}
 		return TResult.CreateTruncating(sum);
 	}
+
+	public static decimal Sum(this G.IEnumerable<decimal> source) => SumInternal<decimal, decimal, decimal>(source);
+
+	public static double Sum(this G.IEnumerable<double> source) => SumInternal<double, double, double>(source);
+
+	public static int Sum(this G.IEnumerable<int> source) => SumInternal<int, long, int>(source);
+
+	public static uint Sum(this G.IEnumerable<uint> source) => SumInternal<uint, ulong, uint>(source);
+
+	public static long Sum(this G.IEnumerable<long> source) => SumInternal<long, MpzT, long>(source);
+
+	public static MpzT Sum(this G.IEnumerable<MpzT> source) => SumInternal<MpzT, MpzT, MpzT>(source);
+
+	public static TNumber Sum<TNumber>(this G.IEnumerable<TNumber> source) where TNumber : INumber<TNumber> => SumInternal<TNumber, TNumber, TNumber>(source);
 
 	private static TResult SumInternal<TSource, TFunction, TAccumulator, TResult>(G.IEnumerable<TSource> source, Func<TSource, int, TFunction> function) where TFunction : INumber<TFunction> where TAccumulator : INumber<TAccumulator> where TResult : INumber<TResult>
 	{
@@ -2382,6 +2332,23 @@ public static class RedStarLinqMath
 		return TResult.CreateTruncating(sum);
 	}
 
+	private static TResult SumInternal<TSource, TAccumulator, TResult>(G.IEnumerable<TSource> source) where TSource : INumber<TSource> where TAccumulator : INumber<TAccumulator> where TResult : INumber<TResult>
+	{
+		ArgumentNullException.ThrowIfNull(source);
+		using var e = source.GetEnumerator();
+		if (!e.MoveNext())
+			return TResult.Zero;
+		var sum = TAccumulator.CreateChecked(e.Current);
+		while (e.MoveNext())
+		{
+			checked
+			{
+				sum += TAccumulator.CreateChecked(e.Current);
+			}
+		}
+		return TResult.CreateChecked(sum);
+	}
+
 	public static decimal Max<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
 	{
 		ArgumentNullException.ThrowIfNull(function);
@@ -2394,7 +2361,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Max(function(source[0]), function(source[1])),
 				3 => Math.Max(Math.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		decimal indicator = 0;
@@ -2422,7 +2389,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Max(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Max(Math.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		decimal indicator = 0;
@@ -2450,7 +2417,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Max(function(source[0]), function(source[1])),
 				3 => Math.Max(Math.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		double indicator = 0;
@@ -2478,7 +2445,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Max(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Max(Math.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		double indicator = 0;
@@ -2506,7 +2473,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Max(function(source[0]), function(source[1])),
 				3 => Math.Max(Math.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		var indicator = 0;
@@ -2534,7 +2501,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Max(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Max(Math.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		var indicator = 0;
@@ -2562,7 +2529,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Max(function(source[0]), function(source[1])),
 				3 => Math.Max(Math.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		uint indicator = 0;
@@ -2590,7 +2557,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Max(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Max(Math.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		uint indicator = 0;
@@ -2618,7 +2585,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Max(function(source[0]), function(source[1])),
 				3 => Math.Max(Math.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		long indicator = 0;
@@ -2646,7 +2613,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Max(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Max(Math.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		long indicator = 0;
@@ -2707,7 +2674,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Max(source[0], source[1]),
 				3 => Math.Max(Math.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		decimal indicator = 0;
@@ -2734,7 +2701,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Max(source[0], source[1]),
 				3 => Math.Max(Math.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		double indicator = 0;
@@ -2761,7 +2728,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Max(source[0], source[1]),
 				3 => Math.Max(Math.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		var indicator = 0;
@@ -2788,7 +2755,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Max(source[0], source[1]),
 				3 => Math.Max(Math.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		uint indicator = 0;
@@ -2815,7 +2782,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Max(source[0], source[1]),
 				3 => Math.Max(Math.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		long indicator = 0;
@@ -2842,7 +2809,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => MpzT.Max(source[0], source[1]),
 				3 => MpzT.Max(MpzT.Max(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, length, "максимум")
+				_ => ZZZInvalidOperation(source, length, MaxName)
 			};
 		}
 		var indicator = MpzT.Zero;
@@ -2941,53 +2908,125 @@ public static class RedStarLinqMath
 		return TResult.CreateChecked(sum) / TResult.CreateChecked(source.Length);
 	}
 
-	public static decimal Median<T>(this ReadOnlySpan<T> source, Func<T, decimal> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static decimal Median<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static decimal Median<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static decimal Median<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static double Median<T>(this ReadOnlySpan<T> source, Func<T, double> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static double Median<T>(this ReadOnlySpan<T> source, Func<T, double> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static double Median<T>(this ReadOnlySpan<T> source, Func<T, int, double> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static double Median<T>(this ReadOnlySpan<T> source, Func<T, int, double> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static int Median<T>(this ReadOnlySpan<T> source, Func<T, int> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static int Median<T>(this ReadOnlySpan<T> source, Func<T, int> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static int Median<T>(this ReadOnlySpan<T> source, Func<T, int, int> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static int Median<T>(this ReadOnlySpan<T> source, Func<T, int, int> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static uint Median<T>(this ReadOnlySpan<T> source, Func<T, uint> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static uint Median<T>(this ReadOnlySpan<T> source, Func<T, uint> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static uint Median<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static uint Median<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static long Median<T>(this ReadOnlySpan<T> source, Func<T, long> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static long Median<T>(this ReadOnlySpan<T> source, Func<T, long> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static long Median<T>(this ReadOnlySpan<T> source, Func<T, int, long> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? default : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static long Median<T>(this ReadOnlySpan<T> source, Func<T, int, long> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static MpzT Median<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? 0 : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static MpzT Median<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default!;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
-	public static MpzT Median<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function) => function is null
-			? throw new ArgumentNullException(nameof(function))
-			: source.Length == 0 ? 0 : source.ToList(function).Sort()[(source.Length - 1) / 2];
+	public static MpzT Median<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function)
+	{
+		if (function is null)
+			throw new ArgumentNullException(nameof(function));
+		else if (source.Length == 0)
+			return default!;
+		else
+			return source.ToList(function).Sort()[(source.Length - 1) / 2];
+	}
 
 	public static decimal Median(this ReadOnlySpan<decimal> source) => source.Length == 0 ? default : new List<decimal>(source).Sort()[(source.Length - 1) / 2];
 
@@ -3015,7 +3054,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Min(function(source[0]), function(source[1])),
 				3 => Math.Min(Math.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		decimal indicator = 0;
@@ -3043,7 +3082,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Min(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Min(Math.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		decimal indicator = 0;
@@ -3071,7 +3110,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Min(function(source[0]), function(source[1])),
 				3 => Math.Min(Math.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		double indicator = 0;
@@ -3099,7 +3138,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Min(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Min(Math.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		double indicator = 0;
@@ -3127,7 +3166,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Min(function(source[0]), function(source[1])),
 				3 => Math.Min(Math.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		var indicator = 0;
@@ -3155,7 +3194,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Min(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Min(Math.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		var indicator = 0;
@@ -3183,7 +3222,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Min(function(source[0]), function(source[1])),
 				3 => Math.Min(Math.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		uint indicator = 0;
@@ -3211,7 +3250,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Min(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Min(Math.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		uint indicator = 0;
@@ -3239,7 +3278,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => Math.Min(function(source[0]), function(source[1])),
 				3 => Math.Min(Math.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		long indicator = 0;
@@ -3267,7 +3306,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => Math.Min(function(source[0], 0), function(source[1], 1)),
 				3 => Math.Min(Math.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		long indicator = 0;
@@ -3328,7 +3367,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Min(source[0], source[1]),
 				3 => Math.Min(Math.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		decimal indicator = 0;
@@ -3355,7 +3394,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Min(source[0], source[1]),
 				3 => Math.Min(Math.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		double indicator = 0;
@@ -3382,7 +3421,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Min(source[0], source[1]),
 				3 => Math.Min(Math.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		var indicator = 0;
@@ -3409,7 +3448,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Min(source[0], source[1]),
 				3 => Math.Min(Math.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		uint indicator = 0;
@@ -3436,7 +3475,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => Math.Min(source[0], source[1]),
 				3 => Math.Min(Math.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		long indicator = 0;
@@ -3463,7 +3502,7 @@ public static class RedStarLinqMath
 				1 => source[0],
 				2 => MpzT.Min(source[0], source[1]),
 				3 => MpzT.Min(MpzT.Min(source[0], source[1]), source[2]),
-				_ => ZZZInvalidOperation(source, source.Length, "минимум")
+				_ => ZZZInvalidOperation(source, source.Length, MinName)
 			};
 		}
 		var indicator = MpzT.Zero;
@@ -3492,7 +3531,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => list[0] * list[1],
 					3 => list[0] * list[1] * list[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -3514,7 +3553,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3535,7 +3574,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			decimal result = 1;
@@ -3572,7 +3611,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => list[0] * list[1],
 					3 => list[0] * list[1] * list[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -3594,7 +3633,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3615,7 +3654,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			double result = 1;
@@ -3652,7 +3691,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => list[0] * list[1],
 					3 => list[0] * list[1] * list[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -3674,7 +3713,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3695,7 +3734,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			var result = 1;
@@ -3732,7 +3771,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => list[0] * list[1],
 					3 => list[0] * list[1] * list[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -3754,7 +3793,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3775,7 +3814,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			uint result = 1;
@@ -3812,7 +3851,7 @@ public static class RedStarLinqMath
 					1 => list[0],
 					2 => list[0] * list[1],
 					3 => list[0] * list[1] * list[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -3834,7 +3873,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3855,7 +3894,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			long result = 1;
@@ -3903,7 +3942,7 @@ public static class RedStarLinqMath
 					1 => array[0],
 					2 => array[0] * array[1],
 					3 => array[0] * array[1] * array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "произведение")
+					_ => ZZZInvalidOperation(source, array.Length, ProductName)
 				};
 			}
 			for (var i = 0; i < array.Length; i++)
@@ -3924,7 +3963,7 @@ public static class RedStarLinqMath
 					1 => list2[0],
 					2 => list2[0] * list2[1],
 					3 => list2[0] * list2[1] * list2[2],
-					_ => ZZZInvalidOperation(source, length, "произведение")
+					_ => ZZZInvalidOperation(source, length, ProductName)
 				};
 			}
 			MpzT result = 1;
@@ -3942,475 +3981,6 @@ public static class RedStarLinqMath
 			foreach (var item in source)
 			{
 				result *= item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static decimal Sum(this G.IEnumerable<decimal> source)
-	{
-		if (source is List<decimal> list)
-		{
-			var length = list.Length;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list[0],
-					2 => list[0] + list[1],
-					3 => list[0] + list[1] + list[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			decimal result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is decimal[] array)
-		{
-			decimal result = 0;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<decimal> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			decimal result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			decimal result = 0;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static double Sum(this G.IEnumerable<double> source)
-	{
-		if (source is List<double> list)
-		{
-			var length = list.Length;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list[0],
-					2 => list[0] + list[1],
-					3 => list[0] + list[1] + list[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			double result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is double[] array)
-		{
-			double result = 0;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<double> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			double result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			double result = 0;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static int Sum(this G.IEnumerable<int> source)
-	{
-		if (source is List<int> list)
-		{
-			var length = list.Length;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list[0],
-					2 => list[0] + list[1],
-					3 => list[0] + list[1] + list[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			var result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is int[] array)
-		{
-			var result = 0;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<int> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			var result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			var result = 0;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static uint Sum(this G.IEnumerable<uint> source)
-	{
-		if (source is List<uint> list)
-		{
-			var length = list.Length;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0u,
-					1 => list[0],
-					2 => list[0] + list[1],
-					3 => list[0] + list[1] + list[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			uint result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is uint[] array)
-		{
-			uint result = 0;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0u,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<uint> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0u,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			uint result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			uint result = 0;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static long Sum(this G.IEnumerable<long> source)
-	{
-		if (source is List<long> list)
-		{
-			var length = list.Length;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list[0],
-					2 => list[0] + list[1],
-					3 => list[0] + list[1] + list[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			long result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is long[] array)
-		{
-			long result = 0;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<long> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			long result = 0;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			long result = 0;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
-				i++;
-			}
-			return result;
-		}
-	}
-
-	public static MpzT Sum(this G.IEnumerable<MpzT> source)
-	{
-		if (source is List<MpzT> list)
-		{
-			var length = list.Length;
-			var result = MpzT.Zero;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is MpzT[] array)
-		{
-			var result = MpzT.Zero;
-			if (array.Length <= 3)
-			{
-				return array.Length switch
-				{
-					0 => 0,
-					1 => array[0],
-					2 => array[0] + array[1],
-					3 => array[0] + array[1] + array[2],
-					_ => ZZZInvalidOperation(source, array.Length, "сумму")
-				};
-			}
-			for (var i = 0; i < array.Length; i++)
-			{
-				var item = array[i];
-				result += item;
-			}
-			return result;
-		}
-		else if (source is G.IList<MpzT> list2)
-		{
-			var length = list2.Count;
-			if (length <= 3)
-			{
-				return length switch
-				{
-					0 => 0,
-					1 => list2[0],
-					2 => list2[0] + list2[1],
-					3 => list2[0] + list2[1] + list2[2],
-					_ => ZZZInvalidOperation(source, length, "сумму")
-				};
-			}
-			var result = MpzT.Zero;
-			for (var i = 0; i < length; i++)
-			{
-				var item = list2[i];
-				result += item;
-			}
-			return result;
-		}
-		else
-		{
-			var result = MpzT.Zero;
-			var i = 0;
-			foreach (var item in source)
-			{
-				result += item;
 				i++;
 			}
 			return result;
@@ -4537,6 +4107,26 @@ public static class RedStarLinqMath
 		return result;
 	}
 
+	public static TNumber Sum<T, TNumber>(this ReadOnlySpan<T> source, Func<T, TNumber> function) where TNumber : INumber<TNumber>
+	{
+		ArgumentNullException.ThrowIfNull(function);
+		var length = source.Length;
+		var result = TNumber.Zero;
+		for (var i = 0; i < length; i++)
+			result += function(source[i]);
+		return result;
+	}
+
+	public static TNumber Sum<T, TNumber>(this ReadOnlySpan<T> source, Func<T, int, TNumber> function) where TNumber : INumber<TNumber>
+	{
+		ArgumentNullException.ThrowIfNull(function);
+		var length = source.Length;
+		var result = TNumber.Zero;
+		for (var i = 0; i < length; i++)
+			result += function(source[i], i);
+		return result;
+	}
+
 	public static decimal Sum(this ReadOnlySpan<decimal> source)
 	{
 		var length = source.Length;
@@ -4601,6 +4191,18 @@ public static class RedStarLinqMath
 	{
 		var length = source.Length;
 		var result = MpzT.Zero;
+		for (var i = 0; i < length; i++)
+		{
+			var item = source[i];
+			result += item;
+		}
+		return result;
+	}
+
+	public static TNumber Sum<TNumber>(this ReadOnlySpan<TNumber> source) where TNumber : INumber<TNumber>
+	{
+		var length = source.Length;
+		var result = TNumber.Zero;
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -4693,7 +4295,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => TResult.Max(function(source[0]), function(source[1])),
 				3 => TResult.Max(TResult.Max(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Count, "максимум")
+				_ => ZZZInvalidOperation(source, source.Count, MaxName)
 			};
 		}
 		var indicator = function(source[0]);
@@ -4723,7 +4325,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => TResult.Max(function(source[0], 0), function(source[1], 1)),
 				3 => TResult.Max(TResult.Max(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Count, "максимум")
+				_ => ZZZInvalidOperation(source, source.Count, MaxName)
 			};
 		}
 		var indicator = function(source[0], 0);
@@ -4825,7 +4427,7 @@ public static class RedStarLinqMath
 				1 => function(source[0]),
 				2 => TResult.Min(function(source[0]), function(source[1])),
 				3 => TResult.Min(TResult.Min(function(source[0]), function(source[1])), function(source[2])),
-				_ => ZZZInvalidOperation(source, source.Count, "минимум")
+				_ => ZZZInvalidOperation(source, source.Count, MinName)
 			};
 		}
 		var indicator = function(source[0]);
@@ -4855,7 +4457,7 @@ public static class RedStarLinqMath
 				1 => function(source[0], 0),
 				2 => TResult.Min(function(source[0], 0), function(source[1], 1)),
 				3 => TResult.Min(TResult.Min(function(source[0], 0), function(source[1], 1)), function(source[2], 2)),
-				_ => ZZZInvalidOperation(source, source.Count, "минимум")
+				_ => ZZZInvalidOperation(source, source.Count, MinName)
 			};
 		}
 		var indicator = function(source[0], 0);

@@ -29,7 +29,7 @@ using NStar.Core;
 using NStar.Dictionaries;
 using NStar.ExtraHS;
 using NStar.ExtraReplacing;
-using NStar.Linq;
+using NStar.ExtLinq;
 using NStar.MathLib;
 using NStar.Mpir;
 using NStar.RemoveDoubles;
@@ -105,7 +105,7 @@ public static void Main()
 	public static ListHashSet<String> GetAllAssemblies(G.IEnumerable<String> extraAssemblies) =>
 		new ListHashSet<String>("mscorlib", "netstandard", "Microsoft.CSharp",
 		"NStar.BufferLib", "NStar.Core", "NStar.Dictionaries",
-		"NStar.ExtraReplacing", "NStar.Linq", "NStar.MathLib", "NStar.MathLib.Extras",
+		"NStar.ExtraReplacing", "NStar.ExtLinq", "NStar.MathLib", "NStar.MathLib.Extras",
 		"NStar.Mpir", "NStar.ParallelHS", "NStar.RemoveDoubles",
 		"NStar.SumCollections", "System", "System.Console", "System.Core", "System.Linq.Expressions",
 		"System.Private.CoreLib", "System.Runtime")

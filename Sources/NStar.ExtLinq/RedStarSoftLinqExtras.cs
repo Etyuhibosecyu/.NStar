@@ -11,9 +11,9 @@ global using String = NStar.Core.String;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 
-namespace NStar.Linq;
+namespace NStar.ExtLinq;
 
-public static class RedStarLinqExtras
+public static class RedStarSoftLinqExtras
 {
 	internal static readonly Random random = new();
 
@@ -508,8 +508,8 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -521,8 +521,8 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -556,8 +556,8 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -568,8 +568,8 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -603,8 +603,8 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -615,8 +615,8 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -653,9 +653,9 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -668,9 +668,9 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -711,9 +711,9 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -726,9 +726,9 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -765,9 +765,9 @@ public static class RedStarLinqExtras
 		if (source is List<(T, T2, T3)> list)
 		{
 			var length = list.Length;
-			var result = RedStarLinq.EmptyList<T>(length);
-			var result2 = RedStarLinq.EmptyList<T2>(length);
-			var result3 = RedStarLinq.EmptyList<T3>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
+			var result2 = RedStarSoftLinq.EmptyList<T2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<T3>(length);
 			for (var i = 0; i < length; i++)
 				(result[i], result2[i], result3[i]) = list[i];
 			return (result, result2, result3);
@@ -775,9 +775,9 @@ public static class RedStarLinqExtras
 		else if (source is (T, T2, T3)[] array)
 		{
 			var length = array.Length;
-			var result = RedStarLinq.EmptyList<T>(length);
-			var result2 = RedStarLinq.EmptyList<T2>(length);
-			var result3 = RedStarLinq.EmptyList<T3>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
+			var result2 = RedStarSoftLinq.EmptyList<T2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<T3>(length);
 			for (var i = 0; i < array.Length; i++)
 				(result[i], result2[i], result3[i]) = array[i];
 			return (result, result2, result3);
@@ -785,9 +785,9 @@ public static class RedStarLinqExtras
 		else if (source is G.IList<(T, T2, T3)> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<T>(length);
-			var result2 = RedStarLinq.EmptyList<T2>(length);
-			var result3 = RedStarLinq.EmptyList<T3>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
+			var result2 = RedStarSoftLinq.EmptyList<T2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<T3>(length);
 			for (var i = 0; i < length; i++)
 				(result[i], result2[i], result3[i]) = list2[i];
 			return (result, result2, result3);
@@ -820,9 +820,9 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -833,9 +833,9 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -872,9 +872,9 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list2[i];
@@ -885,9 +885,9 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
-			var result2 = RedStarLinq.EmptyList<TResult2>(length);
-			var result3 = RedStarLinq.EmptyList<TResult3>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
+			var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+			var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 			for (var i = 0; i < length; i++)
 			{
 				var item = list3[i];
@@ -2044,7 +2044,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 				if (function(list2[i]))
@@ -2056,7 +2056,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 				if (function(list3[i]))
@@ -2086,7 +2086,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 			{
@@ -2101,7 +2101,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 			{
@@ -3084,7 +3084,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 			{
@@ -3099,7 +3099,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var j = 0;
 			for (var i = 0; i < length; i++)
 			{
@@ -4046,7 +4046,7 @@ public static class RedStarLinqExtras
 		if (source is ArrayList list)
 		{
 			var length = list.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			for (var i = 0; i < length; i++)
 				result[i] = function(list[i]);
 			return result;
@@ -4061,14 +4061,14 @@ public static class RedStarLinqExtras
 		else if (source is System.Collections.IList list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			for (var i = 0; i < length; i++)
 				result[i] = function(list2[i]);
 			return result;
 		}
 		else if (source.TryGetLengthEasily(out var length))
 		{
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			var i = 0;
 			foreach (var item in source)
 			{
@@ -4098,14 +4098,14 @@ public static class RedStarLinqExtras
 		if (source is ArrayList list)
 		{
 			var length = list.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			for (var i = 0; i < length; i++)
 				result[i] = function(list[i], i);
 			return result;
 		}
 		else if (source is BitArray bitArray)
 		{
-			var result = RedStarLinq.EmptyList<TResult>(bitArray.Length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(bitArray.Length);
 			for (var i = 0; i < bitArray.Length; i++)
 				result[i] = function(bitArray[i], i);
 			return result;
@@ -4113,14 +4113,14 @@ public static class RedStarLinqExtras
 		else if (source is System.Collections.IList list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			for (var i = 0; i < length; i++)
 				result[i] = function(list2[i], i);
 			return result;
 		}
 		else if (source.TryGetLengthEasily(out var length))
 		{
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			var i = 0;
 			foreach (var item in source)
 			{
@@ -4151,7 +4151,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			result[0] = function(list2[0]);
@@ -4173,7 +4173,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			result[0] = function(list3[0]);
@@ -4194,7 +4194,7 @@ public static class RedStarLinqExtras
 		}
 		else if (source.TryGetLengthEasily(out var length))
 		{
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			int blend;
@@ -4242,7 +4242,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			result[0] = function(list2[0], 0);
@@ -4264,7 +4264,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			result[0] = function(list3[0], 0);
@@ -4285,7 +4285,7 @@ public static class RedStarLinqExtras
 		}
 		else if (source.TryGetLengthEasily(out var length))
 		{
-			var result = RedStarLinq.EmptyList<TResult>(length);
+			var result = RedStarSoftLinq.EmptyList<TResult>(length);
 			if (length == 0)
 				return result;
 			int blend;
@@ -4331,7 +4331,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<T>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
 			if (length == 0)
 				return result;
 			result[0] = list2[0];
@@ -4353,7 +4353,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<T>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
 			if (length == 0)
 				return result;
 			result[0] = list3[0];
@@ -4374,7 +4374,7 @@ public static class RedStarLinqExtras
 		}
 		else if (source.TryGetLengthEasily(out var length))
 		{
-			var result = RedStarLinq.EmptyList<T>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
 			if (length == 0)
 				return result;
 			int blend;
@@ -4447,7 +4447,7 @@ public static class RedStarLinqExtras
 		else if (source.TryGetLengthEasily(out var length2))
 		{
 			var end = Max(length2 - length, 0);
-			var result = RedStarLinq.EmptyList<T>(end);
+			var result = RedStarSoftLinq.EmptyList<T>(end);
 			using var en = source.GetEnumerator();
 			var i = 0;
 			for (; i < end && en.MoveNext(); i++)
@@ -4511,19 +4511,19 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = GetArrayLength(list2.Count, fragmentLength);
-			var result = RedStarLinq.EmptyList<List<T>>(length);
+			var result = RedStarSoftLinq.EmptyList<List<T>>(length);
 			var length2 = list2.Count / fragmentLength;
 			var index = 0;
 			for (var i = 0; i < length2; i++)
 			{
-				result[i] = RedStarLinq.EmptyList<T>(fragmentLength);
+				result[i] = RedStarSoftLinq.EmptyList<T>(fragmentLength);
 				for (var j = 0; j < fragmentLength; j++)
 					result[i][j] = list2[index++];
 			}
 			var rest = list2.Count % fragmentLength;
 			if (rest != 0)
 			{
-				result[length2] = RedStarLinq.EmptyList<T>(rest);
+				result[length2] = RedStarSoftLinq.EmptyList<T>(rest);
 				for (var j = 0; j < rest; j++)
 					result[length2][j] = list2[index++];
 			}
@@ -4532,19 +4532,19 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = GetArrayLength(list3.Count, fragmentLength);
-			var result = RedStarLinq.EmptyList<List<T>>(length);
+			var result = RedStarSoftLinq.EmptyList<List<T>>(length);
 			var length2 = list3.Count / fragmentLength;
 			var index = 0;
 			for (var i = 0; i < length2; i++)
 			{
-				result[i] = RedStarLinq.EmptyList<T>(fragmentLength);
+				result[i] = RedStarSoftLinq.EmptyList<T>(fragmentLength);
 				for (var j = 0; j < fragmentLength; j++)
 					result[i][j] = list3[index++];
 			}
 			var rest = list3.Count % fragmentLength;
 			if (rest != 0)
 			{
-				result[length2] = RedStarLinq.EmptyList<T>(rest);
+				result[length2] = RedStarSoftLinq.EmptyList<T>(rest);
 				for (var j = 0; j < rest; j++)
 					result[length2][j] = list3[index++];
 			}
@@ -4575,7 +4575,7 @@ public static class RedStarLinqExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = GetArrayLength(list2.Count, fragmentLength);
-			var result = RedStarLinq.EmptyList<Slice<T>>(length);
+			var result = RedStarSoftLinq.EmptyList<Slice<T>>(length);
 			var length2 = list2.Count / fragmentLength;
 			for (var i = 0; i < length2; i++)
 				result[i] = list2.GetSlice(i * fragmentLength, fragmentLength);
@@ -4587,7 +4587,7 @@ public static class RedStarLinqExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = GetArrayLength(list3.Count, fragmentLength);
-			var result = RedStarLinq.EmptyList<Slice<T>>(length);
+			var result = RedStarSoftLinq.EmptyList<Slice<T>>(length);
 			var length2 = list3.Count / fragmentLength;
 			for (var i = 0; i < length2; i++)
 				result[i] = list3.GetROLSlice(i * fragmentLength, fragmentLength);
@@ -4754,7 +4754,7 @@ public static class RedStarLinqExtras
 			return list2.GetSlice(0, Clamp(length, 0, list2.Count));
 		else
 		{
-			var result = RedStarLinq.EmptyList<T>(length);
+			var result = RedStarSoftLinq.EmptyList<T>(length);
 			var i = 0;
 			foreach (var item in source)
 			{
@@ -4852,7 +4852,7 @@ public static class RedStarLinqExtras
 			if (i >= index + index2)
 				return new();
 		}
-		var result = RedStarLinq.EmptyList<T>(Min(index + index2 - i, i));
+		var result = RedStarSoftLinq.EmptyList<T>(Min(index + index2 - i, i));
 		for (i = 0; i < result.Length; i++)
 			result[i] = queue.Dequeue();
 		return result.GetSlice();
@@ -4865,7 +4865,7 @@ public static class RedStarLinqExtras
 			queue.Enqueue(en.Current);
 		if (queue.Length <= index2)
 			return new();
-		var result = RedStarLinq.EmptyList<T>(queue.Length - index2);
+		var result = RedStarSoftLinq.EmptyList<T>(queue.Length - index2);
 		for (var i = 0; i < result.Length; i++)
 			result[i] = queue.Dequeue();
 		return result.GetSlice();
@@ -4887,7 +4887,7 @@ public static class RedStarLinqExtras
 			for (; i < start; i++)
 				if (!en.MoveNext())
 					return new();
-			var result = RedStarLinq.EmptyList<T>(Min(length, length2));
+			var result = RedStarSoftLinq.EmptyList<T>(Min(length, length2));
 			for (i = 0; i < result.Length && en.MoveNext(); i++)
 				result[i] = en.Current;
 			return result.GetSlice();
@@ -4987,8 +4987,8 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function);
 		ArgumentNullException.ThrowIfNull(function2);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5003,8 +5003,8 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function);
 		ArgumentNullException.ThrowIfNull(function2);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5017,7 +5017,7 @@ public static class RedStarLinqExtras
 	public static (List<T>, List<T2>) Break<T, T2>(this ReadOnlySpan<(T, T2)> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		List<T2> result2 = new(length);
 		for (var i = 0; i < length; i++)
 			(result[i], result2[i]) = source[i];
@@ -5028,8 +5028,8 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5042,8 +5042,8 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5058,9 +5058,9 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function2);
 		ArgumentNullException.ThrowIfNull(function3);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5076,9 +5076,9 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function);
 		ArgumentNullException.ThrowIfNull(function2);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5092,9 +5092,9 @@ public static class RedStarLinqExtras
 	public static (List<T>, List<T2>, List<T3>) Break<T, T2, T3>(this ReadOnlySpan<(T, T2, T3)> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
-		var result3 = RedStarLinq.EmptyList<T3>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<T3>(length);
 		for (var i = 0; i < length; i++)
 			(result[i], result2[i], result3[i]) = source[i];
 		return (result, result2, result3);
@@ -5104,9 +5104,9 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5119,9 +5119,9 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -5173,7 +5173,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(source.Length, source2.Length);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 			result[i] = function(source[i], source2[i]);
 		return result;
@@ -5184,7 +5184,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(source.Length, source2.Length);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 			result[i] = function(source[i], source2[i], i);
 		return result;
@@ -5205,7 +5205,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(Min(source.Length, source2.Length), source3.Length);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 			result[i] = function(source[i], source2[i], source3[i]);
 		return result;
@@ -5216,7 +5216,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(Min(source.Length, source2.Length), source3.Length);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 			result[i] = function(source[i], source2[i], source3[i], i);
 		return result;
@@ -6202,7 +6202,7 @@ public static class RedStarLinqExtras
 		var length = source.Length - offset;
 		if (length <= 0)
 			return [];
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -6219,7 +6219,7 @@ public static class RedStarLinqExtras
 		var length = source.Length - offset;
 		if (length <= 0)
 			return [];
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		for (var i = 0; i < length; i++)
 		{
 			var item = source[i];
@@ -6272,7 +6272,7 @@ public static class RedStarLinqExtras
 	public static List<T> Reverse<T>(this ReadOnlySpan<T> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		for (var i = 0; i < length; i++)
 			result[^(i + 1)] = source[i];
 		return result;
@@ -6348,8 +6348,8 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function);
 		ArgumentNullException.ThrowIfNull(function2);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6364,8 +6364,8 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function);
 		ArgumentNullException.ThrowIfNull(function2);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6378,8 +6378,8 @@ public static class RedStarLinqExtras
 	public static (List<T>, List<T2>) PBreak<T, T2>(this G.IReadOnlyList<(T, T2)> source)
 	{
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i => (result[i], result2[i]) = source[i]);
 		return (result, result2);
 	}
@@ -6388,8 +6388,8 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6402,8 +6402,8 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6418,9 +6418,9 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function2);
 		ArgumentNullException.ThrowIfNull(function3);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6437,9 +6437,9 @@ public static class RedStarLinqExtras
 		ArgumentNullException.ThrowIfNull(function2);
 		ArgumentNullException.ThrowIfNull(function3);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6453,9 +6453,9 @@ public static class RedStarLinqExtras
 	public static (List<T>, List<T2>, List<T3>) PBreak<T, T2, T3>(this G.IReadOnlyList<(T, T2, T3)> source)
 	{
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
-		var result3 = RedStarLinq.EmptyList<T3>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<T3>(length);
 		Parallel.For(0, length, i => (result[i], result2[i], result3[i]) = source[i]);
 		return (result, result2, result3);
 	}
@@ -6464,9 +6464,9 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6479,9 +6479,9 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
-		var result2 = RedStarLinq.EmptyList<TResult2>(length);
-		var result3 = RedStarLinq.EmptyList<TResult3>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
+		var result2 = RedStarSoftLinq.EmptyList<TResult2>(length);
+		var result3 = RedStarSoftLinq.EmptyList<TResult3>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6494,7 +6494,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6508,7 +6508,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6521,7 +6521,7 @@ public static class RedStarLinqExtras
 	public static List<(T, T2)> PCombine<T, T2>(this G.IReadOnlyList<T> source, G.IReadOnlyList<T2> source2)
 	{
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<(T, T2)>(length);
+		var result = RedStarSoftLinq.EmptyList<(T, T2)>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6535,7 +6535,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(Min(source.Count, source2.Count), source3.Count);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6550,7 +6550,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = Min(Min(source.Count, source2.Count), source3.Count);
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6564,7 +6564,7 @@ public static class RedStarLinqExtras
 	public static List<(T, T2, T3)> PCombine<T, T2, T3>(this G.IReadOnlyList<T> source, G.IReadOnlyList<T2> source2, G.IReadOnlyList<T3> source3)
 	{
 		var length = Min(Min(source.Count, source2.Count), source3.Count);
-		var result = RedStarLinq.EmptyList<(T, T2, T3)>(length);
+		var result = RedStarSoftLinq.EmptyList<(T, T2, T3)>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -6649,7 +6649,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i => result[i] = function(source[i]));
 		return result;
 	}
@@ -6658,14 +6658,14 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<TResult>(length);
+		var result = RedStarSoftLinq.EmptyList<TResult>(length);
 		Parallel.For(0, length, i => result[i] = function(source[i], i));
 		return result;
 	}
 
 	public static List<T> PFill<T>(T elem, int length)
 	{
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i => result[i] = elem);
 		return result;
 	}
@@ -6673,7 +6673,7 @@ public static class RedStarLinqExtras
 	public static List<T> PFill<T>(this Func<int, T> function, int length)
 	{
 		ArgumentNullException.ThrowIfNull(function);
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i => result[i] = function(i));
 		return result;
 	}
@@ -6852,7 +6852,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 			if (function(source[i]))
@@ -6866,7 +6866,7 @@ public static class RedStarLinqExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 			if (function(source[i], i))
@@ -6879,7 +6879,7 @@ public static class RedStarLinqExtras
 	public static List<int> IndexesOf<T>(this ReadOnlySpan<T> source, T target)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 			if (source[i]?.Equals(target) ?? false)
@@ -6893,7 +6893,7 @@ public static class RedStarLinqExtras
 	{
 		ListHashSet<T> hs = [];
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 		{
@@ -6907,7 +6907,7 @@ public static class RedStarLinqExtras
 	{
 		ListHashSet<T> hs = new(new EComparer<T>(equalFunction));
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 		{
@@ -6921,7 +6921,7 @@ public static class RedStarLinqExtras
 	{
 		ListHashSet<T> hs = new(new EComparer<T>(equalFunction, hashCodeFunction));
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var j = 0;
 		for (var i = 0; i < length; i++)
 		{
@@ -7256,10 +7256,10 @@ public static class RedStarLinqExtras
 	public static String ToNString(this char[] source) => new((G.IList<char>)source);
 	public static string ToString<T>(this ReadOnlySpan<T> source, Func<T, char> function) => new(ToArray(source, function));
 	public static string ToString<T>(this Span<T> source, Func<T, char> function) => new(ToArray(source, function));
-	public static string ToString<T>(this T[] source, Func<T, char> function) => new(RedStarLinq.ToArray(source, function));
+	public static string ToString<T>(this T[] source, Func<T, char> function) => new(RedStarSoftLinq.ToArray(source, function));
 	public static string ToString<T>(this ReadOnlySpan<T> source, Func<T, int, char> function) => new(ToArray(source, function));
 	public static string ToString<T>(this Span<T> source, Func<T, int, char> function) => new(ToArray(source, function));
-	public static string ToString<T>(this T[] source, Func<T, int, char> function) => new(RedStarLinq.ToArray(source, function));
+	public static string ToString<T>(this T[] source, Func<T, int, char> function) => new(RedStarSoftLinq.ToArray(source, function));
 	public static string ToString(this ReadOnlySpan<char> source) => new(source.ToArray());
 	public static string ToString(this Span<char> source) => new((ReadOnlySpan<char>)source.ToArray());
 	public static string ToString(this char[] source) => new(source);

@@ -199,25 +199,28 @@ public class SortedDictionary<TKey, TValue> : BaseDictionary<TKey, TValue, Sorte
 		}
 	}
 
-	public override void ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
+	public override SortedDictionary<TKey, TValue> ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
 	{
 		var indexes = other.Convert(IndexOf).ToHashSet();
 		keys.FilterInPlace((x, index) => !indexes.Contains(index));
 		values.FilterInPlace((x, index) => !indexes.Contains(index));
+		return this;
 	}
 
-	public override void ExceptWith(G.IEnumerable<TKey> other)
+	public override SortedDictionary<TKey, TValue> ExceptWith(G.IEnumerable<TKey> other)
 	{
 		var indexes = other.Convert(IndexOfKey).ToHashSet();
 		keys.FilterInPlace((x, index) => !indexes.Contains(index));
 		values.FilterInPlace((x, index) => !indexes.Contains(index));
+		return this;
 	}
 
-	public override void ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other)
+	public override SortedDictionary<TKey, TValue> ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other)
 	{
 		var indexes = other.Convert(IndexOf).ToHashSet();
 		keys.FilterInPlace((x, index) => !indexes.Contains(index));
 		values.FilterInPlace((x, index) => !indexes.Contains(index));
+		return this;
 	}
 
 	public virtual TValue GetByIndex(int index)
@@ -275,25 +278,28 @@ public class SortedDictionary<TKey, TValue> : BaseDictionary<TKey, TValue, Sorte
 			keys.Sort(values, comparer);
 	}
 
-	public override void IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
+	public override SortedDictionary<TKey, TValue> IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
 	{
 		var indexes = other.Convert(IndexOf).ToHashSet();
 		keys.FilterInPlace((x, index) => indexes.Contains(index));
 		values.FilterInPlace((x, index) => indexes.Contains(index));
+		return this;
 	}
 
-	public override void IntersectWith(G.IEnumerable<TKey> other)
+	public override SortedDictionary<TKey, TValue> IntersectWith(G.IEnumerable<TKey> other)
 	{
 		var indexes = other.Convert(IndexOfKey).ToHashSet();
 		keys.FilterInPlace((x, index) => indexes.Contains(index));
 		values.FilterInPlace((x, index) => indexes.Contains(index));
+		return this;
 	}
 
-	public override void IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other)
+	public override SortedDictionary<TKey, TValue> IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other)
 	{
 		var indexes = other.Convert(IndexOf).ToHashSet();
 		keys.FilterInPlace((x, index) => indexes.Contains(index));
 		values.FilterInPlace((x, index) => indexes.Contains(index));
+		return this;
 	}
 
 	public override bool Remove(TKey key)

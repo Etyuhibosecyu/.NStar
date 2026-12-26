@@ -9,7 +9,7 @@ public class SumSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(16, _ => (random.Next(16), random.Next(1, 16)));
+		var arr = RedStarSoftLinq.FillArray(16, _ => (random.Next(16), random.Next(1, 16)));
 		SumSet<int> ss = new(arr);
 		G.SortedSet<int> gs = new(arr.ToArray(x => x.Item1));
 		G.List<int> gl = new(ss.Convert(x => x.Value));
@@ -19,29 +19,29 @@ public class SumSetTests
 			gl = new(E.Where(gl, (x, index) => !Array.Exists(arr, x => x.Item1 == ss[index].Key)));
 			ss.ExceptWith(arr);
 			gs.ExceptWith(arr.ToArray(x => x.Item1));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, arr =>
 		{
 			gl = new(E.Where(gl, (x, index) => Array.Exists(arr, x => x.Item1 == ss[index].Key)));
 			ss.IntersectWith(arr);
 			gs.IntersectWith(arr.ToArray(x => x.Item1));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, arr =>
 		{
 			ss.SymmetricExceptWith(arr);
 			gs.SymmetricExceptWith(arr.ToArray(x => x.Item1));
 			gl = new(ss.Convert(x => x.Value));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, arr =>
 		{
 			ss.UnionWith(arr);
 			gs.UnionWith(arr.ToArray(x => x.Item1));
 			gl = new(ss.Convert(x => x.Value));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		} };
 		var updateActions = new[] { (int key) =>
 		{
@@ -85,8 +85,8 @@ public class SumSetTests
 				gl.Insert(~index, n2);
 			ss.Add(n, n2);
 			gs.Add(n);
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, () =>
 		{
 			if (ss.Length == 0) return;
@@ -105,20 +105,20 @@ public class SumSetTests
 				ss.RemoveValue(n);
 				gs.Remove(n);
 			}
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => (CreateVar(random.Next(16), out var key), ss.TryGetValue(key, out var value) ? value : random.Next(1, 16)));
+			var arr = RedStarSoftLinq.FillArray(5, _ => (CreateVar(random.Next(16), out var key), ss.TryGetValue(key, out var value) ? value : random.Next(1, 16)));
 			collectionActions.Random(random)(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 		}, () =>
 		{
 			var n = random.Next(16);
 			updateActions.Random(random)(n);
-			Assert.IsTrue(RedStarLinq.Equals(ss, gs, (x, y) => x.Key == y));
-			Assert.IsTrue(RedStarLinq.Equals(ss, gl, (x, y) => x.Value == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gs, (x, y) => x.Key == y));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ss, gl, (x, y) => x.Value == y));
 			Assert.AreEqual(ss.GetLeftValuesSum(n, out var value), E.Sum(E.Take(gl, ss.IndexOfNotLess(n))));
 		}, () =>
 		{

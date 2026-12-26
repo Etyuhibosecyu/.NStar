@@ -8,7 +8,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -22,7 +22,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -36,7 +36,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -51,7 +51,7 @@ public class PrependTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -59,7 +59,7 @@ public class PrependTests
 		ProcessA(a);
 		void ProcessA(Slice<string> a)
 		{
-			var b = RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b = RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var c = (string[])b.Clone();
 			var d = (string[])b.Clone();
 			var e = (string[])b.Clone();
@@ -79,7 +79,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -93,7 +93,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -107,7 +107,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -137,7 +137,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -151,7 +151,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -165,7 +165,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -179,7 +179,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -193,7 +193,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -223,7 +223,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -253,7 +253,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -283,7 +283,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -313,7 +313,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetRange();
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetRange();
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetRange();
@@ -324,7 +324,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetSlice();
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetSlice();
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		new BaseIndexableTests<string, Slice<string>>(a, list, defaultString, defaultCollection).TestGetSlice();
@@ -335,7 +335,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestIndexOf();
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestIndexOf();
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestIndexOf();
@@ -346,7 +346,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -371,7 +371,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -394,7 +394,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestLastIndexOf();
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestLastIndexOf();
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		new BaseStringIndexableTests<Slice<string>>(a, list, defaultString, defaultCollection).TestLastIndexOf();
@@ -405,7 +405,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -419,7 +419,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -442,7 +442,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -482,7 +482,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -522,7 +522,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -554,7 +554,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -568,7 +568,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -608,7 +608,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Prepend("XXX")), 1);
 		ProcessA(a);
@@ -648,7 +648,7 @@ public class PrependTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX").GetSlice(1);
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Prepend("XXX")), 1);
 		ProcessA(a);
@@ -698,7 +698,7 @@ public class PrependTests
 			}
 			array = [.. a.Prepend("XXX").GetSlice(1)];
 			array2 = [.. b];
-			Assert.IsTrue(RedStarLinq.Equals(array, array2));
+			Assert.IsTrue(RedStarSoftLinq.Equals(array, array2));
 			Assert.IsTrue(E.SequenceEqual(array, array2));
 		}
 	}

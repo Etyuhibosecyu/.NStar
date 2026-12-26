@@ -1,9 +1,38 @@
 ﻿namespace RedStarMath;
 #pragma warning disable CA2260 // Используйте правильный параметр типа
-public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplexNumber<LongReal, LongComplex>
+public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplexNumber<LongReal, LongComplex>, IMpzTEquatable
 #pragma warning restore CA2260 // Используйте правильный параметр типа
 {
-	private const string NoComparisons = "Ошибка, операции \"больше\" и \"меньше\" не определены для комплексных чисел.";
+	public LongComplex(decimal op, int mantissaLength = LongReal.DefaultMantissaLength) : this(op.ToReal(), mantissaLength) { }
+
+	public LongComplex(double op, int mantissaLength = LongReal.MinMantissaLength)
+		: this(new LongReal(op, mantissaLength), new LongReal(0d, mantissaLength)) { }
+
+	public LongComplex(int op, int mantissaLength = LongReal.MinMantissaLength) : this(new MpzT(op), mantissaLength) { }
+
+	public LongComplex(uint op, int mantissaLength = LongReal.MinMantissaLength) : this(new MpzT(op), mantissaLength) { }
+
+	public LongComplex(long op, int mantissaLength = LongReal.MinMantissaLength) : this(new MpzT(op), mantissaLength) { }
+
+	public LongComplex(ulong op, int mantissaLength = LongReal.MinMantissaLength) : this(new MpzT(op), mantissaLength) { }
+
+	public LongComplex(MpzT op, int mantissaLength = LongReal.DefaultMantissaLength)
+		: this(new LongReal(op), mantissaLength) { }
+
+	public LongComplex(MpuT op, int mantissaLength = LongReal.DefaultMantissaLength)
+		: this(new LongReal(op), mantissaLength) { }
+
+	public LongComplex(UnsignedLongReal op, int mantissaLength = LongReal.AutoMantissaLength)
+		: this(new LongReal(op), mantissaLength) { }
+
+	public LongComplex(LongReal op, int mantissaLength = LongReal.AutoMantissaLength)
+		: this(new LongReal(op, mantissaLength), new LongReal(0d, mantissaLength)) { }
+
+	public LongComplex(Complex op, int mantissaLength = LongReal.MinMantissaLength)
+		: this(new LongReal(op.Real, mantissaLength), new LongReal(op.Imaginary, mantissaLength)) { }
+
+	public LongComplex(LongComplex op, int mantissaLength = LongReal.AutoMantissaLength)
+		: this(new LongReal(op.Real, mantissaLength), new LongReal(op.Imaginary, mantissaLength)) { }
 
 	public LongComplex(ReadOnlySpan<byte> bytes, int order) : this(bytes.Length < sizeof(int)
 #pragma warning disable IDE0079 // Удалить ненужное подавление
@@ -11,8 +40,10 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 		|| BitConverter.ToInt32(bytes) is var realLength && (bytes = bytes[sizeof(int)..]).Length < realLength
 #pragma warning restore S1121
 #pragma warning restore IDE0079 // Удалить ненужное подавление
-		? throw new ArgumentException("Ошибка, слишком короткая последовательность байт для преобразования в этот тип.")
-		: new LongReal(bytes[..realLength], order), new LongReal(bytes[realLength..], order)) { }
+		? throw new ArgumentException(TooShort)
+		: new LongReal(bytes[..realLength], order), new LongReal(bytes[realLength..], order))
+	{
+	}
 
 	public static LongComplex AdditiveIdentity => Zero;
 	static Func<LongReal, LongReal, LongComplex> IComplexNumber<LongReal, LongComplex>.Creator =>
@@ -265,6 +296,108 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// </returns>
 	public static LongComplex Cosh(LongComplex value) => IComplexNumber<LongReal, LongComplex>.CosInterface(value);
 
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="byte"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(byte other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="short"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(short other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="ushort"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(ushort other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="int"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(int other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="uint"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(uint other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="long"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(long other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="ulong"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(ulong other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see cref="MpzT"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(MpzT other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see cref="MpuT"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(MpuT other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="float"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(float other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="double"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(double other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="decimal"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(decimal other) => ((LongDecimal)Real).Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="UnsignedLongReal"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(UnsignedLongReal other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="UnsignedLongDecimal"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(UnsignedLongDecimal other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="LongReal"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(LongReal other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="LongDecimal"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(LongDecimal other) => Real.Equals(other) && Imaginary.Equals(0);
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="Complex"/>.
+	/// См. описание <see cref="Equals(LongComplex)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(Complex other) => Real.Equals(other.Real) && Imaginary.Equals(other.Imaginary);
+
 	public bool Equals(LongComplex other) => Real.Equals(other.Real) && Imaginary.Equals(other.Imaginary);
 	public override bool Equals([NotNullWhen(true)] object? obj) =>
 		((IComplexNumber<LongReal, LongComplex>)this).EqualsInterface(obj);
@@ -302,21 +435,29 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 		LongReal.IsEvenInteger(value.Real) && value.Imaginary == LongReal.Zero;
 	public static bool IsFinite(LongComplex value) => LongReal.IsFinite(value.Real) && LongReal.IsFinite(value.Imaginary);
 	public static bool IsImaginaryNumber(LongComplex value) => value.Imaginary != LongReal.Zero;
-	public static bool IsInfinity(LongComplex value) => LongReal.IsInfinity(value.Real) || LongReal.IsInfinity(value.Imaginary);
+	/// <summary>Проверяет, является ли данное число бесконечностью какого-либо знака (возвращает true или false).</summary>
+	public bool IsInfinity() => Real.IsInfinity() || Imaginary.IsInfinity();
+	public static bool IsInfinity(LongComplex value) => value.IsInfinity();
 	public static bool IsInteger(LongComplex value) => LongReal.IsInteger(value.Real) && value.Imaginary == LongReal.Zero;
-	public static bool IsNaN(LongComplex value) => LongReal.IsNaN(value.Real) || LongReal.IsNaN(value.Imaginary);
+	/// <summary>Проверяет, является ли данное число неопределенностью (возвращает true или false).</summary>
+	public bool IsNaN() => Real.IsNaN() || Imaginary.IsNaN();
+	public static bool IsNaN(LongComplex value) => value.IsNaN();
 	public static bool IsNegative(LongComplex value) => value.Real < LongReal.Zero && value.Imaginary == LongReal.Zero;
-	public static bool IsNegativeInfinity(LongComplex value) =>
-		LongReal.IsNegativeInfinity(value.Real) && LongReal.IsNegativeInfinity(value.Imaginary);
+	/// <summary>Проверяет, является ли данное число минус бесконечностью (возвращает true или false).</summary>
+	public bool IsNegativeInfinity() => Real.IsNegativeInfinity() && Imaginary.IsZero();
+	public static bool IsNegativeInfinity(LongComplex value) => value.IsNegativeInfinity();
 	public static bool IsNormal(LongComplex value) => LongReal.IsNormal(value.Real) && LongReal.IsNormal(value.Imaginary);
 	public static bool IsOddInteger(LongComplex value) => LongReal.IsOddInteger(value.Real) && value.Imaginary == LongReal.Zero;
 	public static bool IsPositive(LongComplex value) => value.Real > LongReal.Zero && value.Imaginary == LongReal.Zero;
-	public static bool IsPositiveInfinity(LongComplex value) =>
-		LongReal.IsPositiveInfinity(value.Real) && LongReal.IsPositiveInfinity(value.Imaginary);
+	/// <summary>Проверяет, является ли данное число плюс бесконечностью (возвращает true или false).</summary>
+	public bool IsPositiveInfinity() => Real.IsPositiveInfinity() && Imaginary.IsZero();
+	public static bool IsPositiveInfinity(LongComplex value) => value.IsPositiveInfinity();
 	public static bool IsRealNumber(LongComplex value) => value.Imaginary == LongReal.Zero;
 	public static bool IsSubnormal(LongComplex value) =>
 		LongReal.IsSubnormal(value.Real) || LongReal.IsSubnormal(value.Imaginary);
-	public static bool IsZero(LongComplex value) => value.Real == LongReal.Zero && value.Imaginary == LongReal.Zero;
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	public bool IsZero() => Real.IsZero() && Imaginary.IsZero();
+	public static bool IsZero(LongComplex value) => value.IsZero();
 
 	/// <summary>
 	/// Вычисляет натуральный логарифм данного числа (по основанию e).
@@ -324,8 +465,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - натуральный логарифм данного числа.
 	/// </returns>
@@ -339,8 +478,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - натуральный логарифм <paramref name="value"/>.
 	/// </returns>
@@ -358,8 +495,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - натуральный логарифм данного числа.
 	/// </returns>
@@ -373,8 +508,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм данного числа по основанию <paramref name="base"/>.
 	/// </returns>
@@ -388,8 +521,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм <paramref name="value"/> по основанию <paramref name="base"/>.
 	/// </returns>
@@ -402,8 +533,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм данного числа по основанию 2.
 	/// </returns>
@@ -417,8 +546,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм <paramref name="value"/> по основанию 2.
 	/// </returns>
@@ -431,8 +558,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм данного числа по основанию 10.
 	/// </returns>
@@ -445,8 +570,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - минус бесконечность;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// для единицы - ноль;<br />
 	/// в остальных случаях - логарифм <paramref name="value"/> по основанию 10.
 	/// </returns>
@@ -456,14 +579,14 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	public static LongComplex MaxMagnitudeNumber(LongComplex x, LongComplex y) => Abs(x) > Abs(y) ? x : y;
 	public static LongComplex MinMagnitude(LongComplex x, LongComplex y) => Abs(MinMagnitudeNumber(x, y));
 	public static LongComplex MinMagnitudeNumber(LongComplex x, LongComplex y) => Abs(x) < Abs(y) ? x : y;
-	public static LongComplex Parse(string s, IFormatProvider? provider) =>
-		System.Numerics.Complex.Parse(s, provider);
+	public static LongComplex Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.Float, null);
+	public static LongComplex Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s, NumberStyles.Float, provider);
 	public static LongComplex Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		System.Numerics.Complex.Parse(s, style, provider);
-	public static LongComplex Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
-		System.Numerics.Complex.Parse(s, provider);
+		IComplexNumber<LongReal, LongComplex>.ParseInterface(s, style, provider);
+	public static LongComplex Parse(string s) => Parse(s.AsSpan(), NumberStyles.Float, null);
+	public static LongComplex Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.Float, provider);
 	public static LongComplex Parse(string s, NumberStyles style, IFormatProvider? provider) =>
-		System.Numerics.Complex.Parse(s, style, provider);
+		Parse(s.AsSpan(), style, provider);
 
 	/// <summary>
 	/// Возводит данное число в указанную степень.
@@ -589,8 +712,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - ноль;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// в остальных случаях - арифметический квадратный корень данного числа.
 	/// </returns>
 	public LongComplex Sqrt() => IComplexNumber<LongReal, LongComplex>.SqrtInterface(this);
@@ -602,8 +723,6 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <returns>
 	/// Для нуля - ноль;<br />
 	/// для плюс бесконечности - плюс бесконечность;<br />
-	/// для минус бесконечности и неопределенности - неопределенность;<br />
-	/// для отрицательных чисел - неопределенность;<br />
 	/// в остальных случаях - арифметический квадратный корень <paramref name="value"/>.
 	/// </returns>
 	public static LongComplex Sqrt(LongComplex value) => IComplexNumber<LongReal, LongComplex>.SqrtInterface(value);
@@ -707,30 +826,32 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 		((IComplexNumber<LongReal, LongComplex>)this).ToStringInterface(format, formatProvider);
 
 	public static bool TryConvertFromChecked<TOther>(TOther value, [MaybeNullWhen(false)] out LongComplex result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther> => TryConvertFromTruncating(value, out result);
 	public static bool TryConvertFromSaturating<TOther>(TOther value, [MaybeNullWhen(false)] out LongComplex result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther> => TryConvertFromTruncating(value, out result);
+
 	public static bool TryConvertFromTruncating<TOther>(TOther value, [MaybeNullWhen(false)] out LongComplex result)
 		where TOther : INumberBase<TOther>
 	{
 		result = value switch
 		{
-			byte n => new(n, 0),
-			short n => new(n, 0),
-			ushort n => new(n, 0),
-			int n => new(n, 0),
-			uint n => new(n, 0),
-			long n => new(n, 0),
-			ulong n => new(n, 0),
-			MpzT n => new(n, 0),
-			MpuT n => new(n, 0),
-			float r => new(r, 0),
-			double r => new(r, 0),
-			decimal r => LongReal.TryConvertFromTruncating(r, out var lr) ? new(lr, 0) : default,
-			UnsignedLongReal r => new(r, 0),
-			UnsignedLongDecimal r => LongReal.TryConvertFromTruncating(r, out var r2) ? new(r2, 0) : default,
-			LongReal r => new(r, 0),
-			LongDecimal r => LongReal.TryConvertFromTruncating(r, out var r2) ? new(r2, 0) : default,
+			byte n => new((int)n),
+			short n => new(n),
+			ushort n => new((int)n),
+			int n => new(n),
+			uint n => new(n),
+			long n => new(n),
+			ulong n => new(n),
+			MpzT n => new(n),
+			MpuT n => new(n),
+			float r => new(r),
+			double r => new(r),
+			decimal r => LongReal.TryConvertFromTruncating(r, out var lr) ? new(lr) : default,
+			UnsignedLongReal r => new(r),
+			UnsignedLongDecimal r => LongReal.TryConvertFromTruncating(r, out var r2) ? new(r2) : default,
+			LongReal r => new(r),
+			LongDecimal r => LongReal.TryConvertFromTruncating(r, out var r2) ? new(r2) : default,
+			System.Numerics.Complex c => c,
 			Complex c => c,
 			LongComplex c => c,
 			Deccomplex c => LongReal.TryConvertFromTruncating(c.Real, out var re)
@@ -740,27 +861,35 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 			string s => TryParse(s, out var c) ? c : default,
 			_ => default,
 		};
-		return result != default;
+		return result != default(LongComplex);
 	}
 
 	public static bool TryConvertToChecked<TOther>(LongComplex value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther> => TryConvertToTruncating(value, out result);
 	public static bool TryConvertToSaturating<TOther>(LongComplex value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
-	public static bool TryConvertToTruncating<TOther>(LongComplex value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
-	public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider) =>
-		((System.Numerics.Complex)this).TryFormat(destination, out charsWritten, format, provider);
-	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out LongComplex result) =>
-		TryParse(s, NumberStyles.None, provider, out result);
+		where TOther : INumberBase<TOther> => TryConvertToTruncating(value, out result);
 
-	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out LongComplex result)
+	public static bool TryConvertToTruncating<TOther>(LongComplex value, [MaybeNullWhen(false)] out TOther result)
+		where TOther : INumberBase<TOther>
 	{
-		if (System.Numerics.Complex.TryParse(s, style, provider, out var other))
+		if (typeof(TOther) == typeof(Complex) && (Complex)value is TOther c)
 		{
-			result = other;
+			result = c;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(Deccomplex) && (Deccomplex)(LongDeccomplex)value is TOther mc)
+		{
+			result = mc;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(LongComplex) && value is TOther lc)
+		{
+			result = lc;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(LongDeccomplex) && (LongDeccomplex)value is TOther lmc)
+		{
+			result = lmc;
 			return true;
 		}
 		else
@@ -770,23 +899,42 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 		}
 	}
 
-	/// <inheritdoc cref="TryParse(ReadOnlySpan{char}, IFormatProvider?, out LongComplex)"/>
+	public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider) =>
+		((System.Numerics.Complex)this).TryFormat(destination, out charsWritten, format, provider);
+	/// <inheritdoc cref="TryParse(ReadOnlySpan{char}, IFormatProvider?, out Complex)"/>
 	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out LongComplex result) =>
 		TryParse(s, NumberStyles.None, null, out result);
+	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider,
+		[MaybeNullWhen(false)] out LongComplex result) => TryParse(s, NumberStyles.None, provider, out result);
+
+	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
+		[MaybeNullWhen(false)] out LongComplex result)
+	{
+		try
+		{
+			result = Parse(s, style, provider);
+			return true;
+		}
+		catch (FormatException)
+		{
+			result = default;
+			return false;
+		}
+	}
+
+	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out Complex)"/>
+	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out LongComplex result) =>
+		TryParse(s.AsSpan(), NumberStyles.None, null, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out LongComplex result) => TryParse(s.AsSpan(), NumberStyles.None, provider, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out LongComplex result) => TryParse(s.AsSpan(), style, provider, out result);
-	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out LongComplex)"/>
-	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out LongComplex result) =>
-		TryParse(s.AsSpan(), NumberStyles.None, null, out result);
 
 	/// <inheritdoc cref="IBinaryInteger{TSelf}.TryWriteBigEndian"/>
 	public bool TryWriteBigEndian(Span<byte> destination, out int bytesWritten)
 	{
-		if (destination.Length >= sizeof(int)
-			&& BitConverter.TryWriteBytes(destination, CreateVar(Real.GetByteCount(), out var realLength))
-			&& destination.Length >= sizeof(int) + realLength
+		if (destination.Length >= sizeof(int) && Real.GetByteCount() is var realLength
+			&& BitConverter.TryWriteBytes(destination, realLength) && destination.Length >= sizeof(int) + realLength
 			&& Real.TryWriteBigEndian(destination.Slice(sizeof(int), realLength), out var realBytesWritten)
 			&& Imaginary.TryWriteBigEndian(destination[(sizeof(int) + realBytesWritten)..], out var imaginaryBytesWritten)
 			&& sizeof(int) + realBytesWritten + imaginaryBytesWritten == destination.Length)
@@ -801,9 +949,8 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	/// <inheritdoc cref="IBinaryInteger{TSelf}.TryWriteLittleEndian"/>
 	public bool TryWriteLittleEndian(Span<byte> destination, out int bytesWritten)
 	{
-		if (destination.Length >= sizeof(int)
-			&& BitConverter.TryWriteBytes(destination, CreateVar(Real.GetByteCount(), out var realLength))
-			&& destination.Length >= sizeof(int) + realLength
+		if (destination.Length >= sizeof(int) && Real.GetByteCount() is var realLength
+			&& BitConverter.TryWriteBytes(destination, realLength) && destination.Length >= sizeof(int) + realLength
 			&& Real.TryWriteLittleEndian(destination.Slice(sizeof(int), realLength), out var realBytesWritten)
 			&& Imaginary.TryWriteLittleEndian(destination[(sizeof(int) + realBytesWritten)..], out var imaginaryBytesWritten)
 			&& sizeof(int) + realBytesWritten + imaginaryBytesWritten == destination.Length)
@@ -815,8 +962,21 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 		return false;
 	}
 
-	public static implicit operator LongComplex(LongReal value) => new(value, LongReal.Zero);
-	public static implicit operator LongComplex(Complex value) => new(value.Real, value.Imaginary);
+	public static implicit operator LongComplex(byte value) => new((uint)value);
+	public static implicit operator LongComplex(short value) => new(value, LongReal.MinMantissaLength);
+	public static implicit operator LongComplex(ushort value) => new((uint)value, LongReal.MinMantissaLength);
+	public static implicit operator LongComplex(int value) => new(value, LongReal.MinMantissaLength);
+	public static implicit operator LongComplex(uint value) => new(value);
+	public static implicit operator LongComplex(long value) => new(value);
+	public static implicit operator LongComplex(ulong value) => new(value);
+	public static implicit operator LongComplex(MpzT value) => new(value);
+	public static implicit operator LongComplex(MpuT value) => new(value);
+	public static implicit operator LongComplex(float value) => new((double)value);
+	public static implicit operator LongComplex(double value) => new(value);
+	public static explicit operator LongComplex(decimal value) => new(value);
+	public static implicit operator LongComplex(UnsignedLongReal value) => new(value);
+	public static implicit operator LongComplex(LongReal value) => new(value);
+	public static implicit operator LongComplex(Complex value) => new(value);
 	public static implicit operator LongComplex(System.Numerics.Complex value) => new(value.Real, value.Imaginary);
 	public static explicit operator Complex(LongComplex value) => new((double)value.Real, (double)value.Imaginary);
 	public static explicit operator System.Numerics.Complex(LongComplex value) =>
@@ -825,55 +985,421 @@ public readonly struct LongComplex(LongReal real, LongReal imaginary) : IComplex
 	public static LongComplex operator +(LongComplex value) => value;
 	public static LongComplex operator -(LongComplex value) => -(IComplexNumber<LongReal, LongComplex>)value;
 	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(byte left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, byte right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(short left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, short right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(ushort left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, ushort right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(int left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, int right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(uint left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, uint right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(long left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, long right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(ulong left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, ulong right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(MpuT left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, MpuT right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(MpzT left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongComplex operator +(LongComplex left, MpzT right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(decimal left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(LongComplex left, decimal right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
 	public static LongComplex operator +(LongReal left, LongComplex right) => right + left;
 	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
 	public static LongComplex operator +(LongComplex left, LongReal right) =>
 		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(LongDecimal left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(LongComplex left, LongDecimal right) =>
+		new(left.Real + right, left.Imaginary);
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(Deccomplex left, LongComplex right) => right + left;
+	/// <inheritdoc cref="operator +(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator +(LongComplex left, Deccomplex right) => (LongDeccomplex)left + right;
 	public static LongComplex operator +(LongComplex left, LongComplex right) =>
 		(IComplexNumber<LongReal, LongComplex>)left + right;
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(byte left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, byte right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(short left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, short right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(ushort left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, ushort right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(int left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, int right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(uint left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, uint right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(long left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, long right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(ulong left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, ulong right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(MpuT left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, MpuT right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(MpzT left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongComplex operator -(LongComplex left, MpzT right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(decimal left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(LongComplex left, decimal right) =>
+		new(left.Real - right, left.Imaginary);
 	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
 	public static LongComplex operator -(LongReal left, LongComplex right) => -(right - left);
 	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
 	public static LongComplex operator -(LongComplex left, LongReal right) =>
 		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(LongDecimal left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(LongComplex left, LongDecimal right) =>
+		new(left.Real - right, left.Imaginary);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(Deccomplex left, LongComplex right) => -(right - left);
+	/// <inheritdoc cref="operator -(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator -(LongComplex left, Deccomplex right) => (LongDeccomplex)left - right;
 	public static LongComplex operator -(LongComplex left, LongComplex right) =>
 		(IComplexNumber<LongReal, LongComplex>)left - right;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(byte left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, byte right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(short left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, short right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(ushort left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, ushort right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(int left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, int right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(uint left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, uint right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(long left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, long right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(ulong left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, ulong right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(MpuT left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, MpuT right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(MpzT left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongComplex operator *(LongComplex left, MpzT right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(decimal left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(LongComplex left, decimal right) =>
+		new(left.Real * right, left.Imaginary * right);
 	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
 	public static LongComplex operator *(LongReal left, LongComplex right) => right * left;
 	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
 	public static LongComplex operator *(LongComplex left, LongReal right) =>
 		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(LongDecimal left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(LongComplex left, LongDecimal right) =>
+		new(left.Real * right, left.Imaginary * right);
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(Deccomplex left, LongComplex right) => right * left;
+	/// <inheritdoc cref="operator *(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator *(LongComplex left, Deccomplex right) => (LongDeccomplex)left * right;
 	public static LongComplex operator *(LongComplex left, LongComplex right) =>
 		(IComplexNumber<LongReal, LongComplex>)left * right;
 	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(byte left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, byte right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(short left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, short right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(ushort left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, ushort right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(int left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, int right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(uint left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, uint right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(long left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, long right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(ulong left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, ulong right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(MpuT left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, MpuT right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(MpzT left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongComplex left, MpzT right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(decimal left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(LongComplex left, decimal right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongComplex operator /(LongReal left, LongComplex right) => (LongComplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
 	public static LongComplex operator /(LongComplex left, LongReal right) =>
 		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(LongDecimal left, LongComplex right) => (LongDeccomplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(LongComplex left, LongDecimal right) =>
+		new(left.Real / right, left.Imaginary / right);
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(Deccomplex left, LongComplex right) => (LongDeccomplex)left / right;
+	/// <inheritdoc cref="operator /(LongComplex, LongComplex)"/>
+	public static LongDeccomplex operator /(LongComplex left, Deccomplex right) => (LongDeccomplex)left / right;
 	public static LongComplex operator /(LongComplex left, LongComplex right) =>
 		(IComplexNumber<LongReal, LongComplex>)left / right;
 	static LongComplex IModulusOperators<LongComplex, LongComplex, LongComplex>.operator %(LongComplex left,
 		LongComplex right) => throw new NotSupportedException("Ошибка, остаток от деления не определен для комплексных чисел.");
 	/// <inheritdoc cref="IShiftOperators{TSelf, int, TSelf}.operator {{"/>
 	public static LongComplex operator <<(LongComplex x, int shiftAmount) =>
-		new(x.Real << shiftAmount, x.Imaginary << shiftAmount);
+		new(LongReal.IsNaN(x.Imaginary) ? LongReal.NaN : x.Real << shiftAmount,
+			LongReal.IsNaN(x.Real) ? LongReal.NaN : x.Imaginary << shiftAmount);
 	/// <inheritdoc cref="IShiftOperators{TSelf, int, TSelf}.operator {{"/>
 	public static LongComplex operator <<(LongComplex x, UnsignedLongReal shiftAmount) =>
-		new(x.Real << shiftAmount, x.Imaginary << shiftAmount);
+		new(LongReal.IsNaN(x.Imaginary) ? LongReal.NaN : x.Real << shiftAmount,
+			LongReal.IsNaN(x.Real) ? LongReal.NaN : x.Imaginary << shiftAmount);
 	/// <inheritdoc cref="IShiftOperators{TSelf, int, TSelf}.operator }}"/>
 	public static LongComplex operator >>(LongComplex x, int shiftAmount) =>
-		new(x.Real >> shiftAmount, x.Imaginary >> shiftAmount);
+		new(LongReal.IsNaN(x.Imaginary) ? LongReal.NaN : x.Real >> shiftAmount,
+			LongReal.IsNaN(x.Real) ? LongReal.NaN : x.Imaginary >> shiftAmount);
 	/// <inheritdoc cref="IShiftOperators{TSelf, int, TSelf}.operator }}"/>
 	public static LongComplex operator >>(LongComplex x, UnsignedLongReal shiftAmount) =>
-		new(x.Real >> shiftAmount, x.Imaginary >> shiftAmount);
+		new(LongReal.IsNaN(x.Imaginary) ? LongReal.NaN : x.Real >> shiftAmount,
+			LongReal.IsNaN(x.Real) ? LongReal.NaN : x.Imaginary >> shiftAmount);
 	public static LongComplex operator ++(LongComplex value) => new(value.Real + 1d, value.Imaginary);
 	public static LongComplex operator --(LongComplex value) => new(value.Real - 1d, value.Imaginary);
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(byte left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, byte right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(short left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, short right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(ushort left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, ushort right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(int left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, int right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(uint left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, uint right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(long left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, long right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(ulong left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, ulong right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(MpuT left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, MpuT right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(MpzT left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, MpzT right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(decimal left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, decimal right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
 	public static bool operator ==(LongReal left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
 	public static bool operator ==(LongComplex left, LongReal right) =>
-		left.Real == right && left.Imaginary == LongReal.Zero;
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongDecimal left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, LongDecimal right) =>
+		left.Real == right && left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(Deccomplex left, LongComplex right) => right == left;
+	/// <inheritdoc cref="operator ==(LongComplex, LongComplex)"/>
+	public static bool operator ==(LongComplex left, Deccomplex right) => (LongDeccomplex)left == right;
+	/// <inheritdoc cref="IEqualityOperators{LongComplex, LongComplex, bool}.operator =="/>
 	public static bool operator ==(LongComplex left, LongComplex right) =>
 		left.Real == right.Real && left.Imaginary == right.Imaginary;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(byte left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, byte right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(short left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, short right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(ushort left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, ushort right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(int left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, int right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(uint left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, uint right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(long left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, long right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(ulong left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, ulong right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(MpuT left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, MpuT right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(MpzT left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, MpzT right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(decimal left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, decimal right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
 	public static bool operator !=(LongReal left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
 	public static bool operator !=(LongComplex left, LongReal right) =>
-		left.Real != right || left.Imaginary != LongReal.Zero;
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongDecimal left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, LongDecimal right) =>
+		left.Real != right || !left.Imaginary.IsZero();
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(Deccomplex left, LongComplex right) => right != left;
+	/// <inheritdoc cref="operator !=(LongComplex, LongComplex)"/>
+	public static bool operator !=(LongComplex left, Deccomplex right) => (LongDeccomplex)left != right;
+	/// <inheritdoc cref="IEqualityOperators{LongComplex, LongComplex, bool}.operator !="/>
 	public static bool operator !=(LongComplex left, LongComplex right) =>
 		left.Real != right.Real || left.Imaginary != right.Imaginary;
 #pragma warning disable S3877

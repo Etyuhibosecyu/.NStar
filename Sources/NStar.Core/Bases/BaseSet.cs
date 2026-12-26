@@ -36,13 +36,10 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 			Add(item);
 	}
 
-	/// <inheritdoc/>
 	public override Memory<T> AsMemory(int index, int length) => List<T>.ReturnOrConstruct(this).AsMemory(index, length);
 
-	/// <inheritdoc/>
 	public override Span<T> AsSpan(int index, int length) => List<T>.ReturnOrConstruct(this).AsSpan(index, length);
 
-	/// <inheritdoc/>
 	public override void Clear(bool deep) => base.Clear(true);
 
 	protected override void ClearInternal(int index, int length)
@@ -51,7 +48,6 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 			SetInternal(i, default!);
 	}
 
-	/// <inheritdoc/>
 	public override bool Contains(T? item, int index, int length) => item is not null && IndexOf(item, index, length) >= 0;
 
 	/// <summary>
@@ -93,7 +89,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// Заменяет содержимое данного множества на пустое множество или множество из одного указанного элемента.
 	/// (Выдает ошибку, если <paramref name="length"/> больше 1.)
 	/// </summary>
-	/// <param name="item">Элемент для добавления (см. <see cref="RedStarLinq.Fill{T}(T, int)"/>).</param>
+	/// <param name="item">Элемент для добавления (см. <see cref="RedStarSoftLinq.Fill{T}(T, int)"/>).</param>
 	/// <param name="length">0 или 1 (иначе метод выдаст ошибку).</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public override TCertain FillInPlace(T item, int length)
@@ -171,21 +167,21 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции. Используйте IndexOf() вместо него.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override int LastIndexOf(IEnumerable<T> collection, int index, int length, out int collectionLength) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции. Используйте IndexOf() вместо него.");
 
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции. Используйте IndexOfAny() вместо него.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override int LastIndexOfAny(IEnumerable<T> collection, int index, int length) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции. Используйте IndexOfAny() вместо него.");
 
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции. Используйте IndexOfAnyExcluding() вместо него.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override int LastIndexOfAnyExcluding(IEnumerable<T> collection, int index, int length) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -211,7 +207,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain Pad(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -220,7 +216,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain PadInPlace(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -229,7 +225,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain PadLeft(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -238,7 +234,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain PadLeftInPlace(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -247,7 +243,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain PadRight(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -256,7 +252,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain PadRightInPlace(int length, T value) =>
 		throw new NotSupportedException("Этот метод не поддерживается в этой коллекции."
@@ -265,7 +261,7 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 	/// <summary>
 	/// Этот метод не поддерживается в этой коллекции.
 	/// Если он нужен вам, используйте один из видов списков, а не множеств.
-	/// (Выбрасывает исключение NotSupportedException.)
+	/// (Выбрасывает исключение <see cref="NotSupportedException"/>.)
 	/// </summary>
 	public override TCertain Repeat(int length) => length switch
 	{
@@ -274,7 +270,6 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 		_ => throw new ArgumentOutOfRangeException(nameof(length)),
 	};
 
-	/// <inheritdoc/>
 	public override TCertain Replace(IEnumerable<T> collection)
 	{
 		if (ReferenceEquals(this, collection))
@@ -283,7 +278,6 @@ public abstract class BaseSet<T, TCertain> : BaseList<T, TCertain>, ISet<T> wher
 		return AddRange(collection);
 	}
 
-	/// <inheritdoc/>
 	public override TCertain Replace(ReadOnlySpan<T> span)
 	{
 		ClearInternal();

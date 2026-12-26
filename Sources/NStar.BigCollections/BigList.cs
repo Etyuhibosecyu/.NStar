@@ -2,7 +2,7 @@
 global using NStar.BufferLib;
 global using NStar.Dictionaries;
 global using NStar.Core;
-global using NStar.Linq;
+global using NStar.ExtLinq;
 global using NStar.MathLib;
 global using NStar.SumCollections;
 global using System;
@@ -114,7 +114,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 	}
 
 	protected BigList(MpzT capacity, ReadOnlySpan<T> collection, int subbranchesBitLength = -1, int leafSizeBitLength = -1)
-		: this(RedStarLinqMath.Max(capacity, collection.Length), subbranchesBitLength, leafSizeBitLength)
+		: this(RedStarSoftLinqMath.Max(capacity, collection.Length), subbranchesBitLength, leafSizeBitLength)
 	{
 		ConstructFromList(collection.ToArray());
 #if VERIFY
@@ -484,7 +484,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			}
 		}
 		else if (collection.TryGetLengthEasily(out _))
-			ConstructFromList(RedStarLinq.ToList(collection));
+			ConstructFromList(RedStarSoftLinq.ToList(collection));
 		else
 		{
 			using var en = collection.GetEnumerator();
@@ -813,7 +813,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		}
 		Debug.Assert(high is not null);
 		var newFragment = fragment << SubbranchesBitLength;
-		var value2 = RedStarLinqMath.Min(value, newFragment);
+		var value2 = RedStarSoftLinqMath.Min(value, newFragment);
 		if (_capacity < newFragment)
 		{
 			var targetFragment2 = fragment == LeafSize ? 1 : fragment >> SubbranchesBitLength;
@@ -859,8 +859,8 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		while (fragment < targetFragment)
 		{
 			newFragment = fragment << SubbranchesBitLength;
-			value2 = RedStarLinqMath.Min(value, newFragment << SubbranchesBitLength);
-			var highCount = (int)RedStarLinqMath.Min(GetArrayLength(value2, newFragment), Subbranches);
+			value2 = RedStarSoftLinqMath.Min(value, newFragment << SubbranchesBitLength);
+			var highCount = (int)RedStarSoftLinqMath.Min(GetArrayLength(value2, newFragment), Subbranches);
 			var oldHigh = high;
 			var oldHighLength = highLength;
 			high = new(highCount) { CapacityCreator(0) };
@@ -948,7 +948,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		for (; first.high is not null; first = first.high[0])
 		{
 			first.highLength = highCount >= 1 << 6 ? [preservedLow.Length] : null;
-			first.high[0]._capacity = RedStarLinqMath.Min(first.fragment, value);
+			first.high[0]._capacity = RedStarSoftLinqMath.Min(first.fragment, value);
 		}
 		ArgumentNullException.ThrowIfNull(first.low);
 		// Вставляем первый лист
@@ -1546,7 +1546,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 				MoveRange((this2, shiftedIntIndexSum, this2, intIndexSum, restIndex, MoveRangeMode.Copy));
 			else
 			{
-				var copyLength = RedStarLinqMath.Min(restIndex, high[intIndex].Length);
+				var copyLength = RedStarSoftLinqMath.Min(restIndex, high[intIndex].Length);
 				MoveRange((high[shiftedIntIndex], ProcessReverse(high[shiftedIntIndex], 0, copyLength),
 					high[intIndex], 0, copyLength, MoveRangeMode.Copy));
 				MoveRange((high[shiftedIntIndex], ProcessReverse(high[shiftedIntIndex], copyLength, restIndex - copyLength),
@@ -1663,7 +1663,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 				+ (source.high.Length - effectiveHighLength - 1) * source.fragment + source.high[^1].Capacity
 				>= oldTargetLength)
 				break;
-			var amount = RedStarLinqMath.Min(source.fragment - highLengthBeforeI, targetLength);
+			var amount = RedStarSoftLinqMath.Min(source.fragment - highLengthBeforeI, targetLength);
 			if (amount <= 0)
 				break;
 			var highAtI = source.high[i];
@@ -1773,13 +1773,13 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		var targetCapacity = (source.HasSufficientLength(0) ? (sourceEffectiveHighLength - 1)
 			* source.fragment + source.LastEffectiveLength() : 0) + increment;
 		if (source.Capacity < targetCapacity)
-			source.IncreaseCapacity(RedStarLinqMath.Min(RedStarLinqMath.Max(source.DirectLength << 1, targetCapacity),
+			source.IncreaseCapacity(RedStarSoftLinqMath.Min(RedStarSoftLinqMath.Max(source.DirectLength << 1, targetCapacity),
 				source.fragment << source.SubbranchesBitLength), source.fragment);
 		sourceEffectiveHighLength = source.EffectiveHighLength();
 		var leftIncrement = increment;
 		if (source.HasSufficientLength(0) && source.LastEffectiveLength() != source.fragment)
 		{
-			var leftToFragment = RedStarLinqMath.Min(source.fragment
+			var leftToFragment = RedStarSoftLinqMath.Min(source.fragment
 				- source.high[sourceEffectiveHighLength - 1].Length, leftIncrement);
 			leftIncrement -= leftToFragment;
 			stack.Insert(stackIndex, (null!, -1, source.high[sourceEffectiveHighLength - 1], -1,
@@ -2010,7 +2010,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		Debug.Assert((source.low is not null || destination.fragment > source.fragment)
 			&& destination.high is not null);
 		// Диапазон "копируется в буфер" справа налево, а вставляется слева направо
-		var previousPart = RedStarLinqMath.Min((destination.HasSufficientLength(indexes.Start.IntIndex + 1)
+		var previousPart = RedStarSoftLinqMath.Min((destination.HasSufficientLength(indexes.Start.IntIndex + 1)
 			? destination.high[indexes.Start.IntIndex].Length : fragment) - indexes.Start.RestIndex, length);
 		var newSize = indexes.Start.RestIndex + previousPart;
 		var oldSize = destination.high[indexes.Start.IntIndex].Length;
@@ -2051,7 +2051,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		Debug.Assert((source.low is not null || destination.fragment > source.fragment)
 			&& destination.high is not null);
 		// Диапазон копируется слева направо
-		var previousPart = RedStarLinqMath.Min((destination.HasSufficientLength(indexes.Start.IntIndex + 1)
+		var previousPart = RedStarSoftLinqMath.Min((destination.HasSufficientLength(indexes.Start.IntIndex + 1)
 			? destination.high[indexes.Start.IntIndex].Length : fragment) - indexes.Start.RestIndex, length);
 		var newSize = indexes.Start.RestIndex + previousPart;
 		var oldSize = destination.high[indexes.Start.IntIndex].Length;
@@ -2064,7 +2064,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			ProcessReverse(destination.high[indexes.Start.IntIndex],
 			indexes.Start.RestIndex, previousPart, newSize), previousPart, mode & ~MoveRangeMode.SpecialMode));
 		destination.highLength?.SetOrAdd(indexes.Start.IntIndex,
-			RedStarLinqMath.Max(destination.highLength.Length
+			RedStarSoftLinqMath.Max(destination.highLength.Length
 			> indexes.Start.IntIndex ? destination.high[indexes.Start.IntIndex].Length : 0,
 			indexes.Start.RestIndex + previousPart));
 		for (var i = indexes.Start.IntIndex + 1; i < indexes.End.IntIndex; i++)
@@ -2374,9 +2374,9 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			currentDestination = destination.high[iDestination];
 			var destinationMax = destination.HasSufficientLength(iDestination + 1)
 				? currentDestination.Length : fragment;
-			step = RedStarLinqMath.Min(sourceCurrentRestIndex, destinationMax - destinationCurrentRestIndex, leftLength);
+			step = RedStarSoftLinqMath.Min(sourceCurrentRestIndex, destinationMax - destinationCurrentRestIndex, leftLength);
 			var sourceThresholdReached = (sourceCurrentRestIndex -= step) == 0;
-			var newSize = RedStarLinqMath.Min(destinationMax, destinationCurrentRestIndex + leftLength);
+			var newSize = RedStarSoftLinqMath.Min(destinationMax, destinationCurrentRestIndex + leftLength);
 			if (currentDestination.Length <= 1)
 				currentDestination.bReversed = false;
 			var oldSize = currentDestination.Length;
@@ -2422,7 +2422,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			}
 		}
 		destination.highLength?.SetOrAdd(destinationIndexes.End.IntIndex,
-			RedStarLinqMath.Max(destination.HasSufficientLength(destinationIndexes.End.IntIndex)
+			RedStarSoftLinqMath.Max(destination.HasSufficientLength(destinationIndexes.End.IntIndex)
 			? destination.high[destinationIndexes.End.IntIndex].Length : 0, destinationIndexes.End.RestIndex + 1));
 		if ((mode & MoveRangeMode.Copy) == 0)
 		{
@@ -2468,15 +2468,15 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			if (source != destination)
 				sourceEffectiveLength = source.high[iSource].Length;
 			else
-				sourceEffectiveLength = RedStarLinqMath.Max(highLengthPool.TryGetValue(iSource, out var poolLength)
+				sourceEffectiveLength = RedStarSoftLinqMath.Max(highLengthPool.TryGetValue(iSource, out var poolLength)
 					? poolLength : 0, source.high[iSource].Length);
-			step = RedStarLinqMath.Min(sourceEffectiveLength - sourceCurrentRestIndex,
+			step = RedStarSoftLinqMath.Min(sourceEffectiveLength - sourceCurrentRestIndex,
 				destinationMax - destinationCurrentRestIndex, leftLength);
 			if ((mode & MoveRangeMode.Copy) == 0)
 				SetupSkipRest();
 			if (currentDestination.Length <= 1)
 				currentDestination.bReversed = false;
-			var newSize = RedStarLinqMath.Min(destinationMax, destinationCurrentRestIndex + leftLength);
+			var newSize = RedStarSoftLinqMath.Min(destinationMax, destinationCurrentRestIndex + leftLength);
 			var oldSize = currentDestination.Length;
 			if (skipRestNext)
 				newSize = destinationCurrentRestIndex + step;
@@ -2576,7 +2576,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 				<= destination.high.Length;
 			if (skipRest
 				&& (iSource != sourceIndexes.End.IntIndex || sourceIndexes.End.RestIndex + 1 == sourceEffectiveLength))
-				step = RedStarLinqMath.Min(sourceEffectiveLength - sourceCurrentRestIndex,
+				step = RedStarSoftLinqMath.Min(sourceEffectiveLength - sourceCurrentRestIndex,
 					fragment - destinationCurrentRestIndex, leftLength);
 			skipRestNext |= skipRest || toEnd && destinationCurrentRestIndex + step >= currentDestination.Length
 				&& !(currentDestination.bReversed && currentDestination.Length != 0)
@@ -2629,7 +2629,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 		var leftLength = length;
 		while (leftLength > 0)
 		{
-			step = RedStarLinqMath.Min(sourceCurrentRestIndex, destinationCurrentRestIndex, leftLength);
+			step = RedStarSoftLinqMath.Min(sourceCurrentRestIndex, destinationCurrentRestIndex, leftLength);
 			var sourceThresholdReached = (sourceCurrentRestIndex -= step) == 0;
 			var destinationThresholdReached = (destinationCurrentRestIndex -= step) == 0;
 			currentSource = source.high[iSource];
@@ -2714,7 +2714,7 @@ public abstract class BigList<T, TCertain, TLow> : BaseBigList<T, TCertain, TLow
 			source.low.Remove((int)sourceIndex, (int)length);
 		}
 #if VERIFY
-		Debug.Assert(destination.Length == RedStarLinqMath.Max(oldLength, destinationIndex + length));
+		Debug.Assert(destination.Length == RedStarSoftLinqMath.Max(oldLength, destinationIndex + length));
 		source.Verify();
 		destination.Verify();
 #endif

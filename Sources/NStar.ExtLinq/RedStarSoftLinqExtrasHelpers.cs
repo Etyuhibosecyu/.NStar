@@ -1,6 +1,6 @@
-﻿namespace NStar.Linq;
+﻿namespace NStar.ExtLinq;
 
-public class ArrayEComparer<T> : Core.ListEComparer<T>, G.IEqualityComparer<T[]>
+public class ArrayEComparer<T> : ListEComparer<T>, G.IEqualityComparer<T[]>
 {
 	public ArrayEComparer() : base()
 	{

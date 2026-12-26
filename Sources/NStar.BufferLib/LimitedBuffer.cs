@@ -128,7 +128,6 @@ public abstract partial class LimitedBuffer<T, TCertain> : BaseList<T, TCertain>
 
 	~LimitedBuffer() => DisposeInternal();
 
-	/// <inheritdoc/>
 	public override int Capacity
 	{
 		get => _items?.Length ?? 0;
@@ -175,9 +174,9 @@ public abstract partial class LimitedBuffer<T, TCertain> : BaseList<T, TCertain>
 		return (TCertain)this;
 	}
 
-	public override Memory<T> AsMemory(int index, int length) => RedStarLinq.ToArray(GetSlice(index, length)).AsMemory();
+	public override Memory<T> AsMemory(int index, int length) => RedStarSoftLinq.ToArray(GetSlice(index, length)).AsMemory();
 
-	public override Span<T> AsSpan(int index, int length) => RedStarLinq.ToArray(GetSlice(index, length)).AsSpan();
+	public override Span<T> AsSpan(int index, int length) => RedStarSoftLinq.ToArray(GetSlice(index, length)).AsSpan();
 
 	protected override void ClearInternal(int index, int length)
 	{

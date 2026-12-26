@@ -15,14 +15,14 @@ public class FakeIndexesException : Exception
 	public FakeIndexesException(string? message, Exception? innerException) : base(message, innerException) { }
 }
 
-public static class RedStarLinqParallel
+public static class RedStarSoftLinqParallel
 {
 	public static List<T> PRemoveDoubles<T, TResult>(this G.IReadOnlyList<T> source, Func<T, TResult> function)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = [];
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -40,7 +40,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = [];
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -56,7 +56,7 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = [];
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -73,7 +73,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(comparer);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -91,7 +91,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(comparer);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -107,7 +107,7 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(comparer);
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -124,7 +124,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -142,7 +142,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -158,7 +158,7 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(new EComparer<T>(equalFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -175,7 +175,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction, hashCodeFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -193,7 +193,7 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction, hashCodeFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -209,7 +209,7 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(new EComparer<T>(equalFunction, hashCodeFunction));
 		var length = source.Count;
-		var result = RedStarLinq.EmptyList<T>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -226,8 +226,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = [];
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -251,8 +251,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = [];
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -274,8 +274,8 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = [];
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -298,8 +298,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(comparer);
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -323,8 +323,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(comparer);
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -346,8 +346,8 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(comparer);
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -370,8 +370,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -395,8 +395,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -418,8 +418,8 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(new EComparer<T>(equalFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -442,8 +442,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction, hashCodeFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -467,8 +467,8 @@ public static class RedStarLinqParallel
 		ArgumentNullException.ThrowIfNull(function);
 		ParallelHashSet<TResult> hs = new(new EComparer<TResult>(equalFunction, hashCodeFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];
@@ -490,8 +490,8 @@ public static class RedStarLinqParallel
 	{
 		ParallelHashSet<T> hs = new(new EComparer<T>(equalFunction, hashCodeFunction));
 		var length = Min(source.Count, source2.Count);
-		var result = RedStarLinq.EmptyList<T>(length);
-		var result2 = RedStarLinq.EmptyList<T2>(length);
+		var result = RedStarSoftLinq.EmptyList<T>(length);
+		var result2 = RedStarSoftLinq.EmptyList<T2>(length);
 		Parallel.For(0, length, i =>
 		{
 			var item = source[i];

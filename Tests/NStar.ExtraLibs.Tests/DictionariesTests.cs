@@ -70,7 +70,7 @@ public static class BaseDictionaryTests<TKey, TValue, TCertain> where TKey : not
 			Assert.IsTrue(dic.All(x => dic2.TryGetValue(x.Key, out var value) && x.Value.Equals(value)));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(25, _ => (CreateVar(newKeyFunc(), out var key), dic.TryGetValue(key, out var value) ? value : newValueFunc()));
+			var arr = RedStarSoftLinq.FillArray(25, _ => (CreateVar(newKeyFunc(), out var key), dic.TryGetValue(key, out var value) ? value : newValueFunc()));
 			collectionActions.Random(random)(arr);
 			Assert.HasCount(dic.Length, dic2);
 			Assert.IsTrue(dic.All(x => dic2.TryGetValue(x.Key, out var value) && x.Value.Equals(value)));
@@ -89,7 +89,7 @@ public class DictionaryTests
 	public void ComplexTest() => BaseDictionaryTests<int, int, Dictionary<int, int>>.ComplexTest(() =>
 	{
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
-		var arr = RedStarLinq.FillArray(random.Next(1, 100), _ => (random.Next(100), random.Next(1, 100)));
+		var arr = RedStarSoftLinq.FillArray(random.Next(1, 100), _ => (random.Next(100), random.Next(1, 100)));
 		Dictionary<int, int> dic = new(arr);
 		return (dic, arr);
 	}, () => random.Next(16), () => random.Next(1, 16), () => (random.Next(100), random.Next(100)));
@@ -103,160 +103,160 @@ public class DictionaryTests
 		var funcs = new[]
 		{
 			(Random random) => new Dictionary<int, int>(), random => new(1600), random => new(1600),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next()))),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next()))),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x))),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1))),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), (x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next()))),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next()))),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(50), _ => (random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<(int, int)>)RedStarSoftLinq.Fill(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x))),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Item1 / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1))),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => (random.Next(), random.Next())).RemoveDoubles(x => x.Item1 / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2).ToArray(), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>((G.IEnumerable<G.KeyValuePair<int, int>>)RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), (x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), (x, y) => x / 2 == y / 2, x => x / 2)),
 		};
 		var funcs2 = new[]
 		{
 			(Random random) => new G.Dictionary<int, int>(), random => new(1600), random => new(1600),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
-			random => new(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(RedStarLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.Select(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
-			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next()))),
+			random => new(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2)),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(RedStarSoftLinq.Fill(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.Select(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), x => x), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
+			random => new(new G.Dictionary<int, int>(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(5, 50000), _ => new G.KeyValuePair<int, int>(random.Next(), random.Next())).RemoveDoubles(x => x.Key / 2), _ => random.Next(10) == -1), new EComparer<int>((x, y) => x / 2 == y / 2, x => x / 2))),
 		};
 		for (var i = 0; i < 5000; i++)
 		{
 			var a = funcs.Random(random)(random);
 			var b = funcs2.Random(random2)(random2);
-			Assert.IsTrue(RedStarLinq.Equals(a, b));
+			Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
 			a.TryAdd(random.Next(), random.Next());
 			b.TryAdd(random2.Next(), random2.Next());
@@ -268,63 +268,63 @@ public class DictionaryTests
 	{
 		var a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"));
 		var b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN"), ("OOO", "OOO"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN"), ("OOO", "OOO")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = (Dictionary<string, string>)(("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN"), ("OOO", "OOO"), ("PPP", "PPP"));
 		b = new Dictionary<string, string>([("AAA", "AAA"), ("BBB", "BBB"), ("CCC", "CCC"), ("DDD", "DDD"), ("EEE", "EEE"), ("FFF", "FFF"), ("GGG", "GGG"), ("HHH", "HHH"), ("III", "III"), ("JJJ", "JJJ"), ("KKK", "KKK"), ("LLL", "LLL"), ("MMM", "MMM"), ("NNN", "NNN"), ("OOO", "OOO"), ("PPP", "PPP")]);
-		Assert.IsTrue(RedStarLinq.Equals(a, b));
+		Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 	}
 }
@@ -338,7 +338,7 @@ public class MirrorTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.Fill(16, _ => (random.Next(16), random.Next(1, 16))).RemoveDoubles(x => x.Item1).RemoveDoubles(x => x.Item2).ToArray();
+		var arr = RedStarSoftLinq.Fill(16, _ => (random.Next(16), random.Next(1, 16))).RemoveDoubles(x => x.Item1).RemoveDoubles(x => x.Item2).ToArray();
 		Mirror<int, int> mir = new(arr);
 		var dic = E.ToDictionary(arr, x => x.Item1, x => x.Item2);
 		var dic2 = E.ToDictionary(arr, x => x.Item2, x => x.Item1);
@@ -352,8 +352,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			var index = random.Next(16);
@@ -369,8 +369,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -397,8 +397,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -422,8 +422,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -449,8 +449,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -471,7 +471,7 @@ public class MirrorTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.Fill(16, _ => (random.Next(16).ToString(), random.Next(1, 16).ToString())).RemoveDoubles(x => x.Item1).RemoveDoubles(x => x.Item2).ToArray();
+		var arr = RedStarSoftLinq.Fill(16, _ => (random.Next(16).ToString(), random.Next(1, 16).ToString())).RemoveDoubles(x => x.Item1).RemoveDoubles(x => x.Item2).ToArray();
 		Mirror<string, string> mir = new(arr);
 		var dic = E.ToDictionary(arr, x => x.Item1, x => x.Item2);
 		var dic2 = E.ToDictionary(arr, x => x.Item2, x => x.Item1);
@@ -485,8 +485,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			var index = random.Next(16).ToString();
@@ -502,8 +502,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -530,8 +530,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -555,8 +555,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -582,8 +582,8 @@ public class MirrorTests
 			}
 			Assert.HasCount(mir.Length, dic);
 			Assert.HasCount(mir.Length, dic2);
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
-			Assert.IsTrue(RedStarLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic, (x, y) => x.Key == y.Key && x.Value == y.Value));
+			Assert.IsTrue(RedStarSoftLinq.Equals(mir, dic2, (x, y) => x.Key == y.Value && x.Value == y.Key));
 		}, () =>
 		{
 			if (mir.Length == 0) return;
@@ -606,7 +606,7 @@ public class SortedDictionaryTests
 	public void ComplexTest() => BaseDictionaryTests<int, int, SortedDictionary<int, int>>.ComplexTest(() =>
 	{
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
-		var arr = RedStarLinq.FillArray(random.Next(1, 100), _ => (random.Next(100), random.Next(1, 100)));
+		var arr = RedStarSoftLinq.FillArray(random.Next(1, 100), _ => (random.Next(100), random.Next(1, 100)));
 		SortedDictionary<int, int> dic = new(arr);
 		return (dic, arr);
 	}, () => random.Next(16), () => random.Next(1, 16), () => (random.Next(100), random.Next(100)));

@@ -13,7 +13,7 @@ public class FastDelHashSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(16));
 		var toInsert = Array.Empty<int>();
 		FastDelHashSet<int> fhs = new(arr);
 		G.HashSet<int> gs = [.. arr];
@@ -44,7 +44,7 @@ public class FastDelHashSetTests
 		} };
 		var collectionActions2 = new[] { () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			fhs.AddRange(toInsert);
 			gs.UnionWith(toInsert);
 			Assert.IsTrue(fhs.SetEquals(gs));
@@ -52,8 +52,7 @@ public class FastDelHashSetTests
 		}, () =>
 		{
 			var n = random.Next(fhs.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
-			var fhs2 = fhs.Copy();
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			fhs.Insert(n, toInsert);
 			gs.UnionWith(toInsert);
 			Assert.IsTrue(fhs.SetEquals(gs));
@@ -99,7 +98,7 @@ public class FastDelHashSetTests
 			Assert.IsTrue(gs.SetEquals(fhs));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random.Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 			collectionActions.Random(random)(arr);
 			Assert.IsTrue(fhs.SetEquals(gs));
 			Assert.IsTrue(gs.SetEquals(fhs));
@@ -164,7 +163,7 @@ public class ParallelHashSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(16));
 		var toInsert = Array.Empty<int>();
 		ParallelHashSet<int> phs = new(arr);
 		G.HashSet<int> gs = [.. arr];
@@ -195,7 +194,7 @@ public class ParallelHashSetTests
 		} };
 		var collectionActions2 = new[] { () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			phs.AddRange(toInsert);
 			gs.UnionWith(toInsert);
 			Assert.IsTrue(phs.SetEquals(gs));
@@ -203,7 +202,7 @@ public class ParallelHashSetTests
 		}, () =>
 		{
 			var n = random.Next(phs.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			phs.Insert(n, toInsert);
 			gs.UnionWith(toInsert);
 			Assert.IsTrue(phs.SetEquals(gs));
@@ -249,7 +248,7 @@ public class ParallelHashSetTests
 			Assert.IsTrue(gs.SetEquals(phs));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random.Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 			collectionActions.Random(random)(arr);
 			Assert.IsTrue(phs.SetEquals(gs));
 			Assert.IsTrue(gs.SetEquals(phs));
@@ -293,7 +292,7 @@ public class ParallelHashSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(65536, _ => random.Next(24576));
+			var arr = RedStarSoftLinq.FillArray(65536, _ => random.Next(24576));
 			var phs = new ParallelHashSet<int>(arr);
 			var gs = new G.HashSet<int>(arr);
 			Assert.IsTrue(phs.SetEquals(gs));
@@ -304,18 +303,17 @@ public class ParallelHashSetTests
 	[TestMethod]
 	public void CrashTest()
 	{
-		var random = RedStarLinq.FillArray(Environment.ProcessorCount, _ =>
+		var random = RedStarSoftLinq.FillArray(Environment.ProcessorCount, _ =>
 			Lock(Global.lockObj, () => new Random(Global.random.Next())));
-		var sw = Stopwatch.StartNew();
-		var lockObj = RedStarLinq.FillArray(random.Length, _ => new object());
-		var arr = RedStarLinq.FillArray(16, _ => random[0].Next(16));
+		var lockObj = RedStarSoftLinq.FillArray(random.Length, _ => new object());
+		var arr = RedStarSoftLinq.FillArray(16, _ => random[0].Next(16));
 		var toInsert = Array.Empty<int>();
 		ParallelHashSet<int> phs = new(arr);
 		var collectionActions = new[] { (int[] arr) => phs.ExceptWith(arr), phs.IntersectWith, phs.SymmetricExceptWith, phs.UnionWith };
 		var collectionActions2 = new[] { (int tn) =>
 		{
 			lock (lockObj[tn % random.Length])
-				toInsert = RedStarLinq.FillArray(random[tn].Next(6), _ => random[tn].Next(16));
+				toInsert = RedStarSoftLinq.FillArray(random[tn].Next(6), _ => random[tn].Next(16));
 			phs.AddRange(toInsert);
 		}, tn =>
 		{
@@ -323,7 +321,7 @@ public class ParallelHashSetTests
 			lock (lockObj[tn % random.Length])
 			{
 				n = random[tn].Next(phs.Length);
-				toInsert = RedStarLinq.FillArray(random[tn].Next(6), _ => random[tn].Next(16));
+				toInsert = RedStarSoftLinq.FillArray(random[tn].Next(6), _ => random[tn].Next(16));
 			}
 			phs.Insert(n, toInsert);
 		}, tn =>
@@ -372,7 +370,7 @@ public class ParallelHashSetTests
 			phs.RemoveValue(n);
 		}, tn =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random[tn].Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random[tn].Next(16));
 			collectionActions.Random(random[tn])(arr);
 		}, tn => collectionActions2.Random(random[tn])(tn) };
 		Task.Factory.StartNew(() =>
@@ -386,7 +384,7 @@ public class ParallelHashSetTests
 					});
 			if (counter++ < 1000)
 				goto l1;
-		}, TestContext.CancellationTokenSource.Token);
+		}, TestContext.CancellationToken);
 		Thread.Sleep(60000);
 		return;
 	}
@@ -403,7 +401,7 @@ public class TreeHashSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(16));
 		TreeHashSet<int> ths = new(arr);
 		G.HashSet<int> gs = [.. arr];
 		var collectionActions = new[] { (int[] arr) =>
@@ -457,7 +455,7 @@ public class TreeHashSetTests
 			Assert.IsTrue(gs.SetEquals(ths));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random.Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 			collectionActions.Random(random)(arr);
 			Assert.IsTrue(ths.SetEquals(gs));
 			Assert.IsTrue(gs.SetEquals(ths));

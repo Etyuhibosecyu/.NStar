@@ -488,10 +488,10 @@ public abstract class BaseBigList<T, TCertain, TLow> : IBigList<T>, ICloneable, 
 		if (length == 0 || !collection.Any())
 			return -1;
 		if (collection is not G.IList<T> list)
-			list = RedStarLinq.ToList(collection);
+			list = RedStarSoftLinq.ToList(collection);
 		var m = list.Count;
-		var suffshift = RedStarLinq.FillArray(m, m + 1);
-		var z = RedStarLinq.FillArray(0, m);
+		var suffshift = RedStarSoftLinq.FillArray(m, m + 1);
+		var z = RedStarSoftLinq.FillArray(0, m);
 		for (int j = 1, maxZidx = 0, maxZ = 0; j < m; ++j)
 		{
 			if (j <= maxZ)

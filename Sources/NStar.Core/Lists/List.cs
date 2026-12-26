@@ -137,7 +137,6 @@ public abstract partial class List<T, TCertain> : BaseList<T, TCertain> where TC
 
 	~List() => DisposeInternal();
 
-	/// <inheritdoc/>
 	public override int Capacity
 	{
 		get => _items?.Length ?? 0;
@@ -160,7 +159,6 @@ public abstract partial class List<T, TCertain> : BaseList<T, TCertain> where TC
 		}
 	}
 
-	/// <inheritdoc/>
 	public override Memory<T> AsMemory(int index, int length)
 	{
 		ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -172,7 +170,6 @@ public abstract partial class List<T, TCertain> : BaseList<T, TCertain> where TC
 		return MemoryExtensions.AsMemory(_items, index, length);
 	}
 
-	/// <inheritdoc/>
 	public override Span<T> AsSpan(int index, int length)
 	{
 		ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -284,7 +281,6 @@ public abstract partial class List<T, TCertain> : BaseList<T, TCertain> where TC
 		return Array.IndexOf(_items, item, index, length);
 	}
 
-	/// <inheritdoc/>
 	public override TCertain Insert(int index, T item)
 	{
 		if ((uint)index > (uint)_size)
@@ -624,7 +620,7 @@ public abstract partial class List<T, TCertain> : BaseList<T, TCertain> where TC
 	{
 		if (fasterButMoreMemory)
 		{
-			RedStarLinq.ToList(this, function).Sort(this, index, length, comparer);
+			RedStarSoftLinq.ToList(this, function).Sort(this, index, length, comparer);
 			Changed();
 			return (TCertain)this;
 		}

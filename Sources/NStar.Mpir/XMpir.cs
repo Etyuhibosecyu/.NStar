@@ -67,10 +67,10 @@ public static partial class Mpir
 		if (__retval != 0) HandleError(__retval);
 		return result;
 	}
-	internal static mpz_intptr MpzInitSetStr(string str, uint Base)
+	internal static mpz_intptr MpzInitSetStr(ReadOnlySpan<char> str, uint Base)
 	{
 		int __retval;
-		var __ba_str = Encoding.UTF8.GetBytes(str + "\0");
+		var __ba_str = Encoding.UTF8.GetBytes([.. str, '\0']);
 		__retval = xmpir_malloc(out var __str, str.Length + 1);
 		if (__retval != 0) HandleError(__retval);
 		Marshal.Copy(__ba_str, 0, __str, str.Length + 1);
@@ -701,8 +701,7 @@ public static partial class Mpir
 	}
 	public static int MpzCmp(MpzT op1, MpzT? op2)
 	{
-		if (op2 is null)
-			return 1;
+		op2 ??= 0;
 		var __retval = xmpir_mpz_cmp(out var result, op1.val, op2.val);
 		if (__retval != 0) HandleError(__retval);
 		return result;

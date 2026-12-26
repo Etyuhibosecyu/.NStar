@@ -2,7 +2,7 @@
 
 namespace NStar.Core;
 
-public static class RedStarLinq
+public static class RedStarSoftLinq
 {
 	public static bool All<T>(this IEnumerable<T> source, Func<T, bool> function) => Enumerable.All(source, function);
 	public static bool Any<T>(this IEnumerable<T> source) => Enumerable.Any(source);

@@ -121,9 +121,9 @@ public abstract class BaseList<T, TCertain> : BaseMutableIndexable<T, TCertain>,
 
 	/// <summary>
 	/// Добавляет в конец данной коллекции последовательность шаблонных элементов
-	/// (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).
+	/// (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).
 	/// </summary>
-	/// <param name="function">Шаблон (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).</param>
+	/// <param name="function">Шаблон (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).</param>
 	/// <param name="length">Количество добавляемых элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain AddSeries(Func<int, T> function, int length)
@@ -136,18 +136,18 @@ public abstract class BaseList<T, TCertain> : BaseMutableIndexable<T, TCertain>,
 
 	/// <summary>
 	/// Добавляет в конец данной коллекции последовательность шаблонных элементов
-	/// (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).
+	/// (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).
 	/// </summary>
-	/// <param name="function">Шаблон (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).</param>
+	/// <param name="function">Шаблон (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).</param>
 	/// <param name="length">Количество добавляемых элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain AddSeries(int length, Func<int, T> function) => AddSeries(function, length);
 
 	/// <summary>
 	/// Добавляет в конец данной коллекции последовательность одинаковых элементов
-	/// (подробнее см. <see cref="RedStarLinq.Fill{T}(T, int)"/>).
+	/// (подробнее см. <see cref="RedStarSoftLinq.Fill{T}(T, int)"/>).
 	/// </summary>
-	/// <param name="item">Элемент для добавления (см. <see cref="RedStarLinq.Fill{T}(T, int)"/>).</param>
+	/// <param name="item">Элемент для добавления (см. <see cref="RedStarSoftLinq.Fill{T}(T, int)"/>).</param>
 	/// <param name="length">Количество добавляемых элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain AddSeries(T item, int length)
@@ -319,7 +319,6 @@ public abstract class BaseList<T, TCertain> : BaseMutableIndexable<T, TCertain>,
 
 	protected abstract void ClearInternal(int index, int length);
 
-	/// <inheritdoc/>
 	public virtual object Clone() => Copy();
 
 	/// <summary>
@@ -388,9 +387,9 @@ public abstract class BaseList<T, TCertain> : BaseMutableIndexable<T, TCertain>,
 
 	/// <summary>
 	/// Заполняет данную коллекцию шаблонными элементами
-	/// (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).
+	/// (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).
 	/// </summary>
-	/// <param name="function">Шаблон (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).</param>
+	/// <param name="function">Шаблон (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).</param>
 	/// <param name="length">Желаемое количество элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain FillInPlace(Func<int, T> function, int length)
@@ -408,18 +407,18 @@ public abstract class BaseList<T, TCertain> : BaseMutableIndexable<T, TCertain>,
 
 	/// <summary>
 	/// Заполняет данную коллекцию шаблонными элементами
-	/// (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).
+	/// (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).
 	/// </summary>
-	/// <param name="function">Шаблон (см. <see cref="RedStarLinq.Fill{T}(Func{int, T}, int)"/>).</param>
+	/// <param name="function">Шаблон (см. <see cref="RedStarSoftLinq.Fill{T}(Func{int, T}, int)"/>).</param>
 	/// <param name="length">Желаемое количество элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain FillInPlace(int length, Func<int, T> function) => FillInPlace(function, length);
 
 	/// <summary>
 	/// Заполняет данную коллекцию одинаковыми элементами
-	/// (см. <see cref="RedStarLinq.Fill{T}(T, int)"/>).
+	/// (см. <see cref="RedStarSoftLinq.Fill{T}(T, int)"/>).
 	/// </summary>
-	/// <param name="item">Элемент для добавления (см. <see cref="RedStarLinq.Fill{T}(T, int)"/>).</param>
+	/// <param name="item">Элемент для добавления (см. <see cref="RedStarSoftLinq.Fill{T}(T, int)"/>).</param>
 	/// <param name="length">Желаемое количество элементов.</param>
 	/// <returns>Данная коллекция (подробнее см. в описании TCertain в <see cref="BaseIndexable{T, TCertain}"/>).</returns>
 	public virtual TCertain FillInPlace(T item, int length)

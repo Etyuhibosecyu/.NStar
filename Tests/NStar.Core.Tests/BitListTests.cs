@@ -52,72 +52,72 @@ public class BitListTests
 		var funcs = new[]
 		{
 			(Random random) => new BitList(), random => new(1600), random => new(1600, false),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next())),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new((G.IEnumerable<uint>)RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new((G.IEnumerable<int>)RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
-			random => new(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new(100, RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
-			random => new(1600, RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random.Next(10) == -1)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next())),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new((G.IEnumerable<uint>)RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new((G.IEnumerable<int>)RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random.Next(10) == -1)),
 			random => new(new BitArray(1600)), random => new(new BitArray(1600, false)),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
 			random => new(new BitList()), random => new(new BitList(1600)), random => new(new BitList(1600, false)),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList((G.IEnumerable<uint>)RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList((G.IEnumerable<int>)RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random.Next(10) == -1))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList((G.IEnumerable<uint>)RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList((G.IEnumerable<int>)RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random.Next(10) == -1))),
 			random => new(new BitList(new BitArray(1600))), random => new(new BitList(new BitArray(1600, false))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next())))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)))),
 		};
 		var array = new BitList[3200];
 		for (var i = 0; i < array.Length; i++)
@@ -208,16 +208,16 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			BitArray leftArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
-			BitArray rightArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray leftArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray rightArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
 			rightArray.Length = leftArray.Length;
 			BitList leftList = new(leftArray);
 			BitList rightList = new(rightArray);
 			leftArray.And(rightArray);
 			leftList.And(rightList);
-			Assert.IsTrue(RedStarLinq.Equals(leftList, E.OfType<bool>(leftArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(leftList, E.OfType<bool>(leftArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(leftArray), leftList));
-			Assert.IsTrue(RedStarLinq.Equals(rightList, E.OfType<bool>(rightArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(rightList, E.OfType<bool>(rightArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(rightArray), rightList));
 		}
 	}
@@ -401,9 +401,9 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			var array = RedStarLinq.FillArray(random.Next(0, 113), x => random.Next(2) == 0);
+			var array = RedStarSoftLinq.FillArray(random.Next(0, 113), x => random.Next(2) == 0);
 			var a = new BitList(array);
-			var b = RedStarLinq.FillArray(128, x => random.Next(2) == 0);
+			var b = RedStarSoftLinq.FillArray(128, x => random.Next(2) == 0);
 			var b2 = (bool[])b.Clone();
 			var c = (bool[])b.Clone();
 			var c2 = (bool[])b.Clone();
@@ -415,7 +415,7 @@ public class BitListTests
 			Assert.IsTrue(E.SequenceEqual(array, a));
 			Assert.IsTrue(E.SequenceEqual(b2, b));
 			Assert.IsTrue(E.SequenceEqual(c2, c));
-			var b3 = (Array)RedStarLinq.FillArray(128, x => random.Next(2) == 0);
+			var b3 = (Array)RedStarSoftLinq.FillArray(128, x => random.Next(2) == 0);
 			b2 = (bool[])b3.Clone();
 			var c3 = (Array)b3.Clone();
 			c2 = (bool[])b3.Clone();
@@ -473,142 +473,142 @@ public class BitListTests
 		var funcs = new[]
 		{
 			(Random random) => new BitList(), random => new(1600), random => new(1600, false),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next())),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
-			random => new(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new((G.IEnumerable<uint>)RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new((G.IEnumerable<int>)RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
-			random => new(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new(100, RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
-			random => new(1600, RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
-			random => new(E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1)),
-			random => new(E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1)),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next())),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new((G.IEnumerable<uint>)RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new((G.IEnumerable<int>)RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
+			random => new(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new(100, RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
+			random => new(1600, RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
+			random => new(E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1)),
+			random => new(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1)),
 			random => new(new BitArray(1600)), random => new(new BitArray(1600, false)),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
-			random => new(new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
+			random => new(new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
 			random => new(new BitList()), random => new(new BitList(1600)), random => new(new BitList(1600, false)),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList((G.IEnumerable<uint>)RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
-			random => new(new BitList((G.IEnumerable<int>)RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
-			random => new(new BitList(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(100, RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(1600, RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x))),
-			random => new(new BitList(E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1))),
-			random => new(new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan())),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan())),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList((G.IEnumerable<uint>)RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()))),
+			random => new(new BitList((G.IEnumerable<int>)RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
+			random => new(new BitList(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(100, RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(1600, RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x))),
+			random => new(new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1))),
+			random => new(new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1))),
 			random => new(new BitList(new BitArray(1600))), random => new(new BitList(new BitArray(1600, false))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next())))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))))),
-			random => new(new BitList(new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))))),
+			random => new(new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)))),
 		};
 		var funcs2 = new[]
 		{
 			(Random random) => (IEnumerable?)null, random => (G.IEnumerable<bool>)[], random => E.Repeat(false, 1600),
-			random => RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
-			random => RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).ToList().Resize(4).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).ToList().Resize(50).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
-			random => RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).ToList().Resize(4).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).ToList().Resize(50).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => random.Next()),
-			random => RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).ToList().Resize(4).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => random.Next()).ToList().Resize(50).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => random.Next()),
-			random => RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).ToList().Resize(4).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => random.Next()).ToList().Resize(50).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
-			random => RedStarLinq.FillArray(random.Next(50), _ => random.Next()),
-			random => RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)),
-			random => RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0),
-			random => RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0).ToList().Resize(100).ToArray(),
-			random => RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0).ToList().Resize(1600).ToArray(),
-			random => E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x),
-			random => E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x),
-			random => E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x),
-			random => E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x),
-			random => E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x),
-			random => E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1),
-			random => E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1),
-			random => E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1),
-			random => E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1),
-			random => E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).ToList().Resize(4).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).ToList().Resize(50).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).ToList().Resize(4).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).ToList().Resize(50).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).ToList().Resize(4).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).ToList().Resize(50).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).ToList().Resize(4).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).ToList().Resize(50).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()),
+			random => RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)),
+			random => RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0),
+			random => RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0).ToList().Resize(100).ToArray(),
+			random => RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0).ToList().Resize(1600).ToArray(),
+			random => E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x),
+			random => E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x),
+			random => E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x),
+			random => E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x),
+			random => E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x),
+			random => E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1),
+			random => E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1),
+			random => E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1),
+			random => E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1),
+			random => E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1),
 			random => new BitArray(1600), random => new BitArray(1600, false),
-			random => new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
-			random => new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
+			random => new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
 			random => new BitList(), random => new BitList(1600), random => new BitList(1600, false),
-			random => new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
-			random => new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new BitList(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
-			random => new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
-			random => new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next())),
-			random => new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new BitList(100, RedStarLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
-			random => new BitList(1600, RedStarLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
-			random => new BitList(RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new BitList((G.IEnumerable<uint>)RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
-			random => new BitList((G.IEnumerable<int>)RedStarLinq.FillArray(random.Next(50), _ => random.Next())),
-			random => new BitList(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
-			random => new BitList(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new BitList(100, RedStarLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
-			random => new BitList(1600, RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
-			random => new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
-			random => new BitList(E.Select(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
-			random => new BitList(E.Select(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
-			random => new BitList(E.Select(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
-			random => new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
-			random => new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1)),
-			random => new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
-			random => new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1)),
-			random => new BitList(E.SkipWhile(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1)),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next())),
+			random => new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => (uint)random.Next()).AsSpan()),
+			random => new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()).AsSpan()),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next())),
+			random => new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new BitList(100, RedStarSoftLinq.FillArray(random.Next(5, 50), _ => random.Next()).AsSpan()),
+			random => new BitList(1600, RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()).AsSpan()),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new BitList((G.IEnumerable<uint>)RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next())),
+			random => new BitList((G.IEnumerable<int>)RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next())),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256))),
+			random => new BitList(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new BitList(100, RedStarSoftLinq.FillArray(random.Next(160, 1600), _ => random.Next(2) == 0)),
+			random => new BitList(1600, RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0)),
+			random => new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), x => x)),
+			random => new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), x => x)),
+			random => new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), x => x)),
+			random => new BitList(E.Select(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), x => x)),
+			random => new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
+			random => new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => (uint)random.Next()), _ => random3.Next(10) == -1)),
+			random => new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()), _ => random3.Next(10) == -1)),
+			random => new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)), _ => random3.Next(10) == -1)),
+			random => new BitList(E.SkipWhile(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0), _ => random3.Next(10) == -1)),
 			random => new BitList(new BitArray(1600)), random => new BitList(new BitArray(1600, false)),
-			random => new BitList(new BitArray(RedStarLinq.FillArray(random.Next(50), _ => random.Next()))),
-			random => new BitList(new BitArray(RedStarLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
-			random => new BitList(new BitArray(RedStarLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
+			random => new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(50), _ => random.Next()))),
+			random => new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(200), _ => (byte)random.Next(256)))),
+			random => new BitList(new BitArray(RedStarSoftLinq.FillArray(random.Next(1600), _ => random.Next(2) == 0))),
 		};
 		for (var i = 0; i < 10000; i++)
 		{
@@ -675,7 +675,7 @@ public class BitListTests
 		}
 		void ProcessB<T>(BitList a, G.IEnumerable<T> b)
 		{
-			G.IEnumerable<T> c = RedStarLinq.ToList(b);
+			G.IEnumerable<T> c = RedStarSoftLinq.ToList(b);
 			ProcessEquality(a, c);
 			c = E.ToArray(b);
 			ProcessEquality(a, c);
@@ -1231,7 +1231,7 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 100000; i++)
 		{
-			BitList a = new(RedStarLinq.Fill(3, _ => random.Next(10) switch
+			BitList a = new(RedStarSoftLinq.Fill(3, _ => random.Next(10) switch
 				{
 					0 => 0u,
 					1 => 4294967295,
@@ -1293,11 +1293,11 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			BitArray leftArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray leftArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
 			BitList leftList = new(leftArray);
 			leftArray.Not();
 			leftList.Not();
-			Assert.IsTrue(RedStarLinq.Equals(leftList, E.OfType<bool>(leftArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(leftList, E.OfType<bool>(leftArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(leftArray), leftList));
 		}
 	}
@@ -1308,16 +1308,16 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			BitArray leftArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
-			BitArray rightArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray leftArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray rightArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
 			rightArray.Length = leftArray.Length;
 			BitList leftList = new(leftArray);
 			BitList rightList = new(rightArray);
 			leftArray.Or(rightArray);
 			leftList.Or(rightList);
-			Assert.IsTrue(RedStarLinq.Equals(leftList, E.OfType<bool>(leftArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(leftList, E.OfType<bool>(leftArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(leftArray), leftList));
-			Assert.IsTrue(RedStarLinq.Equals(rightList, E.OfType<bool>(rightArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(rightList, E.OfType<bool>(rightArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(rightArray), rightList));
 		}
 	}
@@ -1671,7 +1671,7 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 101), _ => random.Next());
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 101), _ => random.Next());
 			var a = arr.ToBitList();
 			var b = E.ToList(E.SelectMany(arr, x => E.Select(E.Range(0, 32), y => (x & 1 << y) != 0)));
 			Assert.IsTrue(a.Equals(b));
@@ -2064,16 +2064,16 @@ public class BitListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			BitArray leftArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
-			BitArray rightArray = new(RedStarLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray leftArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
+			BitArray rightArray = new(RedStarSoftLinq.FillArray(random.Next(0, 200), _ => (byte)random.Next(256)));
 			rightArray.Length = leftArray.Length;
 			BitList leftList = new(leftArray);
 			BitList rightList = new(rightArray);
 			leftArray.Xor(rightArray);
 			leftList.Xor(rightList);
-			Assert.IsTrue(RedStarLinq.Equals(leftList, E.OfType<bool>(leftArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(leftList, E.OfType<bool>(leftArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(leftArray), leftList));
-			Assert.IsTrue(RedStarLinq.Equals(rightList, E.OfType<bool>(rightArray)));
+			Assert.IsTrue(RedStarSoftLinq.Equals(rightList, E.OfType<bool>(rightArray)));
 			Assert.IsTrue(E.SequenceEqual(E.OfType<bool>(rightArray), rightList));
 		}
 	}

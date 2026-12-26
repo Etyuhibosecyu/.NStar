@@ -8,7 +8,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -22,7 +22,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -36,7 +36,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -59,7 +59,7 @@ public class ReverseTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -67,7 +67,7 @@ public class ReverseTests
 		ProcessA(a);
 		void ProcessA(Slice<string> a)
 		{
-			var b = RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b = RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var c = (string[])b.Clone();
 			var d = (string[])b.Clone();
 			var e = (string[])b.Clone();
@@ -87,7 +87,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -101,7 +101,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -115,7 +115,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -129,7 +129,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -143,7 +143,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -157,7 +157,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -171,7 +171,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -185,7 +185,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetRange();
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetRange();
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetRange();
@@ -196,7 +196,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetSlice();
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetSlice();
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		new BaseIndexableTests<string, Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestGetSlice();
@@ -207,7 +207,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestIndexOf();
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestIndexOf();
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestIndexOf();
@@ -218,7 +218,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -232,7 +232,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -255,7 +255,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestLastIndexOf();
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestLastIndexOf();
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		new BaseStringIndexableTests<Slice<string>>(a, [.. E.Reverse(list)], defaultString, defaultCollection).TestLastIndexOf();
@@ -266,7 +266,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -280,7 +280,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -303,7 +303,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -343,7 +343,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -383,7 +383,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -417,7 +417,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -431,7 +431,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -471,7 +471,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Reverse<string>()));
 		ProcessA(a);
@@ -511,7 +511,7 @@ public class ReverseTests
 	{
 		var a = list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>();
 		ProcessA(a);
-		a = new(RedStarLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
+		a = new(RedStarSoftLinq.ToArray(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
 		a = new((G.IList<string>)E.ToList(list.ToList().Insert(3, new List<string>("$", "###")).Reverse<string>()));
 		ProcessA(a);
@@ -564,7 +564,7 @@ public class ReverseTests
 			b.Reverse();
 			array = [.. a.Reverse<string>()];
 			array2 = [.. b];
-			Assert.IsTrue(RedStarLinq.Equals(array, array2));
+			Assert.IsTrue(RedStarSoftLinq.Equals(array, array2));
 			Assert.IsTrue(E.SequenceEqual(array, array2));
 		}
 	}

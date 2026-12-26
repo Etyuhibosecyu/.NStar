@@ -1,8 +1,7 @@
 ﻿global using NStar.Core;
-global using NStar.Linq;
+global using NStar.ExtLinq;
 global using NStar.Mpir;
 global using System;
-global using System.Buffers;
 global using System.Collections.Concurrent;
 global using System.Diagnostics;
 global using System.Diagnostics.CodeAnalysis;
@@ -14,6 +13,7 @@ global using System.Threading;
 global using static NStar.Core.Extents;
 global using static NStar.Mpir.MpzT;
 global using static RedStarMath.Internal;
+global using String = NStar.Core.String;
 using McNeight;
 
 namespace RedStarMath;
@@ -439,6 +439,96 @@ public static class Math
 	/// <inheritdoc cref="System.Math.IEEERemainder(double, double)"/>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static double IEEERemainder(this double x, double y) => System.Math.IEEERemainder(x, y);
+
+	/// <summary>Проверяет, является ли данное число четным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsEven(this decimal x) => decimal.IsInteger(x / 2);
+
+	/// <summary>Проверяет, является ли данное число четным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsEven(this double x) => double.IsInteger(x.Shift(-1));
+#pragma warning disable IDE0060 // Удалите неиспользуемый параметр
+
+	/// <summary>Проверяет, является ли данное число конечным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsFinite(this decimal x) => true;
+
+	/// <summary>Проверяет, является ли данное число конечным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsFinite(this double x) => double.IsFinite(x);
+
+	/// <summary>Проверяет, является ли данное число бесконечностью какого-либо знака (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsInfinity(this decimal x) => false;
+
+	/// <summary>Проверяет, является ли данное число бесконечностью какого-либо знака (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsInfinity(this double x) => double.IsInfinity(x);
+
+	/// <summary>Проверяет, является ли данное число целым (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsInteger(this decimal x) => decimal.IsInteger(x);
+
+	/// <summary>Проверяет, является ли данное число целым (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsInteger(this double x) => double.IsInteger(x);
+
+	/// <summary>Проверяет, является ли данное число неопределенностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNaN(this decimal x) => false;
+
+	/// <summary>Проверяет, является ли данное число неопределенностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNaN(this double x) => double.IsNaN(x);
+
+	/// <summary>Проверяет, является ли данное число отрицательным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNegative(this decimal x) => decimal.IsNegative(x);
+
+	/// <summary>Проверяет, является ли данное число отрицательным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNegative(this double x) => double.IsNegative(x);
+
+	/// <summary>Проверяет, является ли данное число минус бесконечностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNegativeInfinity(this decimal x) => false;
+
+	/// <summary>Проверяет, является ли данное число минус бесконечностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsNegativeInfinity(this double x) => double.IsNegativeInfinity(x);
+
+	/// <summary>Проверяет, является ли данное число нечетным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsOdd(this decimal x) => IsInteger(x) && !IsEven(x);
+
+	/// <summary>Проверяет, является ли данное число нечетным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsOdd(this double x) => IsInteger(x) && !IsEven(x);
+
+	/// <summary>Проверяет, является ли данное число отрицательным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsPositive(this decimal x) => decimal.IsPositive(x);
+
+	/// <summary>Проверяет, является ли данное число отрицательным (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsPositive(this double x) => double.IsPositive(x);
+
+	/// <summary>Проверяет, является ли данное число плюс бесконечностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsPositiveInfinity(this decimal x) => false;
+#pragma warning restore IDE0060 // Удалите неиспользуемый параметр
+
+	/// <summary>Проверяет, является ли данное число плюс бесконечностью (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsPositiveInfinity(this double x) => double.IsPositiveInfinity(x);
+
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsZero(this decimal x) => x == 0m;
+
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool IsZero(this double x) => x is 0d or double.NegativeZero;
 
 	/// <summary>
 	/// Вычисляет натуральный логарифм указанного числа (по основанию e).

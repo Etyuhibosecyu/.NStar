@@ -8,6 +8,8 @@
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Platforms>AnyCPU</Platforms>
 		<AssemblyName>$(MSBuildProjectName)</AssemblyName>
+		<DebugType>portable</DebugType>
+		<WarningLevel>8</WarningLevel>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(SolutionName)'=='Debug|.NStar'">

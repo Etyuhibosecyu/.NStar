@@ -12,6 +12,7 @@ global using System.Text;
 global using System.Threading;
 global using static NStar.Core.Extents;
 global using static NStar.Mpir.MpzT;
+global using static System.Math;
 global using gmp_randstate_intptr = nint;
 global using mpq_intptr = nint;
 global using mpz_intptr = nint;
@@ -44,9 +45,9 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	public MpzT(double op) => val = op is double.PositiveInfinity or double.NegativeInfinity or double.NaN
 		? Mpir.MpzInitSetSi(0) : Mpir.MpzInitSetD(op);
 	/// <summary>Initializes a new MpzT to string s, parsed as an integer in the specified base.</summary>
-	public MpzT(string? s, uint @base) => val = Mpir.MpzInitSetStr(s ?? "0", @base);
+	public MpzT(ReadOnlySpan<char> s, uint @base) => val = Mpir.MpzInitSetStr(s, @base);
 	/// <summary>Initializes a new MpzT to string s, parsed as an integer in base 10.</summary>
-	public MpzT(string? s) : this(s, DefaultStringBase) { }
+	public MpzT(ReadOnlySpan<char> s) : this(s, DefaultStringBase) { }
 	/// <summary>Initializes a new MpzT to the BigInteger op.</summary>
 	public MpzT(BigInteger op) : this(op.ToByteArray(), -1) { }
 
@@ -255,6 +256,9 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 		_ => throw new ArgumentException("Cannot compare to " + obj.GetType())
 	};
 
+	public int CompareTo(byte other) => Mpir.MpzCmpUi(this, other);
+	public int CompareTo(short other) => Mpir.MpzCmpSi(this, other);
+	public int CompareTo(ushort other) => Mpir.MpzCmpUi(this, other);
 	public int CompareTo(int other) => Mpir.MpzCmpSi(this, other);
 	public int CompareTo(uint other) => Mpir.MpzCmpUi(this, other);
 	// TODO: Optimize by accessing the memory directly
@@ -265,7 +269,14 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	public int CompareTo(MpzT? other) => Mpir.MpzCmp(this, other);
 	public int CompareTo(float other) => Mpir.MpzCmpD(this, (double)other);
 	public int CompareTo(double other) => Mpir.MpzCmpD(this, other);
-	public int CompareTo(decimal other) => Mpir.MpzCmpD(this, (double)other);
+
+	public int CompareTo(decimal other)
+	{
+		var comp = Mpir.MpzCmp(this, Parse(Truncate(other).ToString()));
+		if (comp == 0 && other != Truncate(other))
+			return -Sign(other);
+		return comp;
+	}
 
 	public int CompareTo(object? obj) => obj switch
 	{
@@ -387,6 +398,9 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 
 	public MpzT DivideMod(MpzT x, MpzT mod) => this * x.InvertMod(mod) % mod;
 
+	public bool Equals(byte other) => CompareTo(other) == 0;
+	public bool Equals(short other) => CompareTo(other) == 0;
+	public bool Equals(ushort other) => CompareTo(other) == 0;
 	public bool Equals(int other) => CompareTo(other) == 0;
 	public bool Equals(uint other) => CompareTo(other) == 0;
 	public bool Equals(long other) => CompareTo(other) == 0;
@@ -412,6 +426,7 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 		byte y => this == y,
 		sbyte sy => this == sy,
 		IConvertible ic => ic.Equals(this),
+		IMpzTEquatable iz => iz.Equals(this),
 		_ => false
 	};
 
@@ -809,14 +824,14 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	}
 
 	/// <inheritdoc cref="Parse(ReadOnlySpan{char}, IFormatProvider?)"/>
-	public static MpzT Parse(ReadOnlySpan<char> s) => Parse(s.ToString());
-	public static MpzT Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s.ToString(), provider);
+	public static MpzT Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.Integer, null);
+	public static MpzT Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s, NumberStyles.Integer, provider);
 	public static MpzT Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		Parse(s.ToString(), style, provider);
+		new(s);
 	/// <inheritdoc cref="Parse(string, IFormatProvider?)"/>
-	public static MpzT Parse(string s) => new(s);
-	public static MpzT Parse(string s, IFormatProvider? provider) => new(s);
-	public static MpzT Parse(string s, NumberStyles style, IFormatProvider? provider) => new(s);
+	public static MpzT Parse(string s) => Parse(s.AsSpan(), NumberStyles.Integer, null);
+	public static MpzT Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.Integer, provider);
+	public static MpzT Parse(string s, NumberStyles style, IFormatProvider? provider) => Parse(s.AsSpan(), style, provider);
 	public int PopCount() => (int)Mpir.MpzPopcount(this);
 	public static MpzT PopCount(MpzT value) => value.PopCount();
 
@@ -1209,7 +1224,7 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 				long li => li,
 				ulong uli => uli,
 				float f => (MpzT)MathF.Ceiling(MathF.Abs(f)) * MathF.Sign(f),
-				double d => (MpzT)Math.Ceiling(Math.Abs(d)) * Math.Sign(d),
+				double d => (MpzT)Ceiling(Math.Abs(d)) * Math.Sign(d),
 				string s => new(s),
 				_ => throw new InvalidCastException("Поддерживаются следующие типы: " + nameof(MpzT)
 				+ ", byte, sbyte, short, ushort, int, uint, long, ulong, float, double, string."),
@@ -1280,32 +1295,33 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 		}
 	}
 
+	/// <inheritdoc cref="TryParse(ReadOnlySpan{char}, IFormatProvider?, out MpzT)"/>
 	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out MpzT result) =>
-		TryParse(s.ToString(), out result);
+		TryParse(s, NumberStyles.Integer, null, out result);
 	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out MpzT result) =>
-		TryParse(s, out result);
+		TryParse(s, NumberStyles.Integer, provider, out result);
 	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpzT result) => TryParse(s, out result);
-
-	/// <inheritdoc cref="TryParse(string?, IFormatProvider?, out MpzT)"/>
-	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out MpzT result)
+		[MaybeNullWhen(false)] out MpzT result)
 	{
 		try
 		{
-			result = Parse(s ?? "");
+			result = Parse(s, style, provider);
 			return true;
 		}
-		catch
+		catch (FormatException)
 		{
 			result = default;
 			return false;
 		}
 	}
 
-	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpzT result) => TryParse(s.AsSpan(), out result);
+	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out MpzT)"/>
+	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out MpzT result) =>
+		TryParse(s.AsSpan(), NumberStyles.Integer, null, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out MpzT result) => TryParse(s.AsSpan(), out result);
+		[MaybeNullWhen(false)] out MpzT result) => TryParse(s.AsSpan(), NumberStyles.Integer, provider, out result);
+	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider,
+		[MaybeNullWhen(false)] out MpzT result) => TryParse(s.AsSpan(), NumberStyles.Integer, provider, out result);
 
 	public static bool TryReadBigEndian(ReadOnlySpan<byte> source, bool isUnsigned, out MpzT value)
 	{
@@ -1325,7 +1341,7 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 
 	public bool TryWriteBigEndian(Span<byte> destination, out int bytesWritten)
 	{
-		var bufSize = (int)Math.Min(Mpir.MpzSizeinbase(this, 256), 2147483647);
+		var bufSize = (int)Min(Mpir.MpzSizeinbase(this, 256), 2147483647);
 		if (destination.Length >= bufSize)
 		{
 			Mpir.MpirMpzExport(destination, 1, sizeof(byte), 0, 0u, this);
@@ -1338,7 +1354,7 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 
 	public bool TryWriteLittleEndian(Span<byte> destination, out int bytesWritten)
 	{
-		var bufSize = (int)Math.Min(Mpir.MpzSizeinbase(this, 256), 2147483647);
+		var bufSize = (int)Min(Mpir.MpzSizeinbase(this, 256), 2147483647);
 		if (destination.Length >= bufSize)
 		{
 			Mpir.MpirMpzExport(destination, -1, sizeof(byte), 0, 0u, this);
@@ -1881,6 +1897,18 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 
 	public static bool operator ==(MpzT? x, MpzT? y) => (x ?? Zero).CompareTo(y) == 0;
 	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(byte x, MpzT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(MpzT x, byte y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(short x, MpzT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(MpzT x, short y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(ushort x, MpzT y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
+	public static bool operator ==(MpzT x, ushort y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
 	public static bool operator ==(int x, MpzT y) => y.CompareTo(x) == 0;
 	/// <inheritdoc cref="operator ==(MpzT, MpzT)"/>
 	public static bool operator ==(MpzT x, int y) => x.CompareTo(y) == 0;
@@ -1918,6 +1946,18 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	public static bool operator ==(MpzT x, decimal y) => x.CompareTo(y) == 0;
 	public static bool operator !=(MpzT? x, MpzT? y) => (x ?? Zero).CompareTo(y) != 0;
 	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(byte x, MpzT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(MpzT x, byte y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(short x, MpzT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(MpzT x, short y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(ushort x, MpzT y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
+	public static bool operator !=(MpzT x, ushort y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
 	public static bool operator !=(int x, MpzT y) => y.CompareTo(x) != 0;
 	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
 	public static bool operator !=(MpzT x, int y) => x.CompareTo(y) != 0;
@@ -1953,110 +1993,19 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	public static bool operator !=(decimal x, MpzT y) => y.CompareTo(x) != 0;
 	/// <inheritdoc cref="operator !=(MpzT, MpzT)"/>
 	public static bool operator !=(MpzT x, decimal y) => x.CompareTo(y) != 0;
-	public static bool operator <(MpzT x, MpzT y) => x.CompareTo(y) < 0;
-	public static bool operator <(int x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, int y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(uint x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, uint y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(long x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, long y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(ulong x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, ulong y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(float x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, float y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(double x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, double y) => x.CompareTo(y) < 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(decimal x, MpzT y) => y.CompareTo(x) > 0;
-	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
-	public static bool operator <(MpzT x, decimal y) => x.CompareTo(y) < 0;
-	public static bool operator <=(MpzT x, MpzT y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(int x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, int y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(uint x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, uint y) => x.CompareTo(y) <= 0;
-	// TODO: Implement by accessing the data directly
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(long x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, long y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(ulong x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, ulong y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(float x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, float y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(double x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, double y) => x.CompareTo(y) <= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(decimal x, MpzT y) => y.CompareTo(x) >= 0;
-	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
-	public static bool operator <=(MpzT x, decimal y) => x.CompareTo(y) <= 0;
-	public static bool operator >(MpzT x, MpzT y) => x.CompareTo(y) > 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(int x, MpzT y) => y.CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, int y) => x.CompareTo(y) > 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(uint x, MpzT y) => y.CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, uint y) => x.CompareTo(y) > 0;
-	// TODO: Implement by accessing the data directly
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(long x, MpzT y) => y.CompareTo(x) < 0;
-	// TODO: Implement by accessing the data directly
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, long y) => x.CompareTo(y) > 0;
-	// TODO: Implement by accessing the data directly
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(ulong x, MpzT y) => y.CompareTo(x) < 0;
-	// TODO: Implement by accessing the data directly
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, ulong y) => x.CompareTo(y) > 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) > 0;
-	public static bool operator >(float x, MpzT y) => y.CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, float y) => x.CompareTo(y) > 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(double x, MpzT y) => y.CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, double y) => x.CompareTo(y) > 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(decimal x, MpzT y) => y.CompareTo(x) < 0;
-	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
-	public static bool operator >(MpzT x, decimal y) => x.CompareTo(y) > 0;
 	public static bool operator >=(MpzT x, MpzT y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(byte x, MpzT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(MpzT x, byte y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(short x, MpzT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(MpzT x, short y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(ushort x, MpzT y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
+	public static bool operator >=(MpzT x, ushort y) => x.CompareTo(y) >= 0;
 	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
 	public static bool operator >=(int x, MpzT y) => y.CompareTo(x) <= 0;
 	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
@@ -2093,4 +2042,143 @@ public sealed class MpzT : IBinaryInteger<MpzT>, ICloneable, IConvertible, IDisp
 	public static bool operator >=(decimal x, MpzT y) => y.CompareTo(x) <= 0;
 	/// <inheritdoc cref="operator }=(MpzT, MpzT)"/>
 	public static bool operator >=(MpzT x, decimal y) => x.CompareTo(y) >= 0;
+	public static bool operator <=(MpzT x, MpzT y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(byte x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, byte y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(short x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, short y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(ushort x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, ushort y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(int x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, int y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(uint x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, uint y) => x.CompareTo(y) <= 0;
+	// TODO: Implement by accessing the data directly
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(long x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, long y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(ulong x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, ulong y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(float x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, float y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(double x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, double y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(decimal x, MpzT y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator {=(MpzT, MpzT)"/>
+	public static bool operator <=(MpzT x, decimal y) => x.CompareTo(y) <= 0;
+	public static bool operator >(MpzT x, MpzT y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(byte x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, byte y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(short x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, short y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(ushort x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, ushort y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(int x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, int y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(uint x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, uint y) => x.CompareTo(y) > 0;
+	// TODO: Implement by accessing the data directly
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(long x, MpzT y) => y.CompareTo(x) < 0;
+	// TODO: Implement by accessing the data directly
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, long y) => x.CompareTo(y) > 0;
+	// TODO: Implement by accessing the data directly
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(ulong x, MpzT y) => y.CompareTo(x) < 0;
+	// TODO: Implement by accessing the data directly
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, ulong y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) > 0;
+	public static bool operator >(float x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, float y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(double x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, double y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(decimal x, MpzT y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator }(MpzT, MpzT)"/>
+	public static bool operator >(MpzT x, decimal y) => x.CompareTo(y) > 0;
+	public static bool operator <(MpzT x, MpzT y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(byte x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, byte y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(short x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, short y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(ushort x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, ushort y) => x.CompareTo(y) < 0;
+	public static bool operator <(int x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, int y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(uint x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, uint y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(long x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, long y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(ulong x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, ulong y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpuT? x, MpzT? y) => (y ?? Zero).CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT? x, MpuT? y) => (x ?? Zero).CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(float x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, float y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(double x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, double y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(decimal x, MpzT y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator {(MpzT, MpzT)"/>
+	public static bool operator <(MpzT x, decimal y) => x.CompareTo(y) < 0;
 }

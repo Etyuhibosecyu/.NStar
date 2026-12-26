@@ -7,6 +7,8 @@
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Platforms>AnyCPU</Platforms>
 		<AssemblyName>$(MSBuildProjectName)</AssemblyName>
+		<DebugType>portable</DebugType>
+		<WarningLevel>8</WarningLevel>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(SolutionName)'=='Debug|.NStar'">
@@ -15,7 +17,7 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<Compile Include="..\NStar.Core\Misc\HashHelpers.cs" Link="HashHelpers.cs" />
-		<ProjectReference Include="..\NStar.Linq\NStar.Linq.csproj" />
+		<ProjectReference Include="..\NStar.ExtLinq\NStar.ExtLinq.csproj" />
 		<ProjectReference Include="..\NStar.RemoveDoubles\NStar.RemoveDoubles.csproj" />
 		<None Update="xmpir64.dll">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

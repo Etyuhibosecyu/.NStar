@@ -9,7 +9,7 @@ public class ListHashSetTests
 	public void ComplexTest()
 	{
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(16));
 		ListHashSet<int> lhs = new(arr);
 		G.HashSet<int> gs = [.. arr];
 		var collectionActions = new[] { (int[] arr) =>
@@ -63,7 +63,7 @@ public class ListHashSetTests
 			Assert.IsTrue(gs.SetEquals(lhs));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random.Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 			collectionActions.Random(random)(arr);
 			Assert.IsTrue(lhs.SetEquals(gs));
 			Assert.IsTrue(gs.SetEquals(lhs));
@@ -103,24 +103,24 @@ public class ListHashSetTests
 			array[i] = new[]
 			{
 				() => new ListHashSet<string>(), () => new(500), () => new(10000000),
-				() => new(RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
-				() => new((G.IEnumerable<string>)RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(E.Select(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
-				() => new(E.SkipWhile(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
-				() => new(500, RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(500, RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
-				() => new(500, (G.IEnumerable<string>)RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(500, RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(500, E.Select(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
-				() => new(500, E.SkipWhile(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
-				() => new(10000000, RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(10000000, RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
-				() => new(10000000, (G.IEnumerable<string>)RedStarLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(10000000, RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
-				() => new(10000000, E.Select(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
-				() => new(10000000, E.SkipWhile(RedStarLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
+				() => new(RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
+				() => new((G.IEnumerable<string>)RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(E.Select(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
+				() => new(E.SkipWhile(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
+				() => new(500, RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(500, RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
+				() => new(500, (G.IEnumerable<string>)RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(500, RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(500, E.Select(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
+				() => new(500, E.SkipWhile(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
+				() => new(10000000, RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(10000000, RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3")).AsSpan()),
+				() => new(10000000, (G.IEnumerable<string>)RedStarSoftLinq.FillArray(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(10000000, RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3"))),
+				() => new(10000000, E.Select(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), x => x)),
+				() => new(10000000, E.SkipWhile(RedStarSoftLinq.Fill(random.Next(500), _ => random.Next(1000).ToString("D3")), _ => random.Next(10) == -1)),
 			}.Random(random)();
 			for (var j = 0; j < 1000; j++)
 			{
@@ -401,9 +401,9 @@ public class ListHashSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			var array = RedStarLinq.FillArray(random.Next(0, 14), x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var array = RedStarSoftLinq.FillArray(random.Next(0, 14), x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var a = array.ToHashSet();
-			var b = RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b = RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			var b2 = (string[])b.Clone();
 			var c = (string[])b.Clone();
 			var c2 = (string[])b.Clone();
@@ -415,7 +415,7 @@ public class ListHashSetTests
 			Assert.IsTrue(E.SequenceEqual(E.Distinct(array), a));
 			Assert.IsTrue(E.SequenceEqual(b2, b));
 			Assert.IsTrue(E.SequenceEqual(c2, c));
-			var b3 = (Array)RedStarLinq.FillArray(16, x => new string(RedStarLinq.FillArray(3, x => (char)random.Next(65536))));
+			var b3 = (Array)RedStarSoftLinq.FillArray(16, x => new string(RedStarSoftLinq.FillArray(3, x => (char)random.Next(65536))));
 			b2 = (string[])b3.Clone();
 			var c3 = (Array)b3.Clone();
 			c2 = (string[])b3.Clone();
@@ -1395,7 +1395,7 @@ public class ListHashSetTests
 			}
 			array = a.ToArray();
 			array2 = [.. b];
-			Assert.IsTrue(RedStarLinq.Equals(array, array2));
+			Assert.IsTrue(RedStarSoftLinq.Equals(array, array2));
 			Assert.IsTrue(E.SequenceEqual(array, array2));
 		}
 	}
@@ -1420,7 +1420,7 @@ public class ListHashSetTests
 					b.Add(elem);
 			}
 			a.TrimExcess();
-			Assert.IsTrue(RedStarLinq.Equals(a, b));
+			Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 			Assert.IsTrue(E.SequenceEqual(a, b));
 		}
 	}

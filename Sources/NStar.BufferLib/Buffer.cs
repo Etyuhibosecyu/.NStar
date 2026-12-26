@@ -100,7 +100,6 @@ public abstract partial class Buffer<T, TCertain> : BaseList<T, TCertain> where 
 		_start = 0;
 	}
 
-	/// <inheritdoc/>
 	public override int Capacity
 	{
 		get => _items.Length;
@@ -142,9 +141,9 @@ public abstract partial class Buffer<T, TCertain> : BaseList<T, TCertain> where 
 		return (TCertain)this;
 	}
 
-	public override Memory<T> AsMemory(int index, int length) => RedStarLinq.ToArray(GetSlice(index, length)).AsMemory();
+	public override Memory<T> AsMemory(int index, int length) => RedStarSoftLinq.ToArray(GetSlice(index, length)).AsMemory();
 
-	public override Span<T> AsSpan(int index, int length) => RedStarLinq.ToArray(GetSlice(index, length)).AsSpan();
+	public override Span<T> AsSpan(int index, int length) => RedStarSoftLinq.ToArray(GetSlice(index, length)).AsSpan();
 
 	protected override void ClearInternal(int index, int length)
 	{

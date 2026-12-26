@@ -170,13 +170,13 @@ public abstract class BaseDictionary<TKey, TValue, TCertain> : IDictionary<TKey,
 	/// Если в данном словаре и в указанной последовательности окажутся разные значения по одинаковому ключу,
 	/// данный метод этот ключ не удаляет - используйте <see cref="ExceptWith(G.IEnumerable{TKey})"/>.
 	/// </remarks>
-	public abstract void ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other);
+	public abstract TCertain ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other);
 
 	/// <summary>
 	/// Удаляет из данного словаря все ключи, <b>при</b>сутствующие в указанной последовательности.
 	/// </summary>
 	/// <param name="other">Последовательность для удаления элементов.</param>
-	public abstract void ExceptWith(G.IEnumerable<TKey> other);
+	public abstract TCertain ExceptWith(G.IEnumerable<TKey> other);
 
 	/// <summary>
 	/// Удаляет из данного словаря все кортежи из ключа и значения, <b>при</b>сутствующие в указанной последовательности.
@@ -186,7 +186,7 @@ public abstract class BaseDictionary<TKey, TValue, TCertain> : IDictionary<TKey,
 	/// Если в данном словаре и в указанной последовательности окажутся разные значения по одинаковому ключу,
 	/// данный метод этот ключ не удаляет - используйте <see cref="ExceptWith(G.IEnumerable{TKey})"/>.
 	/// </remarks>
-	public abstract void ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other);
+	public abstract TCertain ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other);
 
 	public abstract G.IEnumerator<G.KeyValuePair<TKey, TValue>> GetEnumerator();
 
@@ -216,19 +216,19 @@ public abstract class BaseDictionary<TKey, TValue, TCertain> : IDictionary<TKey,
 	/// Удаляет из данного словаря все пары ключ-значение, <b>от</b>сутствующие в указанной последовательности.
 	/// </summary>
 	/// <param name="other">Последовательность для удаления элементов.</param>
-	public abstract void IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other);
+	public abstract TCertain IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other);
 
 	/// <summary>
 	/// Удаляет из данного словаря все ключи, <b>от</b>сутствующие в указанной последовательности.
 	/// </summary>
 	/// <param name="other">Последовательность для удаления элементов.</param>
-	public abstract void IntersectWith(G.IEnumerable<TKey> other);
+	public abstract TCertain IntersectWith(G.IEnumerable<TKey> other);
 
 	/// <summary>
 	/// Удаляет из данного словаря все кортежи из ключа и значения, <b>от</b>сутствующие в указанной последовательности.
 	/// </summary>
 	/// <param name="other">Последовательность для удаления элементов.</param>
-	public abstract void IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other);
+	public abstract TCertain IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other);
 
 	private protected static bool IsCompatibleKey(object key)
 	{
@@ -329,16 +329,18 @@ public abstract class BaseDictionary<TKey, TValue, TCertain> : IDictionary<TKey,
 
 	public abstract bool TryGetValue(TKey key, [MaybeNullWhen(false)] out TValue value);
 
-	public virtual void UnionWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
+	public virtual TCertain UnionWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
 	{
 		foreach (var x in other)
 			this[x.Key] = x.Value;
+		return (TCertain)this;
 	}
 
-	public virtual void UnionWith(G.IEnumerable<(TKey Key, TValue Value)> other)
+	public virtual TCertain UnionWith(G.IEnumerable<(TKey Key, TValue Value)> other)
 	{
 		foreach (var (Key, Value) in other)
 			this[Key] = Value;
+		return (TCertain)this;
 	}
 }
 
@@ -487,25 +489,25 @@ public class Dictionary<TKey, TValue> : BaseDictionary<TKey, TValue, Dictionary<
 	protected override void CopyToHelper(G.KeyValuePair<TKey, TValue>[] array, int arrayIndex) =>
 		((G.ICollection<G.KeyValuePair<TKey, TValue>>)_underlying).CopyTo(array, arrayIndex);
 
-	/// <inheritdoc/>
-	public override void ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
+	public override Dictionary<TKey, TValue> ExceptWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other)
 	{
 		foreach (var x in other)
 			RemoveValue(x);
+		return this;
 	}
 
-	/// <inheritdoc/>
-	public override void ExceptWith(G.IEnumerable<TKey> other)
+	public override Dictionary<TKey, TValue> ExceptWith(G.IEnumerable<TKey> other)
 	{
 		foreach (var x in other)
 			Remove(x);
+		return this;
 	}
 
-	/// <inheritdoc/>
-	public override void ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other)
+	public override Dictionary<TKey, TValue> ExceptWith(G.IEnumerable<(TKey Key, TValue Value)> other)
 	{
 		foreach (var x in other)
 			RemoveValue(x);
+		return this;
 	}
 
 	public override G.IEnumerator<G.KeyValuePair<TKey, TValue>> GetEnumerator() => _underlying.GetEnumerator();
@@ -516,26 +518,22 @@ public class Dictionary<TKey, TValue> : BaseDictionary<TKey, TValue, Dictionary<
 
 	internal override System.Collections.ICollection GetValueListHelper() => _underlying.Values;
 
-	/// <inheritdoc/>
-	public override void IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other) =>
+	public override Dictionary<TKey, TValue> IntersectWith(G.IEnumerable<G.KeyValuePair<TKey, TValue>> other) =>
 		ExceptWith(this.ToHashSet().ExceptWith(other));
 
-	/// <inheritdoc/>
-	public override void IntersectWith(G.IEnumerable<TKey> other) => ExceptWith(Keys.ToHashSet().ExceptWith(other));
+	public override Dictionary<TKey, TValue> IntersectWith(G.IEnumerable<TKey> other) =>
+		ExceptWith(Keys.ToHashSet().ExceptWith(other));
 
-	/// <inheritdoc/>
-	public override void IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other) =>
+	public override Dictionary<TKey, TValue> IntersectWith(G.IEnumerable<(TKey Key, TValue Value)> other) =>
 		ExceptWith(this.Convert(x => (x.Key, x.Value)).ToHashSet().ExceptWith(other));
 
 	public override bool Remove(TKey key) => _underlying.Remove(key);
 
-	/// <inheritdoc/>
 	public override bool Remove(TKey key, [MaybeNullWhen(false)] out TValue value) => _underlying.Remove(key, out value);
 
 	public override bool RemoveValue(G.KeyValuePair<TKey, TValue> keyValuePair) =>
 		((G.ICollection<G.KeyValuePair<TKey, TValue>>)_underlying).Remove(keyValuePair);
 
-	/// <inheritdoc/>
 	public override void TrimExcess() => _underlying.TrimExcess();
 
 	public override bool TryGetValue(TKey key, [MaybeNullWhen(false)] out TValue value) =>

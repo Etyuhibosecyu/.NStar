@@ -10,40 +10,40 @@ public class BitListTests
 		var toInsert = Array.Empty<bool>();
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(129, _ => random.Next(2) == 0);
+		var arr = RedStarSoftLinq.FillArray(129, _ => random.Next(2) == 0);
 		BitList bl = new(arr);
 		G.List<bool> gl = new(arr);
 		var secondaryActions = new[] { () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.AddRange(toInsert);
 			gl.AddRange(toInsert);
 			Assert.IsTrue(bl.Equals(gl));
 			Assert.IsTrue(E.SequenceEqual(gl, bl));
 		}, () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.AddRange(toInsert.AsSpan());
 			gl.AddRange(toInsert);
 			Assert.IsTrue(bl.Equals(gl));
 			Assert.IsTrue(E.SequenceEqual(gl, bl));
 		}, () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.AddRange(toInsert.ToList());
 			gl.AddRange(toInsert);
 			Assert.IsTrue(bl.Equals(gl));
 			Assert.IsTrue(E.SequenceEqual(gl, bl));
 		}, () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.AddRange(E.Select(toInsert, x => x));
 			gl.AddRange(toInsert);
 			Assert.IsTrue(bl.Equals(gl));
 			Assert.IsTrue(E.SequenceEqual(gl, bl));
 		}, () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.AddRange(E.SkipWhile(toInsert, _ => random.Next(10) == -1));
 			gl.AddRange(toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -51,7 +51,7 @@ public class BitListTests
 		}, () =>
 		{
 			var n = random.Next(bl.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.Insert(n, toInsert);
 			gl.InsertRange(n, toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -59,7 +59,7 @@ public class BitListTests
 		}, () =>
 		{
 			var n = random.Next(bl.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.Insert(n, toInsert.AsSpan());
 			gl.InsertRange(n, toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -67,7 +67,7 @@ public class BitListTests
 		}, () =>
 		{
 			var n = random.Next(bl.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.Insert(n, toInsert.ToList());
 			gl.InsertRange(n, toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -75,7 +75,7 @@ public class BitListTests
 		}, () =>
 		{
 			var n = random.Next(bl.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.Insert(n, E.Select(toInsert, x => x));
 			gl.InsertRange(n, toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -83,7 +83,7 @@ public class BitListTests
 		}, () =>
 		{
 			var n = random.Next(bl.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
+			toInsert = RedStarSoftLinq.FillArray(random.Next(41), _ => random.Next(2) == 0);
 			bl.Insert(n, E.SkipWhile(toInsert, _ => random.Next(10) == -1));
 			gl.InsertRange(n, toInsert);
 			Assert.IsTrue(bl.Equals(gl));
@@ -158,7 +158,7 @@ public class BitListTests
 		}, () =>
 		{
 			secondaryActions.Random(random)();
-			Assert.IsTrue(RedStarLinq.Equals(bl, gl));
+			Assert.IsTrue(RedStarSoftLinq.Equals(bl, gl));
 			Assert.IsTrue(E.SequenceEqual(gl, bl));
 		}, () =>
 		{
@@ -507,7 +507,7 @@ public class StringTests
 		String a;
 		for (var i = 0; i < 10000; i++)
 		{
-			var array = RedStarLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+			var array = RedStarSoftLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 			a = array.ToNString();
 			var b = E.ToList(array);
 			var @case = random.Next(50);
@@ -527,14 +527,14 @@ public class StringTests
 				Assert.IsTrue(E.SequenceEqual(b, a));
 				break;
 				case 2:
-				var array2 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+				var array2 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 				a.AddRange(array2);
 				b.AddRange(array2);
 				Assert.IsTrue(a.Equals(b));
 				Assert.IsTrue(E.SequenceEqual(b, a));
 				break;
 				case 3:
-				var array3 = RedStarLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+				var array3 = RedStarSoftLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 				a.AddRange(array3);
 				b.AddRange(array3);
 				Assert.IsTrue(a.Equals(b));
@@ -548,14 +548,14 @@ public class StringTests
 				Assert.IsTrue(E.SequenceEqual(b, a));
 				break;
 				case 5:
-				var array5 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).ToList().Insert(0, 'X').GetSlice(1);
+				var array5 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).ToList().Insert(0, 'X').GetSlice(1);
 				a.AddRange(array5);
 				b.AddRange(array5);
 				Assert.IsTrue(a.Equals(b));
 				Assert.IsTrue(E.SequenceEqual(b, a));
 				break;
 				case 6:
-				var array6 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).Prepend('X');
+				var array6 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).Prepend('X');
 				a.AddRange(array6);
 				b.AddRange(array6);
 				Assert.IsTrue(a.Equals(b));
@@ -601,7 +601,7 @@ public class StringTests
 			Assert.IsTrue(E.SequenceEqual(b, a));
 		}, () =>
 		{
-			a.Insert(index, new string(RedStarLinq.ToArray(a)));
+			a.Insert(index, new string(RedStarSoftLinq.ToArray(a)));
 			b.InsertRange(index, array);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
@@ -614,14 +614,14 @@ public class StringTests
 			Assert.IsTrue(E.SequenceEqual(b, a));
 		}, () =>
 		{
-			var array2 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+			var array2 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 			a.Insert(index, array2);
 			b.InsertRange(index, array2);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
 		}, () =>
 		{
-			var array3 = RedStarLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+			var array3 = RedStarSoftLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 			a.Insert(index, array3);
 			b.InsertRange(index, array3);
 			Assert.IsTrue(a.Equals(b));
@@ -635,14 +635,14 @@ public class StringTests
 			Assert.IsTrue(E.SequenceEqual(b, a));
 		}, () =>
 		{
-			var array5 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).ToList().Insert(0, 'X').GetSlice(1);
+			var array5 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).ToList().Insert(0, 'X').GetSlice(1);
 			a.Insert(index, array5);
 			b.InsertRange(index, array5);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
 		}, () =>
 		{
-			var array6 = RedStarLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).Prepend('X');
+			var array6 = RedStarSoftLinq.Fill(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1)).Prepend('X');
 			a.Insert(index, array6);
 			b.InsertRange(index, array6);
 			Assert.IsTrue(a.Equals(b));
@@ -668,7 +668,7 @@ public class StringTests
 		}];
 		for (var i = 0; i < 10000; i++)
 		{
-			array = RedStarLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
+			array = RedStarSoftLinq.FillArray(random.Next(1001), _ => (char)random.Next('A', 'Z' + 1));
 			a = array.ToNString();
 			b = E.ToList(array);
 			index = random.Next(a.Length);

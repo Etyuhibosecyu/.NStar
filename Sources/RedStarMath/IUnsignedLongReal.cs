@@ -1,6 +1,6 @@
 ﻿namespace RedStarMath;
 
-internal interface IUnsignedLongReal<TSelf> : ICloneable, IConvertible, IDisposable,
+internal interface IUnsignedLongReal<TSelf> : ICloneable, IConvertible, IDisposable, IMpzTEquatable,
 	IBinaryInteger<TSelf>, IFloatingPoint<TSelf> where TSelf : IUnsignedLongReal<TSelf>
 {
 	internal TSelf? Exponent { get; }
@@ -55,7 +55,7 @@ internal interface IUnsignedLongReal<TSelf> : ICloneable, IConvertible, IDisposa
 		bytesWritten = 0;
 		if (saveMantissaLength)
 		{
-			BitConverter.TryWriteBytes(destination, MantissaByteLength);
+			BitConverter.TryWriteBytes(destination, MantissaLength);
 			destination = destination[sizeof(int)..];
 			bytesWritten += sizeof(int);
 		}
@@ -87,7 +87,7 @@ internal interface IUnsignedLongReal<TSelf> : ICloneable, IConvertible, IDisposa
 		bytesWritten = 0;
 		if (saveMantissaLength)
 		{
-			BitConverter.TryWriteBytes(destination, MantissaByteLength);
+			BitConverter.TryWriteBytes(destination, MantissaLength);
 			destination = destination[sizeof(int)..];
 			bytesWritten += sizeof(int);
 		}

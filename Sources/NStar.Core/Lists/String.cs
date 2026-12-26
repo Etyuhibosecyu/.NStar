@@ -132,19 +132,69 @@ public unsafe class String : List<char, String>, IComparable<char[]>, IComparabl
 		_ => CompareToNotNull([.. other]),
 	};
 
+	/// <summary>
+	/// Сравнивает данную строку с указанным <see cref="ReadOnlySpan{char}"/>
+	/// и определяет, является ли данная строка эквивалентной, предшествующей или следующей за ним
+	/// в стандартном порядке сортировки строк.
+	/// </summary>
+	/// <param name="other"><see cref="ReadOnlySpan{char}"/> для сравнения с данной строкой.</param>
+	/// <returns>Если <paramref name="other"/> эквивалентен данной строке - ноль;<br/>
+	/// если данная строка предшествует <paramref name="other"/> ("меньше" его) - отрицательное число;<br/>
+	/// если данная строка следует за <paramref name="other"/> ("больше" его) - положительное число.</returns>
 	public virtual int CompareTo(ReadOnlySpan<char> other) => DefaultCompareInfo.Compare(AsSpan(), other);
 
+	/// <inheritdoc cref="string.CompareTo(string?)"/>
 	public virtual int CompareTo(string? other) => DefaultCompareInfo.Compare(AsSpan(), other ?? "");
 
+	/// <summary>
+	/// Сравнивает данную строку с указанной строкой
+	/// и определяет, является ли данная строка эквивалентной, предшествующей или следующей за ней
+	/// в стандартном порядке сортировки строк.
+	/// </summary>
+	/// <param name="other">Строка для сравнения с данной строкой.</param>
+	/// <returns>Если <paramref name="other"/> эквивалентен данной строке - ноль;<br/>
+	/// если данная строка предшествует <paramref name="other"/> ("меньше" его) - отрицательное число;<br/>
+	/// если данная строка следует за <paramref name="other"/> ("больше" его) или он равен null - положительное число.</returns>
 	public virtual int CompareTo(String? other) => DefaultCompareInfo.Compare(AsSpan(), (other ?? []).AsSpan());
 
+	/// <summary>
+	/// Сравнивает данную строку с указанной строкой
+	/// и определяет, является ли данная строка эквивалентной, предшествующей или следующей за ней
+	/// в стандартном порядке сортировки строк с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="other">Строка для сравнения с данной строкой.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Если <paramref name="other"/> эквивалентен данной строке - ноль;<br/>
+	/// если данная строка предшествует <paramref name="other"/> ("меньше" его) - отрицательное число;<br/>
+	/// если данная строка следует за <paramref name="other"/> ("больше" его) или он равен null - положительное число.</returns>
 	public virtual int CompareTo(String? other, bool ignoreCase) => DefaultCompareInfo.Compare(AsSpan(), (other ?? []).AsSpan(),
 		ignoreCase ? CompareOptions.IgnoreCase : CompareOptions.None);
 
+	/// <summary>
+	/// Сравнивает данную строку с указанной строкой
+	/// и определяет, является ли данная строка эквивалентной, предшествующей или следующей за ней
+	/// в стандартном порядке сортировки строк с опциональными учетом регистра и культурой.
+	/// </summary>
+	/// <param name="other">Строка для сравнения с данной строкой.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <param name="culture">Культура сравнения (см. <see cref="CultureInfo"/>).</param>
+	/// <returns>Если <paramref name="other"/> эквивалентен данной строке - ноль;<br/>
+	/// если данная строка предшествует <paramref name="other"/> ("меньше" его) - отрицательное число;<br/>
+	/// если данная строка следует за <paramref name="other"/> ("больше" его) или он равен null - положительное число.</returns>
 	public virtual int CompareTo(String? other, bool ignoreCase, CultureInfo culture) =>
 		CompareInfo.GetCompareInfo(culture.LCID).Compare(AsSpan(), (other ?? []).AsSpan(),
 			ignoreCase ? CompareOptions.IgnoreCase : CompareOptions.None);
 
+	/// <summary>
+	/// Сравнивает данную строку с указанной строкой
+	/// и определяет, является ли данная строка эквивалентной, предшествующей или следующей за ней
+	/// в стандартном порядке сортировки строк с опциональной культурой.
+	/// </summary>
+	/// <param name="other">Строка для сравнения с данной строкой.</param>
+	/// <param name="culture">Культура сравнения (см. <see cref="CultureInfo"/>).</param>
+	/// <returns>Если <paramref name="other"/> эквивалентен данной строке - ноль;<br/>
+	/// если данная строка предшествует <paramref name="other"/> ("меньше" его) - отрицательное число;<br/>
+	/// если данная строка следует за <paramref name="other"/> ("больше" его) или он равен null - положительное число.</returns>
 	public virtual int CompareTo(String? other, CultureInfo culture) =>
 		CompareInfo.GetCompareInfo(culture.LCID).Compare(AsSpan(), (other ?? []).AsSpan());
 
@@ -175,64 +225,160 @@ public unsafe class String : List<char, String>, IComparable<char[]>, IComparabl
 
 	protected virtual int CompareToNotNull([NotNull] string other) => DefaultCompareInfo.Compare(AsSpan(), other);
 
-	public virtual bool Contains(char value, bool ignoreCase) =>
-		Contains(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанный элемент с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="item">Элемент для поиска в данной коллекции.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns><see langword="true"/>, если элемент был найден, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(char item, bool ignoreCase) =>
+		Contains(item, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool Contains(char value, StringComparison comparisonType) =>
-		AsSpan().Contains([value], comparisonType);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанный элемент с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="item">Элемент для поиска в данной коллекции.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns><see langword="true"/>, если элемент был найден, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(char item, StringComparison comparisonType) =>
+		AsSpan().Contains([item], comparisonType);
 
-	public virtual bool Contains(ReadOnlySpan<char> value, bool ignoreCase) =>
-		Contains(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанную последовательность элементов с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="span">Последовательность для поиска в коллекции, для которой данный метод вызывается,
+	/// в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns><see langword="true"/>, если последовательность была найдена, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(ReadOnlySpan<char> span, bool ignoreCase) =>
+		Contains(span, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool Contains(ReadOnlySpan<char> value, StringComparison comparisonType) =>
-		AsSpan().Contains(value, comparisonType);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанную последовательность элементов с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="span">Последовательность для поиска в коллекции, для которой данный метод вызывается,
+	/// в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns><see langword="true"/>, если последовательность была найдена, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(ReadOnlySpan<char> span, StringComparison comparisonType) =>
+		AsSpan().Contains(span, comparisonType);
 
-	public virtual bool Contains(String value, bool ignoreCase) =>
-		Contains(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанную последовательность элементов с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="collection">Последовательность для поиска в коллекции, для которой данный метод вызывается.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns><see langword="true"/>, если последовательность была найдена, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(String collection, bool ignoreCase) =>
+		Contains(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool Contains(String value, StringComparison comparisonType) =>
-		AsSpan().Contains(value.AsSpan(), comparisonType);
+	/// <summary>
+	/// Проверяет, включает ли данная коллекция указанную последовательность элементов с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="collection">Последовательность для поиска в коллекции, для которой данный метод вызывается.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns><see langword="true"/>, если последовательность была найдена, иначе <see langword="false"/>.</returns>
+	public virtual bool Contains(String collection, StringComparison comparisonType) =>
+		AsSpan().Contains(collection.AsSpan(), comparisonType);
 
-	public virtual bool EndsWith(char value, bool ignoreCase) =>
-		EndsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, является ли указанный элемент последним в данной коллекции, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="item">Элемент для проверки.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(char item, bool ignoreCase) =>
+		EndsWith(item, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool EndsWith(char value, StringComparison comparisonType) =>
-		AsSpan().EndsWith([value], comparisonType);
+	/// <summary>
+	/// Проверяет, является ли указанный элемент последним в данной коллекции, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="item">Элемент для проверки.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(char item, StringComparison comparisonType) =>
+		AsSpan().EndsWith([item], comparisonType);
 
-	public virtual bool EndsWith(ReadOnlySpan<char> value, bool ignoreCase) =>
-		EndsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="span">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается, в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(ReadOnlySpan<char> span, bool ignoreCase) =>
+		EndsWith(span, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool EndsWith(ReadOnlySpan<char> value, StringComparison comparisonType) =>
-		AsSpan().EndsWith(value, comparisonType);
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="span">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается, в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(ReadOnlySpan<char> span, StringComparison comparisonType) =>
+		AsSpan().EndsWith(span, comparisonType);
 
-	public virtual bool EndsWith(String value, bool ignoreCase) =>
-		EndsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(string collection, bool ignoreCase) =>
+		EndsWith(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool EndsWith(String value, StringComparison comparisonType) =>
-		AsSpan().EndsWith(value.AsSpan(), comparisonType);
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(string collection, StringComparison comparisonType) =>
+		AsSpan().EndsWith(collection, comparisonType);
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(String collection, bool ignoreCase) =>
+		EndsWith(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+
+	/// <summary>
+	/// Проверяет, заканчивается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна заканчиваться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool EndsWith(String collection, StringComparison comparisonType) =>
+		AsSpan().EndsWith(collection.AsSpan(), comparisonType);
+
 	public override bool Equals(object? obj) => base.Equals(obj);
 
-	/// <inheritdoc/>
 	public override int GetHashCode() => ToString().GetHashCode();
 
-	public virtual int IndexOf(char value, bool ignoreCase) =>
-		IndexOf(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	public virtual int IndexOf(char item, bool ignoreCase) =>
+		IndexOf(item, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual int IndexOf(char value, StringComparison comparisonType) => AsSpan().IndexOf([value], comparisonType);
+	public virtual int IndexOf(char item, StringComparison comparisonType) => AsSpan().IndexOf([item], comparisonType);
 
-	public virtual int IndexOf(ReadOnlySpan<char> value, bool ignoreCase) =>
-		IndexOf(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	public virtual int IndexOf(ReadOnlySpan<char> span, bool ignoreCase) =>
+		IndexOf(span, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual int IndexOf(ReadOnlySpan<char> value, StringComparison comparisonType) =>
-		AsSpan().IndexOf(value, comparisonType);
+	public virtual int IndexOf(ReadOnlySpan<char> span, StringComparison comparisonType) =>
+		AsSpan().IndexOf(span, comparisonType);
 
-	public virtual int IndexOf(String value, bool ignoreCase) =>
-		IndexOf(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	public virtual int IndexOf(String collection, bool ignoreCase) =>
+		IndexOf(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual int IndexOf(String value, StringComparison comparisonType) =>
-		AsSpan().IndexOf(value.AsSpan(), comparisonType);
+	public virtual int IndexOf(String collection, StringComparison comparisonType) =>
+		AsSpan().IndexOf(collection.AsSpan(), comparisonType);
 
 	public virtual String Insert(int index, string s)
 	{
@@ -508,28 +654,83 @@ public unsafe class String : List<char, String>, IComparable<char[]>, IComparabl
 		return result;
 	}
 
-	public virtual bool StartsWith(char value, bool ignoreCase) =>
-		StartsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, является ли указанный элемент первым в данной коллекции, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="item">Элемент для проверки.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(char item, bool ignoreCase) =>
+		StartsWith(item, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool StartsWith(char value, StringComparison comparisonType) =>
-		AsSpan().StartsWith([value], comparisonType);
+	/// <summary>
+	/// Проверяет, является ли указанный элемент первым в данной коллекции, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="item">Элемент для проверки.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(char item, StringComparison comparisonType) =>
+		AsSpan().StartsWith([item], comparisonType);
 
-	public virtual bool StartsWith(ReadOnlySpan<char> value, bool ignoreCase) =>
-		StartsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="span">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается, в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(ReadOnlySpan<char> span, bool ignoreCase) =>
+		StartsWith(span, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool StartsWith(ReadOnlySpan<char> value, StringComparison comparisonType) =>
-		AsSpan().StartsWith(value, comparisonType);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="span">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается, в виде структуры <see cref="ReadOnlySpan{char}"/>.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(ReadOnlySpan<char> span, StringComparison comparisonType) =>
+		AsSpan().StartsWith(span, comparisonType);
 
-	public virtual bool StartsWith(string value) => AsSpan().StartsWith(value);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(string collection, bool ignoreCase) =>
+		StartsWith(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool StartsWith(string value, bool ignoreCase) => AsSpan().StartsWith(value,
-		ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(string collection, StringComparison comparisonType) =>
+		AsSpan().StartsWith(collection, comparisonType);
 
-	public virtual bool StartsWith(String value, bool ignoreCase) =>
-		StartsWith(value, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным учетом регистра.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="ignoreCase">Установите данный параметр в <see langword="true"/>, чтобы ОТКЛЮЧИТЬ учет регистра.</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(String collection, bool ignoreCase) =>
+		StartsWith(collection, ignoreCase ? StringComparison.InvariantCultureIgnoreCase : StringComparison.InvariantCulture);
 
-	public virtual bool StartsWith(String value, StringComparison comparisonType) =>
-		AsSpan().StartsWith(value.AsSpan(), comparisonType);
+	/// <summary>
+	/// Проверяет, начинается ли данная коллекция указанной последовательностью элементов, с опциональным типом сравнения.
+	/// </summary>
+	/// <param name="collection">Последовательность элементов, которой должна начинаться коллекция,
+	/// для которой данный метод вызывается.</param>
+	/// <param name="comparisonType">Тип сравнения (см. <see cref="StringComparison"/>).</param>
+	/// <returns>Булева константа (<see langword="true"/> или <see langword="false"/>).</returns>
+	public virtual bool StartsWith(String collection, StringComparison comparisonType) =>
+		AsSpan().StartsWith(collection.AsSpan(), comparisonType);
 
 	public virtual String ToLower()
 	{

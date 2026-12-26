@@ -16,19 +16,19 @@ public class StringTests
 			array[i] = new[]
 			{
 				() => new String(), () => new(500),
-				() => new(RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000)).AsSpan()),
-				() => new((G.IEnumerable<char>)RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(E.Select(RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), x => x)),
-				() => new(E.SkipWhile(RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), _ => random.Next(10) == -1)),
+				() => new(RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000)).AsSpan()),
+				() => new((G.IEnumerable<char>)RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(E.Select(RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), x => x)),
+				() => new(E.SkipWhile(RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), _ => random.Next(10) == -1)),
 				() => new('c', 500),
-				() => new(500, RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(500, RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000)).AsSpan()),
-				() => new(500, (G.IEnumerable<char>)RedStarLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(500, RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000))),
-				() => new(500, E.Select(RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), x => x)),
-				() => new(500, E.SkipWhile(RedStarLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), _ => random.Next(10) == -1))
+				() => new(500, RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(500, RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000)).AsSpan()),
+				() => new(500, (G.IEnumerable<char>)RedStarSoftLinq.FillArray(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(500, RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000))),
+				() => new(500, E.Select(RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), x => x)),
+				() => new(500, E.SkipWhile(RedStarSoftLinq.Fill(random.Next(500), _ => (char)random.Next(1, 1000)), _ => random.Next(10) == -1))
 			}.Random(random)();
 			for (var j = 0; j < 1000; j++)
 			{
@@ -532,11 +532,11 @@ public class StringTests
 			for (var j = 0; j < length; j++)
 				a.Add((char)random.Next(33, 126));
 			b = a.Copy();
-			Assert.IsTrue(RedStarLinq.Equals(a, b));
+			Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 			Assert.IsTrue(E.SequenceEqual(a, b));
 			index = random.Next(a.Length);
 			a[index] = (char)(a[index] + 1);
-			Assert.IsFalse(RedStarLinq.Equals(a, b));
+			Assert.IsFalse(RedStarSoftLinq.Equals(a, b));
 			Assert.IsFalse(E.SequenceEqual(a, b));
 		}
 	}
@@ -547,9 +547,9 @@ public class StringTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 10000; i++)
 		{
-			var array = RedStarLinq.FillArray(random.Next(0, 14), x => (char)random.Next(65536));
+			var array = RedStarSoftLinq.FillArray(random.Next(0, 14), x => (char)random.Next(65536));
 			var a = array.ToNString();
-			var b = RedStarLinq.FillArray(16, x => (char)random.Next(65536));
+			var b = RedStarSoftLinq.FillArray(16, x => (char)random.Next(65536));
 			var b2 = (char[])b.Clone();
 			var c = (char[])b.Clone();
 			var c2 = (char[])b.Clone();
@@ -561,7 +561,7 @@ public class StringTests
 			Assert.IsTrue(E.SequenceEqual(array, a));
 			Assert.IsTrue(E.SequenceEqual(b2, b));
 			Assert.IsTrue(E.SequenceEqual(c2, c));
-			var b3 = (Array)RedStarLinq.FillArray(16, x => (char)random.Next(65536));
+			var b3 = (Array)RedStarSoftLinq.FillArray(16, x => (char)random.Next(65536));
 			b2 = (char[])b3.Clone();
 			var c3 = (Array)b3.Clone();
 			c2 = (char[])b3.Clone();
@@ -1701,7 +1701,7 @@ public class StringTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 1001), _ => (char)random.Next(65536));
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 1001), _ => (char)random.Next(65536));
 			var a = arr.ToNString();
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
@@ -1725,7 +1725,7 @@ public class StringTests
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = nString.ToNString().AddRange(defaultNSCollection.AsSpan(2, 3));
 		b = new string(E.ToArray(nString));
-		b += RedStarLinq.ToString(E.Take(E.Skip(defaultNSCollection, 2), 3));
+		b += RedStarSoftLinq.ToString(E.Take(E.Skip(defaultNSCollection, 2), 3));
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 	}
@@ -1736,12 +1736,12 @@ public class StringTests
 		var a = nString.ToNString().ReplaceRange(2, 3, defaultNSCollection);
 		var b = new string(E.ToArray(nString));
 		b = b.Remove(2, 3);
-		b = b.Insert(2, RedStarLinq.ToString(defaultNSCollection));
+		b = b.Insert(2, RedStarSoftLinq.ToString(defaultNSCollection));
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		a = nString.ToNString().Insert(2, defaultNSCollection.AsSpan(2, 3));
 		b = new string(E.ToArray(nString));
-		b = b.Insert(2, RedStarLinq.ToString(E.Take(E.Skip(defaultNSCollection, 2), 3)));
+		b = b.Insert(2, RedStarSoftLinq.ToString(E.Take(E.Skip(defaultNSCollection, 2), 3)));
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
 		Assert.ThrowsExactly<ArgumentException>(() => a = nString.ToNString().ReplaceRange(1, 1000, defaultNChar));
@@ -1757,8 +1757,8 @@ public class StringTests
 		String a = default!;
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 101), _ => (char)random.Next(65536));
-			a = RedStarLinq.ToNString(arr);
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 101), _ => (char)random.Next(65536));
+			a = RedStarSoftLinq.ToNString(arr);
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));
@@ -1781,8 +1781,8 @@ public class StringTests
 		String a = default!;
 		for (var i = 0; i < 1000; i++)
 		{
-			var arr = RedStarLinq.FillArray(random.Next(1, 101), _ => (char)random.Next(65536));
-			a = RedStarLinq.ToNString(arr);
+			var arr = RedStarSoftLinq.FillArray(random.Next(1, 101), _ => (char)random.Next(65536));
+			a = RedStarSoftLinq.ToNString(arr);
 			var b = E.ToList(arr);
 			Assert.IsTrue(a.Equals(b));
 			Assert.IsTrue(E.SequenceEqual(b, a));

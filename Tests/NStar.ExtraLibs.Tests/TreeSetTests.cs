@@ -9,36 +9,36 @@ public class TreeSetTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var counter = 0;
 	l1:
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(16));
 		TreeSet<int> ts = new(arr);
 		G.SortedSet<int> gs = new(arr);
 		var collectionActions = new[] { (int[] arr) =>
 		{
 			ts.ExceptWith(arr);
 			gs.ExceptWith(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, arr =>
 		{
 			ts.IntersectWith(arr);
 			gs.IntersectWith(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, arr =>
 		{
 			ts.SymmetricExceptWith(arr);
 			gs.SymmetricExceptWith(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, arr =>
 		{
 			ts.UnionWith(arr);
 			gs.UnionWith(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		} };
 		var actions = new[] { () =>
 		{
 			var n = random.Next(16);
 			ts.Add(n);
 			gs.Add(n);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, () =>
 		{
 			if (ts.Length == 0) return;
@@ -54,12 +54,12 @@ public class TreeSetTests
 				ts.RemoveValue(n);
 				gs.Remove(n);
 			}
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, () =>
 		{
-			var arr = RedStarLinq.FillArray(5, _ => random.Next(16));
+			var arr = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 			collectionActions.Random(random)(arr);
-			Assert.IsTrue(RedStarLinq.Equals(ts, gs));
+			Assert.IsTrue(RedStarSoftLinq.Equals(ts, gs));
 		}, () =>
 		{
 			if (ts.Length == 0) return;

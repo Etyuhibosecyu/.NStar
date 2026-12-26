@@ -13,12 +13,12 @@ public class BufferTests
 		var counter = 0;
 		var toInsert = Array.Empty<int>();
 	l1:
-		var arr = RedStarLinq.FillArray(100, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(100, _ => random.Next(16));
 		Buffer<int> buf = new(16, arr);
 		G.List<int> gl = [.. arr[^16..]];
 		var collectionActions = new[] { () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			buf.AddRange(toInsert);
 			gl.AddRange(toInsert);
 			gl.RemoveRange(0, Max(gl.Count - 16, 0));
@@ -27,7 +27,7 @@ public class BufferTests
 		}, () =>
 		{
 			var n = random.Next(buf.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			buf.Insert(n, toInsert);
 			gl.InsertRange(n, toInsert);
 			gl.RemoveRange(0, Max(gl.Count - 16, 0));
@@ -104,9 +104,9 @@ public class BufferTests
 			actions.Random(random)();
 		if (counter++ < 1000)
 			goto l1;
-		arr = RedStarLinq.FillArray(14, _ => random.Next(16));
+		arr = RedStarSoftLinq.FillArray(14, _ => random.Next(16));
 		var n = 1;
-		toInsert = RedStarLinq.FillArray(5, _ => random.Next(16));
+		toInsert = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 		buf = new(16, arr);
 		gl = [.. arr];
 		buf.Insert(n, toInsert);
@@ -127,13 +127,13 @@ public class LimitedBufferTests
 		var counter = 0;
 		var toInsert = Array.Empty<int>();
 	l1:
-		var arr = RedStarLinq.FillArray(100, _ => random.Next(16));
+		var arr = RedStarSoftLinq.FillArray(100, _ => random.Next(16));
 		var capacity = random.Next(2, 257);
 		LimitedBuffer<int> buf = new(capacity, arr.TakeLast(capacity));
 		G.List<int> gl = [.. arr.TakeLast(capacity)];
 		var collectionActions = new[] { () =>
 		{
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			if (buf.Length + toInsert.Length > buf.Capacity)
 				return;
 			buf.AddRange(toInsert);
@@ -143,7 +143,7 @@ public class LimitedBufferTests
 		}, () =>
 		{
 			var n = random.Next(buf.Length);
-			toInsert = RedStarLinq.FillArray(random.Next(6), _ => random.Next(16));
+			toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => random.Next(16));
 			if (buf.Length + toInsert.Length > buf.Capacity)
 				return;
 			buf.Insert(n, toInsert);
@@ -222,9 +222,9 @@ public class LimitedBufferTests
 			actions.Random(random)();
 		if (counter++ < 1000)
 			goto l1;
-		arr = RedStarLinq.FillArray(14, _ => random.Next(16));
+		arr = RedStarSoftLinq.FillArray(14, _ => random.Next(16));
 		var n = 1;
-		toInsert = RedStarLinq.FillArray(5, _ => random.Next(16));
+		toInsert = RedStarSoftLinq.FillArray(5, _ => random.Next(16));
 		buf = new(16, arr.AsEnumerable());
 		buf = new(16, arr.AsSpan());
 		buf = new(16, arr);
@@ -248,11 +248,11 @@ public class ListTests
 		b.AddRange(defaultCollection);
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = list.ToList().AddRange(RedStarLinq.ToList(defaultCollection));
+		a = list.ToList().AddRange(RedStarSoftLinq.ToList(defaultCollection));
 		b = [.. list, .. defaultCollection];
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = list.ToList().AddRange(RedStarLinq.ToArray(defaultCollection));
+		a = list.ToList().AddRange(RedStarSoftLinq.ToArray(defaultCollection));
 		b = [.. list, .. defaultCollection];
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
@@ -284,11 +284,11 @@ public class ListTests
 		b = [.. list, .. defaultCollection];
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = new List<string>(10, list).AddRange(RedStarLinq.ToList(defaultCollection));
+		a = new List<string>(10, list).AddRange(RedStarSoftLinq.ToList(defaultCollection));
 		b = [.. list, .. defaultCollection];
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = new List<string>(10, list).AddRange(RedStarLinq.ToArray(defaultCollection));
+		a = new List<string>(10, list).AddRange(RedStarSoftLinq.ToArray(defaultCollection));
 		b = [.. list, .. defaultCollection];
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
@@ -336,12 +336,12 @@ public class ListTests
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = list.ToList().Insert(4, RedStarLinq.ToList(defaultCollection));
+		a = list.ToList().Insert(4, RedStarSoftLinq.ToList(defaultCollection));
 		b = [.. list];
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = list.ToList().Insert(4, RedStarLinq.ToArray(defaultCollection));
+		a = list.ToList().Insert(4, RedStarSoftLinq.ToArray(defaultCollection));
 		b = [.. list];
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
@@ -386,12 +386,12 @@ public class ListTests
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = new List<string>(10, list).Insert(4, RedStarLinq.ToList(defaultCollection));
+		a = new List<string>(10, list).Insert(4, RedStarSoftLinq.ToList(defaultCollection));
 		b = [.. list];
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
 		Assert.IsTrue(E.SequenceEqual(b, a));
-		a = new List<string>(10, list).Insert(4, RedStarLinq.ToArray(defaultCollection));
+		a = new List<string>(10, list).Insert(4, RedStarSoftLinq.ToArray(defaultCollection));
 		b = [.. list];
 		b.InsertRange(4, defaultCollection);
 		Assert.IsTrue(a.Equals(b));
@@ -697,7 +697,7 @@ public class BaseSumListTests<T, TCertain> where T : INumber<T> where TCertain :
 		{
 			if (random.Next(2) == 0)
 			{
-				toInsert = RedStarLinq.FillArray(random.Next(6), _ => newValueFunc());
+				toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => newValueFunc());
 				sl.AddRange(toInsert);
 				gl.AddRange(toInsert);
 				Assert.IsTrue(sl.Equals(gl));
@@ -706,7 +706,7 @@ public class BaseSumListTests<T, TCertain> where T : INumber<T> where TCertain :
 			else
 			{
 				var n = random.Next(sl.Length);
-				toInsert = RedStarLinq.FillArray(random.Next(6), _ => newValueFunc());
+				toInsert = RedStarSoftLinq.FillArray(random.Next(6), _ => newValueFunc());
 				sl.Insert(n, toInsert);
 				gl.InsertRange(n, toInsert);
 				Assert.IsTrue(sl.Equals(gl));
@@ -765,7 +765,7 @@ public class BaseSumListTests<T, TCertain> where T : INumber<T> where TCertain :
 				sl.Insert(index, n);
 				gl.Insert(index, n);
 			}
-			Assert.IsTrue(RedStarLinq.Equals(sl, gl));
+			Assert.IsTrue(RedStarSoftLinq.Equals(sl, gl));
 			Assert.IsTrue(E.SequenceEqual(gl, sl));
 		}, () =>
 		{
@@ -773,7 +773,7 @@ public class BaseSumListTests<T, TCertain> where T : INumber<T> where TCertain :
 			var index = random.Next(sl.Length);
 			gl.RemoveAt(index);
 			sl.RemoveAt(index);
-			Assert.IsTrue(RedStarLinq.Equals(sl, gl));
+			Assert.IsTrue(RedStarSoftLinq.Equals(sl, gl));
 			Assert.IsTrue(E.SequenceEqual(gl, sl));
 		}, () =>
 		{
@@ -796,14 +796,14 @@ public class BaseSumListTests<T, TCertain> where T : INumber<T> where TCertain :
 		}, () =>
 		{
 			collectionActions.Random(random)();
-			Assert.IsTrue(RedStarLinq.Equals(sl, gl));
+			Assert.IsTrue(RedStarSoftLinq.Equals(sl, gl));
 			Assert.IsTrue(E.SequenceEqual(gl, sl));
 		}, () =>
 		{
 			if (sl.Length == 0) return;
 			var index = random.Next(sl.Length);
 			updateActions.Random(random)(index);
-			Assert.IsTrue(RedStarLinq.Equals(sl, gl));
+			Assert.IsTrue(RedStarSoftLinq.Equals(sl, gl));
 			Assert.IsTrue(E.SequenceEqual(gl, sl));
 			check(index);
 		}, () =>
@@ -836,7 +836,7 @@ public class SumListTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		BaseSumListTests<int, SumList>.ComplexTest(() =>
 	{
-		var arr = RedStarLinq.FillArray(16, _ => random.Next(1, 16));
+		var arr = RedStarSoftLinq.FillArray(16, _ => random.Next(1, 16));
 		sl = [.. arr];
 		gl = [.. arr];
 		var bytes = new byte[16];
@@ -862,7 +862,7 @@ public class ListOfBigSumsTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		BaseSumListTests<MpzT, ListOfBigSums>.ComplexTest(() =>
 	{
-		var arr = RedStarLinq.FillArray(16, _ =>
+		var arr = RedStarSoftLinq.FillArray(16, _ =>
 		{
 			random.NextBytes(bytes);
 			return new MpzT([0, .. bytes], 1);

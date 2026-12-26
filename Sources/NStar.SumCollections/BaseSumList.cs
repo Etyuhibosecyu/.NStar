@@ -735,7 +735,7 @@ public abstract class BaseSumList<T, TCertain> : BaseList<T, TCertain>
 			return (TCertain)this;
 		if (newSize > _size)
 		{
-			AddRange(RedStarLinq.FillArray(T.One, newSize - _size));
+			AddRange(RedStarSoftLinq.FillArray(T.One, newSize - _size));
 			return (TCertain)this;
 		}
 		else

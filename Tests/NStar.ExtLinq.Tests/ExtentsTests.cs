@@ -1,4 +1,4 @@
-﻿namespace NStar.Linq.Tests;
+﻿namespace NStar.ExtLinq.Tests;
 
 [TestClass]
 public class ExtentsTests
@@ -9,7 +9,7 @@ public class ExtentsTests
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		for (var i = 0; i < 1000; i++)
 		{
-			var a = RedStarLinq.FillArray(random.Next(1000), _ => random.Next());
+			var a = RedStarSoftLinq.FillArray(random.Next(1000), _ => random.Next());
 			var b = a.ToArray(x => (uint)x);
 			b.NSort();
 			CheckSort(b);

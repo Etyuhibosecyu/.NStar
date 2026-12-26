@@ -7,9 +7,9 @@
 /// double, <see cref="UnsignedLongReal"/> и строки, преобразование в массив байт и из него,
 /// основные математические константы, арифметические, тригонометрические и другие основные операции.
 /// В этом типе мантисса является двоичной, поэтому возможны ошибки при работе с десятичными числами.
-/// Если для вас это критично, используйте LongDecimal.
+/// Если для вас это критично, используйте <see cref="LongDecimal"/>.
 /// </summary>
-public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvertible
+public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvertible, IMpzTEquatable
 {
 	private static readonly ConcurrentDictionary<int, MpzT> MantissaMasks = [], MantissaOverflows = [];
 	private static readonly LongReal ten = new(1uL << 62, 3, MinMantissaLength);
@@ -27,7 +27,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		this.e = e;
 	}
 
-	public LongReal(decimal op, int mantissaLength = DefaultMantissaLength) : this((double)op, mantissaLength) { }
+	public LongReal(decimal op, int mantissaLength = DefaultMantissaLength) : this(op.ToReal(), mantissaLength) { }
 
 	public LongReal(double op, int mantissaLength = MinMantissaLength)
 	{
@@ -130,10 +130,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		}
 	}
 
-	public LongReal(LongReal op) : this(op.m, op.e, op.MantissaLength) { }
-
-	public LongReal(LongReal op, int mantissaLength)
-		: this(op.GetWithOtherML(mantissaLength) is var x ? x.m : MpzT.Zero, x.e, mantissaLength) { }
+	public LongReal(LongReal op, int mantissaLength = AutoMantissaLength)
+		: this(op.GetWithOtherML(mantissaLength) is var x ? x.m : MpzT.Zero, x.e, x.MantissaLength) { }
 
 	public LongReal(BigInteger op, int mantissaLength = DefaultMantissaLength)
 		: this(new MpzT(op), mantissaLength) { }
@@ -383,9 +381,9 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			if (Mpir.MpzCmpSi(ym, 0) >= 0)
 			{
 				var eDiff = y.e - x.e;
-				if (eDiff == 0)
+				if (eDiff.IsZero())
 				{
-					var switchE = x.e == 0;
+					var switchE = x.e.IsZero();
 					newE = (switchE ? 0u : x.e - 1u).GetWithOtherML(mantissaLength, false);
 					return new((xm + ym).ShiftRightRound(1) << 1 | (switchE ? 0 : 1), newE, mantissaLength);
 				}
@@ -394,7 +392,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 				var mSum = xm + (mantissaOverflow + ym).ShiftRightRound((int)eDiff);
 				if (Mpir.MpzCmp(mSum, mantissaOverflow) >= 0)
 				{
-					var switchE = x.e == 0;
+					var switchE = x.e.IsZero();
 					newE = (switchE ? 0u : x.e - 1u).GetWithOtherML(mantissaLength, false);
 					return new((mSum & mantissaMask).ShiftRightRound(1) << 1 | (switchE ? 0 : 1), newE, mantissaLength);
 				}
@@ -460,7 +458,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 				var mDiff = mantissaOverflow + xm - (mantissaOverflow + ym).ShiftRightRound((int)eDiff);
 				if (Mpir.MpzCmp(mDiff, mantissaOverflow) >= 0)
 					return new((mDiff & mantissaMask) << 1, x.e.GetWithOtherML(mantissaLength, true), mantissaLength);
-				var switchE = x.e == 0;
+				var switchE = x.e.IsZero();
 				newE = (switchE ? 0u : x.e - 1u).GetWithOtherML(mantissaLength, false);
 				return new((mDiff << 1 & mantissaMask) << 1 | (switchE ? 1 : 0), newE, mantissaLength);
 			}
@@ -482,7 +480,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			if (Mpir.MpzCmpSi(ym, 0) >= 0)
 			{
 				var eDiff = x.e - y.e;
-				if (eDiff == 0)
+				if (eDiff.IsZero())
 				{
 					newE = (x.e + 1u).GetWithOtherML(mantissaLength, false);
 					return new((xm + ym).ShiftRightRound(1) << 1, newE, mantissaLength);
@@ -590,7 +588,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 				UnsignedLongReal.Zero, maxMantissaLength);
 		else if (Mpir.MpzCmpSi(x.m, 0) < 0 ^ Mpir.MpzCmpSi(y.m, 0) < 0)
 			return new((MpzT.One << maxMantissaLength + 1) + 4, UnsignedLongReal.Zero, maxMantissaLength);
-		else if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e == 0 && Mpir.MpzCmpSi(y.m, 0) == 0 && y.e == 0)
+		else if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e.IsZero() && Mpir.MpzCmpSi(y.m, 0) == 0 && y.e.IsZero())
 			return new(MpzT.Zero, UnsignedLongReal.Zero, maxMantissaLength);
 		x = x.GetWithOtherML(maxMantissaLength);
 		y = y.GetWithOtherML(maxMantissaLength);
@@ -734,8 +732,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	/// </returns>
 	public LongReal Atan()
 	{
-		var cos = Sqrt(1 / (1 + Square()));
-		return Acos(cos) * Sign;
+		var cos = Sqrt(1 / (1 + GetWithOtherML(MantissaLength + 100).Square()));
+		return Acos(cos).GetWithOtherML(MantissaLength) * Sign;
 	}
 
 	/// <summary>
@@ -865,6 +863,24 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public object Clone() => new LongReal(m, e, MantissaLength);
 
 	/// <summary>
+	/// Сравнивает данное число с <see langword="byte"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(byte other) => CompareTo(new MpzT((uint)other));
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="short"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(short other) => CompareTo(new MpzT(other));
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="ushort"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(ushort other) => CompareTo(new MpzT((uint)other));
+
+	/// <summary>
 	/// Сравнивает данное число с <see langword="int"/>.
 	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
 	/// </summary>
@@ -912,6 +928,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		var compared = e.CompareTo(other.BitLength - 1);
 		if (compared != 0)
 			return compared;
+		else if (Mpir.MpzCmpSi(m, 0) < 0)
+			return (MantissaOverflow + ~(m >> 1)).CompareTo(ShiftUniversal(-other, MantissaLength - other.BitLength + 1));
 		return (MantissaOverflow + (m >> 1)).CompareTo(ShiftUniversal(other, MantissaLength - other.BitLength + 1));
 	}
 
@@ -922,14 +940,28 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public int CompareTo(MpuT other) => CompareTo(Unsafe.As<MpzT>(other));
 
 	/// <summary>
+	/// Сравнивает данное число с <see langword="decimal"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(decimal other) => ((LongDecimal)this).CompareTo(other);
+
+	/// <summary>
 	/// Сравнивает данное число с <see cref="UnsignedLongReal"/>.
 	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
 	/// </summary>
 	public int CompareTo(UnsignedLongReal other) => CompareTo(new LongReal(other));
 
+	/// <summary>
+	/// Сравнивает данное число с <see cref="UnsignedLongDecimal"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(UnsignedLongDecimal other) => ((LongDecimal)this).CompareTo(other);
+
 	public int CompareTo(LongReal other)
 	{
-		if (Mpir.MpzCmp(m, NaNMantissa) == 0 || Mpir.MpzCmp(other.m, other.NaNMantissa) == 0)
+		if (other.m is null)
+			return 1;
+		else if (Mpir.MpzCmp(m, NaNMantissa) == 0 || Mpir.MpzCmp(other.m, other.NaNMantissa) == 0)
 			return int.MinValue;
 		else if (Mpir.MpzCmp(m, ShiftedMantissaOverflow) > 0 && Mpir.MpzCmp(other.m, other.ShiftedMantissaOverflow) > 0
 			&& Mpir.MpzCmp(m - ShiftedMantissaOverflow, other.m - other.ShiftedMantissaOverflow) == 0)
@@ -1035,7 +1067,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		var cos = localValue.CosInternal();
 		if (!reverse)
 			return (cos * sign).GetWithOtherML(MantissaLength);
-		else if (cos.e == 0 && Mpir.MpzCmpSi(cos.m, 0) == 0)
+		else if (cos.e.IsZero() && Mpir.MpzCmpSi(cos.m, 0) == 0)
 			return new(ShiftedMantissaOverflow + 1, UnsignedLongReal.Zero, MantissaLength);
 		else
 			return (AddInternal(One, -cos.ReciprocInternal().SquareInternal().ReciprocInternal(), MantissaLength + 100)
@@ -1137,6 +1169,24 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	}
 
 	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="byte"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(byte other) => CompareTo(other) == 0;
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="short"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(short other) => CompareTo(other) == 0;
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="ushort"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(ushort other) => CompareTo(other) == 0;
+
+	/// <summary>
 	/// Проверяет, равно ли данное число указанному числу типа <see langword="int"/>.
 	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
 	/// </summary>
@@ -1173,28 +1223,53 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public bool Equals(MpuT other) => CompareTo(other) == 0;
 
 	/// <summary>
+	/// Сравнивает данное число с <see langword="float"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(float other) => Equals(new LongReal(other));
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="double"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(double other) => Equals(new LongReal(other));
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="decimal"/>.
+	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(decimal other) => ((LongDecimal)this).Equals(other);
+
+	/// <summary>
 	/// Сравнивает данное число с <see cref="UnsignedLongReal"/>.
 	/// См. описание <see cref="Equals(LongReal)"/> для более подробных сведений.
 	/// </summary>
 	public bool Equals(UnsignedLongReal other) => Equals(new LongReal(other));
+
+	/// <summary>
+	/// Сравнивает данное число с <see cref="UnsignedLongDecimal"/>.
+	/// См. описание <see cref="CompareTo(LongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(UnsignedLongDecimal other) => ((LongDecimal)this).Equals(other);
 
 	public bool Equals(LongReal other) => CompareTo(other) == 0;
 
 	public override bool Equals(object? obj) => obj switch
 	{
 		null => false,
-		byte y => CompareTo((int)y) == 0,
-		short si => CompareTo(si) == 0,
-		ushort usi => CompareTo((int)usi) == 0,
-		int i => CompareTo(i) == 0,
-		uint ui => CompareTo(ui) == 0,
-		long li => CompareTo(li) == 0,
-		ulong uli => CompareTo(uli) == 0,
-		MpzT z => CompareTo(z) == 0,
-		MpuT uz => CompareTo(uz) == 0,
-		float f => CompareTo(f) == 0,
-		double d => CompareTo(d) == 0,
-		LongReal lr => CompareTo(lr) == 0,
+		byte n => CompareTo((int)n) == 0,
+		short n => CompareTo(n) == 0,
+		ushort n => CompareTo((int)n) == 0,
+		int n => CompareTo(n) == 0,
+		uint n => CompareTo(n) == 0,
+		long n => CompareTo(n) == 0,
+		ulong n => CompareTo(n) == 0,
+		MpzT n => CompareTo(n) == 0,
+		MpuT n => CompareTo(n) == 0,
+		float r => CompareTo(r) == 0,
+		double r => CompareTo(r) == 0,
+		UnsignedLongReal r => CompareTo(r) == 0,
+		LongReal r => CompareTo(r) == 0,
 		BigInteger bi => CompareTo(new MpzT(bi)) == 0,
 		IConvertible ic => ic.Equals(this),
 		_ => false,
@@ -1331,7 +1406,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 				UnsignedLongReal.Zero, maxMantissaLength);
 		else if (Mpir.MpzCmpSi(x.m, 0) < 0 ^ Mpir.MpzCmpSi(y.m, 0) < 0)
 			return new((MpzT.One << maxMantissaLength + 1) + 4, UnsignedLongReal.Zero, maxMantissaLength);
-		else if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e == 0 && Mpir.MpzCmpSi(y.m, 0) == 0 && y.e == 0)
+		else if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e.IsZero() && Mpir.MpzCmpSi(y.m, 0) == 0 && y.e.IsZero())
 			return new(MpzT.Zero, UnsignedLongReal.Zero, maxMantissaLength);
 		x = x.GetWithOtherML(maxMantissaLength);
 		y = y.GetWithOtherML(maxMantissaLength);
@@ -1376,23 +1451,31 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		return (hash * 16777619) ^ e.GetHashCode();
 	}
 
-	public int GetSignificandBitLength() => m.GetShortestBitLength();
-	public int GetSignificandByteCount() => m.GetByteCount();
+	public int GetSignificandBitLength() => MantissaLength;
+	public int GetSignificandByteCount() => MantissaByteLength;
 	TypeCode IConvertible.GetTypeCode() => TypeCode.Object;
 
 	internal LongReal GetWithOtherML(int mantissaLength)
 	{
-		if (mantissaLength == MantissaLength)
+		if (mantissaLength == MantissaLength || mantissaLength == AutoMantissaLength)
 			return this;
 		if (Mpir.MpzCmp(m, ShiftedMantissaOverflow) > 0)
-			return new((MpzT.One << mantissaLength + 1) + (m - ShiftedMantissaOverflow), e, mantissaLength);
+			return new((MpzT.One << mantissaLength + 1) + (m - ShiftedMantissaOverflow),
+				e.GetWithOtherML(mantissaLength, false), mantissaLength);
 		var mantissa = m >> 1;
 		if (Mpir.MpzCmpSi(m, 0) < 0)
 			mantissa = ~mantissa;
 		mantissa = ShiftUniversal(mantissa, mantissaLength - MantissaLength);
 		if (Mpir.MpzCmpSi(m, 0) < 0)
 			mantissa = ~mantissa;
-		return new(mantissa << 1 | m & 1, e, mantissaLength);
+		if (Mpir.MpzCmp(mantissa, MpzT.One << mantissaLength) != 0)
+			return new(mantissa << 1 | m & 1, e.GetWithOtherML(mantissaLength, false), mantissaLength);
+		else if ((m & 1) == 0)
+			return new(MpzT.Zero, e + UnsignedLongReal.One, mantissaLength);
+		else if (e == UnsignedLongReal.Zero)
+			return new(MpzT.Zero, UnsignedLongReal.Zero, mantissaLength);
+		else
+			return new(MpzT.One, e - UnsignedLongReal.One, mantissaLength);
 	}
 
 	public static bool IsCanonical(LongReal value) => true;
@@ -1401,27 +1484,38 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public bool IsEven() => Mpir.MpzCmp(m, ZeroMantissa) == 0 || (m & 1) == 0 && e >= 1
 		&& (e > MantissaLength || Mpir.MpzCmpSi(m, 0) == 0 || TrailingZeroCount(m >> 1) >= MantissaLength - (int)e + 1);
 	public static bool IsEvenInteger(LongReal value) => value.IsEven();
-	public static bool IsFinite(LongReal value) => true;
+	/// <summary>Проверяет, является ли данное число конечным (возвращает true или false).</summary>
+	public bool IsFinite() => Mpir.MpzCmp(m, ZeroMantissa) <= 0;
+	public static bool IsFinite(LongReal value) => value.IsFinite();
 	public static bool IsImaginaryNumber(LongReal value) => false;
-	public static bool IsInfinity(LongReal value) =>
-		Mpir.MpzCmp(value.m, value.PositiveInfinityMantissa) == 0 || Mpir.MpzCmp(value.m, value.NegativeInfinityMantissa) == 0;
+	/// <summary>Проверяет, является ли данное число бесконечностью какого-либо знака (возвращает true или false).</summary>
+	public bool IsInfinity() => Mpir.MpzCmp(m, PositiveInfinityMantissa) == 0 || Mpir.MpzCmp(m, NegativeInfinityMantissa) == 0;
+	public static bool IsInfinity(LongReal value) => value.IsInfinity();
 	/// <summary>Проверяет, является ли данное число целым (возвращает true или false).</summary>
 	public bool IsInteger() => Mpir.MpzCmp(m, ZeroMantissa) == 0 || (m & 1) == 0
 		&& (e > MantissaLength || Mpir.MpzCmpSi(m, 0) == 0 || TrailingZeroCount(m >> 1) >= MantissaLength - (int)e);
 	public static bool IsInteger(LongReal value) => value.IsInteger();
-	public static bool IsNaN(LongReal value) => Mpir.MpzCmp(value.m, value.NaNMantissa) == 0;
+	/// <summary>Проверяет, является ли данное число неопределенностью (возвращает true или false).</summary>
+	public bool IsNaN() => Mpir.MpzCmp(m, NaNMantissa) == 0;
+	public static bool IsNaN(LongReal value) => value.IsNaN();
 	public static bool IsNegative(LongReal value) => Mpir.MpzCmpSi(value.m, 0) < 0;
-	public static bool IsNegativeInfinity(LongReal value) => Mpir.MpzCmp(value.m, value.NegativeInfinityMantissa) == 0;
+	/// <summary>Проверяет, является ли данное число минус бесконечностью (возвращает true или false).</summary>
+	public bool IsNegativeInfinity() => Mpir.MpzCmp(m, NegativeInfinityMantissa) == 0;
+	public static bool IsNegativeInfinity(LongReal value) => value.IsNegativeInfinity();
 	public static bool IsNormal(LongReal value) => true;
 	public static bool IsOddInteger(LongReal value) =>
 		Mpir.MpzCmp(value.m, value.ShiftedMantissaOverflow) <= 0 && (value.m & 1) == 0 && value.e <= value.MantissaLength
 		&& TrailingZeroCount(value.m >> 1) == value.MantissaLength - (int)value.e;
 	public static bool IsPositive(LongReal value) =>
 		Mpir.MpzCmpSi(value.m, 0) >= 0 && Mpir.MpzCmp(value.m, value.ShiftedMantissaOverflow) <= 0;
-	public static bool IsPositiveInfinity(LongReal value) => Mpir.MpzCmp(value.m, value.PositiveInfinityMantissa) == 0;
+	/// <summary>Проверяет, является ли данное число плюс бесконечностью (возвращает true или false).</summary>
+	public bool IsPositiveInfinity() => Mpir.MpzCmp(m, PositiveInfinityMantissa) == 0;
+	public static bool IsPositiveInfinity(LongReal value) => value.IsPositiveInfinity();
 	public static bool IsRealNumber(LongReal value) => true;
 	public static bool IsSubnormal(LongReal value) => false;
-	public static bool IsZero(LongReal value) => Mpir.MpzCmp(value.m, value.ZeroMantissa) == 0;
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	public bool IsZero() => Mpir.MpzCmp(m, ZeroMantissa) == 0;
+	public static bool IsZero(LongReal value) => value.IsZero();
 
 	/// <summary>
 	/// Вычисляет натуральный логарифм данного числа (по основанию e).
@@ -1479,7 +1573,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
 		else if (Mpir.MpzCmpSi(m, 0) < 0)
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
-		else if (Mpir.MpzCmpSi(m, 0) == 0 && e == 0)
+		else if (Mpir.MpzCmpSi(m, 0) == 0 && e.IsZero())
 			return new(ShiftedMantissaOverflow + 1, UnsignedLongReal.Zero, MantissaLength);
 		else if (this == E)
 			return new(MpzT.Zero, UnsignedLongReal.Zero, MantissaLength);
@@ -1549,7 +1643,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
 		else if (Mpir.MpzCmpSi(m, 0) < 0)
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
-		else if (Mpir.MpzCmpSi(m, 0) == 0 && e == 0)
+		else if (Mpir.MpzCmpSi(m, 0) == 0 && e.IsZero())
 			return new(ShiftedMantissaOverflow + 1, UnsignedLongReal.Zero, MantissaLength);
 		else if (Mpir.MpzCmpSi(m, 0) == 0)
 			return new(e, MantissaLength);
@@ -1674,11 +1768,28 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			return new(mantissa & new MpzT(-2), new UnsignedLongReal(shiftAmount) - x.e - 1u, x.MantissaLength);
 	}
 
-	public static LongReal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => double.Parse(s, provider);
+	/// <summary>
+	/// Читает число из указанного <see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see>,
+	/// выбрасывая <see cref="FormatException"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s"><see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see> для чтения из него числа.</param>
+	/// <returns>Прочитанное число.</returns>
+	public static LongReal Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.Float, null);
+
+	public static LongReal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s, NumberStyles.Float, provider);
 	public static LongReal Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		double.Parse(s, style, provider);
-	public static LongReal Parse(string s, IFormatProvider? provider) => double.Parse(s, provider);
-	public static LongReal Parse(string s, NumberStyles style, IFormatProvider? provider) => double.Parse(s, style, provider);
+		(LongReal)LongDecimal.Parse(s, style, provider);
+
+	/// <summary>
+	/// Читает число из указанной строки, выбрасывая <see cref="FormatException"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s">Строка для чтения из нее числа.</param>
+	/// <returns>Прочитанное число.</returns>
+	public static LongReal Parse(string s) => Parse(s.AsSpan(), NumberStyles.Float, null);
+
+	public static LongReal Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.Float, provider);
+	public static LongReal Parse(string s, NumberStyles style, IFormatProvider? provider) =>
+		Parse(s.AsSpan(), style, provider);
 
 	/// <summary>
 	/// Возводит данное число в указанную степень.
@@ -1728,7 +1839,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public LongReal Power(LongReal exponent)
 	{
 		var maxMantissaLength = Math.Max(MantissaLength, exponent.MantissaLength);
-		if (exponent.IsInteger() && exponent < uint.MaxValue)
+		if (exponent.IsInteger() && Mpir.MpzCmpSi(exponent.m, 0) >= 0 && exponent.e < BitsPerInt)
 			return GetWithOtherML(maxMantissaLength).Power((uint)exponent);
 		return (exponent.GetWithOtherML(maxMantissaLength) * GetWithOtherML(maxMantissaLength).Log2()).PowerOf2();
 	}
@@ -1773,11 +1884,11 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		var floor = Floor();
 		LongReal floorExponent = floor < 0 ? new(MpzT.One, (UnsignedLongReal)~floor, MantissaLength)
 			: new(MpzT.Zero, (UnsignedLongReal)floor, MantissaLength);
-		var fracOriginal = (GetWithOtherML(MantissaLength * 2) - floor) * Ln2.GetWithOtherML(MantissaLength * 2);
+		var fracOriginal = (GetWithOtherML(SafeMantissaLength()) - floor) * Ln2.GetWithOtherML(SafeMantissaLength());
 		if (Mpir.MpzCmp(fracOriginal.m, fracOriginal.ZeroMantissa) == 0)
 			return floorExponent;
 		LongReal frac = fracOriginal.ReciprocInternal(), fracPow = frac;
-		LongReal factorial = new(MpzT.Zero, UnsignedLongReal.Zero, MantissaLength * 2);
+		LongReal factorial = new(MpzT.Zero, UnsignedLongReal.Zero, SafeMantissaLength());
 		LongReal rowSum = factorial + fracOriginal, prev;
 		var i = 2u;
 		do
@@ -1785,8 +1896,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			prev = rowSum;
 #pragma warning disable IDE0079 // Удалить ненужное подавление
 #pragma warning disable S1121
-			rowSum += MultiplyInternal(fracPow = MultiplyInternal(fracPow, frac, MantissaLength * 2),
-				factorial = MultiplyUiInternal(factorial, i++, MantissaLength * 2), MantissaLength * 2).ReciprocInternal();
+			rowSum += MultiplyInternal(fracPow = MultiplyInternal(fracPow, frac, SafeMantissaLength()),
+				factorial = MultiplyUiInternal(factorial, i++, SafeMantissaLength()), SafeMantissaLength()).ReciprocInternal();
 #pragma warning restore S1121
 #pragma warning restore IDE0079 // Удалить ненужное подавление
 		} while (rowSum.e != prev.e || Mpir.MpzCmpabsUi((rowSum.m >> 1) - (prev.m >> 1), 1) > 0);
@@ -1852,7 +1963,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 					+ InternalError + $"Текущее состояние: число - {this},"
 					+ $" ThreadId={Environment.CurrentManagedThreadId}, Timestamp={DateTime.UtcNow}"),
 			}, UnsignedLongReal.Zero, MantissaLength);
-		if (e == 0 && Mpir.MpzCmpSi(m, 0) == 0)
+		if (e.IsZero() && Mpir.MpzCmpSi(m, 0) == 0)
 			return this;
 		else if (Mpir.MpzCmpSi(m, 0) < 0)
 			return -(-this).ReciprocInternal();
@@ -1867,7 +1978,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		var quotient = (mantissaOverflow << MantissaLength + 1) / (mantissaOverflow + (m >> 1));
 		var shiftAmount = quotient.BitLength - MantissaLength - 1;
 		quotient = quotient.ShiftRightRound(shiftAmount) & mantissaMask;
-		return new(quotient << 1 | (m & 1) ^ 1, Mpir.MpzCmpSi(m, 1) <= 0 ? e - (1u - (m & 1u) * 2u) : e, MantissaLength);
+		return new(quotient << 1 | (m & 1) ^ 1, Mpir.MpzCmpSi(m, 1) <= 0 ? e + (m & 1u) * 2u - 1u : e, MantissaLength);
 	}
 
 	/// <summary>
@@ -1966,6 +2077,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		_ => Truncate,
 	};
 
+	private int SafeMantissaLength() => MantissaLength + Math.Max(100, MantissaLength);
+
 	/// <summary>
 	/// Вычисляет гиперболический синус данного числа.
 	/// </summary>
@@ -2041,8 +2154,8 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		var abs = Abs();
 		if (abs >= Tau << MantissaLength)
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
-		var divisor = Tau.GetWithOtherML(MantissaLength * 2);
-		var localValue = this - Floor(GetWithOtherML(MantissaLength * 2) / divisor) * divisor;
+		var divisor = Tau.GetWithOtherML(SafeMantissaLength());
+		var localValue = this - Floor(GetWithOtherML(SafeMantissaLength()) / divisor) * divisor;
 		if (Mpir.MpzCmp(localValue.m, localValue.ZeroMantissa) == 0)
 			return new(ShiftedMantissaOverflow + 1, UnsignedLongReal.Zero, MantissaLength);
 		var oldDivisor = divisor;
@@ -2059,8 +2172,10 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		divisor >>= 1;
 		(var reverse, localValue) = (localValue >= divisor) ? (true, oldDivisor - localValue) : (false, localValue);
 		var cos = localValue.CosInternal();
+		if (Mpir.MpzCmpSi(cos.m, 0) == 0 && Mpir.MpuCmpSi(cos.e.m, 0) == 0 && cos.e.e is null)
+			return new(ShiftedMantissaOverflow + 1, UnsignedLongReal.Zero, MantissaLength);
 		return ((reverse ? cos : AddInternal(One, -cos.ReciprocInternal().SquareInternal().ReciprocInternal(),
-			MantissaLength * 2).ReciprocInternal().SqrtInternal().ReciprocInternal()) * sign)
+			SafeMantissaLength()).ReciprocInternal().SqrtInternal().ReciprocInternal()) * sign)
 			.GetWithOtherML(MantissaLength);
 	}
 
@@ -2101,7 +2216,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	/// для плюс бесконечности, минус бесконечности и неопределенности - неопределенность;<br />
 	/// в остальных случаях - гиперболический синус <paramref name="value"/>.
 	/// </returns>
-	public static LongReal Sinh(LongReal value) => value.Cosh();
+	public static LongReal Sinh(LongReal value) => value.Sinh();
 
 	/// <summary>
 	/// Вычисляет квадратный корень данного числа.
@@ -2123,10 +2238,10 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
 		else if (Mpir.MpzCmpSi(m, 0) < 0)
 			return new(ShiftedMantissaOverflow + 4, UnsignedLongReal.Zero, MantissaLength);
-		else if (Mpir.MpzCmpSi(m, 0) == 0 && e == 0)
+		else if (Mpir.MpzCmpSi(m, 0) == 0 && e.IsZero())
 			return new(MpzT.Zero, UnsignedLongReal.Zero, MantissaLength);
 		else if ((m & 1) != 0)
-			return ReciprocInternal().SqrtInternal().ReciprocInternal();
+			return 1 / ReciprocInternal().SqrtInternal();
 		else
 			return SqrtInternal();
 	}
@@ -2179,7 +2294,7 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 		else if (Mpir.MpzCmp(m, PositiveInfinityMantissa) == 0)
 			return new(ShiftedMantissaOverflow + (Mpir.MpzCmpSi(m, 0) < 0 ? 3 : 2),
 				UnsignedLongReal.Zero, MantissaLength);
-		if (Mpir.MpzCmpSi(m, 0) == 0 && e == 0)
+		if (Mpir.MpzCmpSi(m, 0) == 0 && e.IsZero())
 			return this;
 		var shiftAmount = (m & 1u) != 0u ? e + 1u : new(MpuT.Zero, null, MantissaLength);
 		var x = Abs() << shiftAmount;
@@ -2512,11 +2627,99 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	}
 
 	public static bool TryConvertToChecked<TOther>(LongReal value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther> => TryConvertToTruncating(value, out result);
 	public static bool TryConvertToSaturating<TOther>(LongReal value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther> => TryConvertToTruncating(value, out result);
+
 	public static bool TryConvertToTruncating<TOther>(LongReal value, [MaybeNullWhen(false)] out TOther result)
-		where TOther : INumberBase<TOther> => throw new NotImplementedException();
+		where TOther : INumberBase<TOther>
+	{
+		if (typeof(TOther) == typeof(byte) && (byte)value is TOther y)
+		{
+			result = y;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(short) && (short)value is TOther si)
+		{
+			result = si;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(ushort) && (ushort)value is TOther usi)
+		{
+			result = usi;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(int) && (int)value is TOther i)
+		{
+			result = i;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(uint) && (uint)value is TOther ui)
+		{
+			result = ui;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(long) && (long)value is TOther li)
+		{
+			result = li;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(ulong) && (ulong)value is TOther uli)
+		{
+			result = uli;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(MpzT) && (MpzT)value is TOther ll)
+		{
+			result = ll;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(MpuT) && (MpuT)value is TOther ull)
+		{
+			result = ull;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(float) && (float)value is TOther f)
+		{
+			result = f;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(double) && (double)value is TOther r)
+		{
+			result = r;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(decimal) && (decimal)value is TOther m)
+		{
+			result = m;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(UnsignedLongReal) && (UnsignedLongReal)value is TOther ulr)
+		{
+			result = ulr;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(UnsignedLongDecimal) && (UnsignedLongDecimal)(LongDecimal)value is TOther ulm)
+		{
+			result = ulm;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(LongReal) && value is TOther lr)
+		{
+			result = lr;
+			return true;
+		}
+		else if (typeof(TOther) == typeof(LongDecimal) && (LongDecimal)value is TOther lm)
+		{
+			result = lm;
+			return true;
+		}
+		else
+		{
+			result = default;
+			return false;
+		}
+	}
 
 	public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
 	{
@@ -2539,28 +2742,28 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out LongReal result)
 	{
-		if (double.TryParse(s, style, provider, out var doubleResult))
+		try
 		{
-			result = doubleResult;
+			result = Parse(s, style, provider);
 			return true;
 		}
-		else
+		catch (FormatException)
 		{
-			result = Zero;
+			result = default;
 			return false;
 		}
 	}
 
 	/// <inheritdoc cref="TryParse(ReadOnlySpan{char}, IFormatProvider?, out LongReal)"/>
 	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out LongReal result) =>
-		TryParse(s, NumberStyles.None, null, out result);
+		TryParse(s, NumberStyles.Float, null, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out LongReal result) => TryParse(s.AsSpan(), NumberStyles.None, provider, out result);
+		[MaybeNullWhen(false)] out LongReal result) => TryParse(s.AsSpan(), NumberStyles.Float, provider, out result);
 	public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out LongReal result) => TryParse(s.AsSpan(), style, provider, out result);
 	/// <inheritdoc cref="TryParse(string, IFormatProvider?, out LongReal)"/>
 	public static bool TryParse([NotNullWhen(true)] string? s, [MaybeNullWhen(false)] out LongReal result) =>
-		TryParse(s.AsSpan(), NumberStyles.None, null, out result);
+		TryParse(s.AsSpan(), NumberStyles.Float, null, out result);
 
 	/// <inheritdoc cref="IBinaryInteger{TSelf}.TryWriteBigEndian"/>
 	public bool TryWriteBigEndian(Span<byte> destination, out int bytesWritten) =>
@@ -3011,9 +3214,9 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 				UnsignedLongReal.Zero, maxMantissaLength);
 		x = x.GetWithOtherML(maxMantissaLength);
 		y = y.GetWithOtherML(maxMantissaLength);
-		if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e == 0)
+		if (Mpir.MpzCmpSi(x.m, 0) == 0 && x.e.IsZero())
 			return y;
-		else if (Mpir.MpzCmpSi(y.m, 0) == 0 && y.e == 0)
+		else if (Mpir.MpzCmpSi(y.m, 0) == 0 && y.e.IsZero())
 			return x;
 		var xShiftAmount = (x.m & 1u) != 0u ? x.e + 1u : new(MpuT.Zero, null, maxMantissaLength);
 		var yShiftAmount = (y.m & 1u) != 0u ? y.e + 1u : new(MpuT.Zero, null, maxMantissaLength);
@@ -3123,9 +3326,9 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 			return new((MpzT.One << maxMantissaLength + 1) + (y < 0 ? 2 : 3), UnsignedLongReal.Zero, maxMantissaLength);
 		else if (Mpir.MpzCmp(x.m, x.PositiveInfinityMantissa) == 0)
 			return new((MpzT.One << maxMantissaLength + 1) + (y < 0 ? 3 : 2), UnsignedLongReal.Zero, maxMantissaLength);
-		else if (Mpir.MpzCmpSi(y.m, 0) == 0 && y.e == 0)
+		else if (Mpir.MpzCmpSi(y.m, 0) == 0 && y.e.IsZero())
 			return x;
-		else if (Mpir.MpzCmpSi(y.m, -2) == 0 && y.e == 0)
+		else if (Mpir.MpzCmpSi(y.m, -2) == 0 && y.e.IsZero())
 			return -x;
 		x = x.GetWithOtherML(maxMantissaLength);
 		y = y.GetWithOtherML(maxMantissaLength);
@@ -3253,6 +3456,42 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public static LongReal operator --(LongReal x) => x - One;
 
 	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(LongReal x, byte y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(LongReal x, byte y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(LongReal x, byte y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(LongReal x, byte y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(LongReal x, byte y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(LongReal x, byte y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(LongReal x, short y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(LongReal x, short y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(LongReal x, short y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(LongReal x, short y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(LongReal x, short y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(LongReal x, short y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(LongReal x, ushort y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(LongReal x, ushort y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(LongReal x, ushort y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(LongReal x, ushort y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(LongReal x, ushort y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(LongReal x, ushort y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
 	public static bool operator ==(LongReal x, int y) => x.CompareTo(y) == 0;
 	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
 	public static bool operator !=(LongReal x, int y) => x.CompareTo(y) != 0;
@@ -3325,6 +3564,18 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
 	public static bool operator <(LongReal x, MpuT y) => x.CompareTo(y) < 0;
 	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(LongReal x, decimal y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(LongReal x, decimal y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(LongReal x, decimal y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(LongReal x, decimal y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(LongReal x, decimal y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(LongReal x, decimal y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
 	public static bool operator ==(LongReal x, UnsignedLongReal y) => x.CompareTo(y) == 0;
 	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
 	public static bool operator !=(LongReal x, UnsignedLongReal y) => x.CompareTo(y) != 0;
@@ -3336,6 +3587,54 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public static bool operator >(LongReal x, UnsignedLongReal y) => x.CompareTo(y) > 0;
 	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
 	public static bool operator <(LongReal x, UnsignedLongReal y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(LongReal x, UnsignedLongDecimal y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(byte x, LongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(byte x, LongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(byte x, LongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(byte x, LongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(byte x, LongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(byte x, LongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(short x, LongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(short x, LongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(short x, LongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(short x, LongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(short x, LongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(short x, LongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(ushort x, LongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(ushort x, LongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(ushort x, LongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(ushort x, LongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(ushort x, LongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(ushort x, LongReal y) => y.CompareTo(x) > 0;
 	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
 	public static bool operator ==(int x, LongReal y) => y.CompareTo(x) == 0;
 	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
@@ -3409,6 +3708,18 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
 	public static bool operator <(MpuT x, LongReal y) => y.CompareTo(x) > 0;
 	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(decimal x, LongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(decimal x, LongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(decimal x, LongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(decimal x, LongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(decimal x, LongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(decimal x, LongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
 	public static bool operator ==(UnsignedLongReal x, LongReal y) => y.CompareTo(x) == 0;
 	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
 	public static bool operator !=(UnsignedLongReal x, LongReal y) => y.CompareTo(x) != 0;
@@ -3420,6 +3731,18 @@ public readonly struct LongReal : IFloatingPoint<LongReal>, ICloneable, IConvert
 	public static bool operator >(UnsignedLongReal x, LongReal y) => y.CompareTo(x) < 0;
 	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
 	public static bool operator <(UnsignedLongReal x, LongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(LongReal, LongReal)"/>
+	public static bool operator ==(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(LongReal, LongReal)"/>
+	public static bool operator !=(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(LongReal, LongReal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(LongReal, LongReal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(LongReal, LongReal)"/>
+	public static bool operator >(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(LongReal, LongReal)"/>
+	public static bool operator <(UnsignedLongDecimal x, LongReal y) => y.CompareTo(x) > 0;
 	public static bool operator ==(LongReal x, LongReal y) => x.CompareTo(y) == 0;
 	public static bool operator !=(LongReal x, LongReal y) => x.CompareTo(y) != 0;
 	public static bool operator >=(LongReal x, LongReal y) => x.CompareTo(y) >= 0;

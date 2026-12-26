@@ -6,6 +6,8 @@
 		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Platforms>AnyCPU</Platforms>
+		<DebugType>portable</DebugType>
+		<WarningLevel>8</WarningLevel>
 		<AssemblyName>$(MSBuildProjectName)</AssemblyName>
 		<AssemblyVersion>0.2.1.0</AssemblyVersion>
 		<Authors>Red-Star-Soft</Authors>

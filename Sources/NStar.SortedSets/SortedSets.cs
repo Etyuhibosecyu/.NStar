@@ -149,7 +149,6 @@ public abstract class SortedSet<T, TCertain> : BaseSortedSet<T, TCertain> where 
 
 	public SortedSet(int capacity, ReadOnlySpan<T> span) : this(capacity, (G.IEnumerable<T>)span.ToArray()) { }
 
-	/// <inheritdoc/>
 	public override int Capacity { get => items.Capacity; set => items.Capacity = value; }
 
 	public override G.IComparer<T> Comparer { get; }

@@ -3,7 +3,7 @@ global using NStar.BufferLib;
 global using NStar.Core;
 global using NStar.Core.Tests;
 global using NStar.Dictionaries;
-global using NStar.Linq;
+global using NStar.ExtLinq;
 global using NStar.ParallelHS;
 global using NStar.RemoveDoubles;
 global using NStar.SumCollections;

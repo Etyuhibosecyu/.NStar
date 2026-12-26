@@ -20,7 +20,7 @@ public static partial class Mpir
 	}
 	public static unsafe byte[] MpirMpuExport(int order, uint size, int endian, uint nails, MpuT op)
 	{
-		var bufSize = (int)Math.Min(MpuSizeinbase(op, 256), 2147483647);
+		var bufSize = (int)Min(MpuSizeinbase(op, 256), 2147483647);
 		var destBuf = new byte[bufSize];
 		fixed (byte* destPtr = destBuf)
 		{
@@ -46,7 +46,7 @@ public static partial class Mpir
 		var negative = MpzCmpSi(op, 0) < 0;
 		if (negative)
 			op += One << destBuf.Length * 8;
-		var bufSize = (int)Math.Min(MpzSizeinbase(op, 256), 2147483647);
+		var bufSize = (int)Min(MpzSizeinbase(op, 256), 2147483647);
 		destBuf[order < 0 ? bufSize.. : ..^bufSize].Fill((byte)(negative ? 255 : 0));
 		fixed (byte* destPtr = destBuf[order < 0 ? .. : ^bufSize..])
 		{
@@ -93,10 +93,10 @@ public static partial class Mpir
 		if (__retval != 0) HandleError(__retval);
 		return result;
 	}
-	internal static mpz_intptr MpuInitSetStr(string str, uint Base)
+	internal static mpz_intptr MpuInitSetStr(ReadOnlySpan<char> str, uint Base)
 	{
 		int __retval;
-		var __ba_str = Encoding.UTF8.GetBytes(str + "\0");
+		var __ba_str = Encoding.UTF8.GetBytes([.. str, '\0']);
 		__retval = xmpir_malloc(out var __str, str.Length + 1);
 		if (__retval != 0) HandleError(__retval);
 		Marshal.Copy(__ba_str, 0, __str, str.Length + 1);

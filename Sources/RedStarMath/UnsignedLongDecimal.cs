@@ -18,11 +18,12 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 		Subtract,
 	}
 
+	private const string NotSupported = "Это свойство или метод не поддерживается в " + nameof(UnsignedLongDecimal) + ".";
 	private static readonly ConcurrentDictionary<int, MpuT> MantissaMasks = [], MantissaOverflows = [];
 	internal readonly MpuT m;
 	internal readonly UnsignedLongDecimal? e;
 	internal readonly int MantissaLength = 0;
-	public const int AutoMantissaLength = -1, DefaultMantissaLength = 3000, MinMantissaLength = 30;
+	public const int AutoMantissaLength = -1, DefaultMantissaLength = 3000, MinMantissaLength = 66;
 
 	internal UnsignedLongDecimal(MpuT m, UnsignedLongDecimal? e, int mantissaLength = DefaultMantissaLength)
 	{
@@ -139,7 +140,8 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	~UnsignedLongDecimal() => Dispose();
 
 	public static UnsignedLongDecimal AdditiveIdentity => Zero;
-	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.E => throw new NotSupportedException();
+	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.E =>
+		throw new NotSupportedException(NotSupported);
 	UnsignedLongDecimal? IUnsignedLongReal<UnsignedLongDecimal>.Exponent => e;
 	MpuT IUnsignedLongReal<UnsignedLongDecimal>.Mantissa => m;
 	private int MantissaByteLength => (int)Math.Ceiling((MantissaLength + Math.Log10(9d)) * Math.Log(10d, 256d));
@@ -149,11 +151,14 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	private MpuT MantissaOverflow => MpuT.PowerOf10(MantissaLength);
 	MpuT IUnsignedLongReal<UnsignedLongDecimal>.MantissaOverflow => MantissaOverflow;
 	public static UnsignedLongDecimal MultiplicativeIdentity => One;
-	static UnsignedLongDecimal ISignedNumber<UnsignedLongDecimal>.NegativeOne => throw new NotSupportedException();
+	static UnsignedLongDecimal ISignedNumber<UnsignedLongDecimal>.NegativeOne =>
+		throw new NotSupportedException(NotSupported);
 	public static UnsignedLongDecimal One { get; } = new(1, MinMantissaLength);
-	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.Pi => throw new NotSupportedException();
+	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.Pi =>
+		throw new NotSupportedException(NotSupported);
 	public static int Radix => 10;
-	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.Tau => throw new NotSupportedException();
+	static UnsignedLongDecimal IFloatingPointConstants<UnsignedLongDecimal>.Tau =>
+		throw new NotSupportedException(NotSupported);
 	public static UnsignedLongDecimal Zero { get; } = new(0, MinMantissaLength);
 
 	public UnsignedLongDecimal DecLength => Compute(this, null!, ComputeOperation.DecLength);
@@ -161,6 +166,39 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	public static UnsignedLongDecimal Abs(UnsignedLongDecimal op) => new(op.m, op.e);
 
 	public object Clone() => new UnsignedLongDecimal(m, e, MantissaLength);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="byte"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(byte other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="short"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(short other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="ushort"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(ushort other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
 
 	/// <summary>
 	/// Сравнивает данное число с <see langword="int"/>.
@@ -252,11 +290,25 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 		ulong uli => CompareTo(uli),
 		MpzT z => CompareTo(z),
 		MpuT uz => CompareTo(uz),
+		double r => CompareTo(r),
+		decimal r => CompareTo(r),
 		UnsignedLongDecimal ulm => CompareTo(ulm),
 		BigInteger bi => CompareTo(new MpzT(bi)),
 		IComparable ic => -ic.CompareTo(this),
 		_ => 0,
 	};
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="double"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(double other) => ((LongDecimal)this).CompareTo(other);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="decimal"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(decimal other) => ((LongDecimal)this).CompareTo(other);
 
 	public int CompareTo(UnsignedLongDecimal? other) => (int)Compute(this, other!, ComputeOperation.Compare).m - 1;
 
@@ -372,7 +424,7 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 			{
 				var blDiff = Compute(xDecLength, yDecLength, ComputeOperation.Subtract);
 				MpuT mSum;
-				if (blDiff.e is null && blDiff.m == 0)
+				if (blDiff.e is null && Mpir.MpuCmpSi(blDiff.m, 0) == 0)
 				{
 					newE = Compute(x.e, xmlDiff, ComputeOperation.Subtract);
 					newE = Compute(newE, (long)mantissaLength << 1, ComputeOperation.ChangeML);
@@ -399,7 +451,7 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 			{
 				var blDiff = Compute(xDecLength, yDecLength, ComputeOperation.Subtract);
 				MpuT mSum;
-				if (blDiff.e is null && blDiff.m == 0)
+				if (blDiff.e is null && Mpir.MpuCmpSi(blDiff.m, 0) == 0)
 				{
 					newE = Compute(y.e, ymlDiff, ComputeOperation.Subtract);
 					newE = Compute(newE, (long)mantissaLength << 1, ComputeOperation.ChangeML);
@@ -458,7 +510,7 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 			else if (Compute(x.e, y.e, ComputeOperation.Compare).m == 1)
 			{
 				var mDiff = x.m - y.m;
-				if (mDiff == 0)
+				if (Mpir.MpuCmpSi(mDiff, 0) == 0)
 					return new(MpuT.Zero, null, mantissaLength);
 				var shiftAmount = mantissaLength - mDiff.DecLength + 1;
 				if (Mpir.MpuCmpSi(Compute(x.e, shiftAmount, ComputeOperation.Compare).m, 1) <= 0)
@@ -605,6 +657,39 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	}
 
 	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="byte"/>.
+	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(byte other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals((uint)other);
+	}
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="short"/>.
+	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(short other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals(other);
+	}
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="ushort"/>.
+	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(ushort other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals((uint)other);
+	}
+
+	/// <summary>
 	/// Проверяет, равно ли данное число указанному числу типа <see langword="int"/>.
 	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
 	/// </summary>
@@ -680,21 +765,35 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 		return (MantissaOverflow + m).ShiftLeftDec(eDiff - 1).Equals(other);
 	}
 
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="double"/>.
+	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(double other) => CompareTo(other) == 0;
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="decimal"/>.
+	/// См. описание <see cref="Equals(UnsignedLongDecimal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(decimal other) => CompareTo(other) == 0;
+
 	public bool Equals(UnsignedLongDecimal? other) => CompareTo(other) == 0;
 
 	public override bool Equals(object? obj) => obj switch
 	{
 		null => false,
-		byte y => CompareTo((int)y) == 0,
-		short si => CompareTo(si) == 0,
-		ushort usi => CompareTo((int)usi) == 0,
-		int i => CompareTo(i) == 0,
-		uint ui => CompareTo(ui) == 0,
-		long li => CompareTo(li) == 0,
-		ulong uli => CompareTo(uli) == 0,
-		MpzT z => CompareTo(z) == 0,
-		MpuT uz => CompareTo(uz) == 0,
-		UnsignedLongDecimal ulm => CompareTo(ulm) == 0,
+		byte n => CompareTo((int)n) == 0,
+		short n => CompareTo(n) == 0,
+		ushort n => CompareTo((int)n) == 0,
+		int n => CompareTo(n) == 0,
+		uint n => CompareTo(n) == 0,
+		long n => CompareTo(n) == 0,
+		ulong n => CompareTo(n) == 0,
+		MpzT n => CompareTo(n) == 0,
+		MpuT n => CompareTo(n) == 0,
+		double r => CompareTo(r) == 0,
+		decimal r => CompareTo(r) == 0,
+		UnsignedLongDecimal r => CompareTo(r) == 0,
 		BigInteger bi => CompareTo(new MpzT(bi)) == 0,
 		IConvertible ic => ic.Equals(this),
 		_ => false,
@@ -742,7 +841,9 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	public static bool IsPow2(UnsignedLongDecimal value) => value.PopCount() == 1;
 	public static bool IsRealNumber(UnsignedLongDecimal value) => true;
 	public static bool IsSubnormal(UnsignedLongDecimal value) => value.e is null;
-	public static bool IsZero(UnsignedLongDecimal value) => Mpir.MpuCmpSi(value.m, 0) == 0 && value.e is null;
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	public bool IsZero() => Mpir.MpuCmpSi(m, 0) == 0 && e is null;
+	public static bool IsZero(UnsignedLongDecimal value) => value.IsZero();
 
 	public static UnsignedLongDecimal Log2(UnsignedLongDecimal value)
 	{
@@ -760,12 +861,29 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	public static UnsignedLongDecimal MinMagnitudeNumber(UnsignedLongDecimal x, UnsignedLongDecimal y) =>
 		x.CompareTo(y) < 0 ? x : y;
 
-	public static UnsignedLongDecimal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => new(s.ToString());
+	/// <summary>
+	/// Читает число из указанного <see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see>,
+	/// выбрасывая <see cref="FormatException"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s"><see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see> для чтения из него числа.</param>
+	/// <returns>Прочитанное число.</returns>
+	public static UnsignedLongDecimal Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.None, null);
+
+	public static UnsignedLongDecimal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
+		Parse(s, NumberStyles.None, provider);
 	public static UnsignedLongDecimal Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		new(s.ToString());
-	public static UnsignedLongDecimal Parse(string? s) => new(s);
-	public static UnsignedLongDecimal Parse(string s, IFormatProvider? provider) => new(s);
-	public static UnsignedLongDecimal Parse(string s, NumberStyles style, IFormatProvider? provider) => new(s);
+		new(MpuT.Parse(s, style, provider));
+
+	/// <summary>
+	/// Читает число из указанной строки, выбрасывая <see cref="FormatException"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s">Строка для чтения из нее числа.</param>
+	/// <returns>Прочитанное число.</returns>
+	public static UnsignedLongDecimal Parse(string? s) => Parse(s.AsSpan(), NumberStyles.None, null);
+
+	public static UnsignedLongDecimal Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.None, provider);
+	public static UnsignedLongDecimal Parse(string s, NumberStyles style, IFormatProvider? provider) =>
+		Parse(s.AsSpan(), style, provider);
 	public int PopCount() => m.PopCount() + (e is null ? 0 : 1);
 	public static UnsignedLongDecimal PopCount(UnsignedLongDecimal value) => value.PopCount();
 	static UnsignedLongDecimal IFloatingPoint<UnsignedLongDecimal>.Round(UnsignedLongDecimal x, int digits, MidpointRounding mode) => x;
@@ -950,20 +1068,17 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 		}
 	}
 
+	/// <summary>
+	/// Пробует прочитать число из указанного <see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see>,
+	/// возвращая <see langword="true"/> в случае успеха и <see langword="false"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s"><see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see> для чтения из него числа.</param>
+	/// <param name="result">Прочитанное число, или пустое значение (ноль, null и т. д.) в случае неудачи.</param>
+	/// <returns>Булево значение, отражающее, удалось ли прочитать число.</returns>
+	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out UnsignedLongDecimal result) =>
+		TryParse(s, NumberStyles.None, null, out result);
 	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out UnsignedLongDecimal result)
-	{
-		try
-		{
-			result = Parse(s, provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+		[MaybeNullWhen(false)] out UnsignedLongDecimal result) => TryParse(s, NumberStyles.None, provider, out result);
 
 	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out UnsignedLongDecimal result)
@@ -980,48 +1095,21 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 		}
 	}
 
-	public static bool TryParse(string? s, [MaybeNullWhen(false)] out UnsignedLongDecimal result)
-	{
-		try
-		{
-			result = Parse(s);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+	/// <summary>
+	/// Пробует прочитать число из указанной строки, возвращая <see langword="true"/> в случае успеха
+	/// и <see langword="false"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s">Строка для чтения из нее числа.</param>
+	/// <param name="result">Прочитанное число, или пустое значение (ноль, null и т. д.) в случае неудачи.</param>
+	/// <returns>Булево значение, отражающее, удалось ли прочитать число.</returns>
+	public static bool TryParse(string? s, [MaybeNullWhen(false)] out UnsignedLongDecimal result) =>
+		TryParse(s.AsSpan(), NumberStyles.None, null, out result);
 
-	public static bool TryParse(string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out UnsignedLongDecimal result)
-	{
-		try
-		{
-			result = Parse(s ?? "", provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+	public static bool TryParse(string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out UnsignedLongDecimal result) =>
+		TryParse(s.AsSpan(), NumberStyles.None, provider, out result);
 
 	public static bool TryParse(string? s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out UnsignedLongDecimal result)
-	{
-		try
-		{
-			result = Parse(s ?? "", style, provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+		[MaybeNullWhen(false)] out UnsignedLongDecimal result) => TryParse(s.AsSpan(), style, provider, out result);
 
 	public static bool TryReadBigEndian(ReadOnlySpan<byte> source, bool isUnsigned, out UnsignedLongDecimal value)
 	{
@@ -1346,28 +1434,28 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static short operator /(short x, UnsignedLongDecimal y) => (short)(x / (y & uint.MaxValue));
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongDecimal x, short y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongDecimal x, short y) => ((LongDecimal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static ushort operator /(ushort x, UnsignedLongDecimal y) => (ushort)(x / (y & uint.MaxValue));
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static UnsignedLongDecimal operator /(UnsignedLongDecimal x, ushort y) => x / (uint)y;
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(int x, UnsignedLongDecimal y) => x / (LongDecimal)y;
+	public static LongDecimal operator /(int x, UnsignedLongDecimal y) => (x / (LongDecimal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongDecimal x, int y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongDecimal x, int y) => ((LongDecimal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static UnsignedLongDecimal operator /(uint x, UnsignedLongDecimal y) => x / (y & uint.MaxValue);
-	public static LongDecimal operator /(long x, UnsignedLongDecimal y) => x / (LongDecimal)y;
+	public static LongDecimal operator /(long x, UnsignedLongDecimal y) => (x / (LongDecimal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongDecimal x, long y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongDecimal x, long y) => ((LongDecimal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static UnsignedLongDecimal operator /(ulong x, UnsignedLongDecimal y) => new UnsignedLongDecimal(x) / y;
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static UnsignedLongDecimal operator /(UnsignedLongDecimal x, ulong y) => x / new UnsignedLongDecimal(y);
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(MpzT x, UnsignedLongDecimal y) => x / (LongDecimal)y;
+	public static LongDecimal operator /(MpzT x, UnsignedLongDecimal y) => (x / (LongDecimal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongDecimal x, MpzT y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongDecimal x, MpzT y) => ((LongDecimal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static UnsignedLongDecimal operator /(MpuT x, UnsignedLongDecimal y) => new UnsignedLongDecimal(x) / y;
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
@@ -1402,9 +1490,9 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	}
 
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongReal x, UnsignedLongDecimal y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongReal x, UnsignedLongDecimal y) => ((LongDecimal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongDecimal, UnsignedLongDecimal)"/>
-	public static LongDecimal operator /(UnsignedLongDecimal x, UnsignedLongReal y) => (LongDecimal)x / y;
+	public static LongDecimal operator /(UnsignedLongDecimal x, UnsignedLongReal y) => ((LongDecimal)x / y).Truncate();
 
 	public static UnsignedLongDecimal operator /(UnsignedLongDecimal x, UnsignedLongDecimal y)
 	{
@@ -1711,6 +1799,42 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	}
 
 	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(UnsignedLongDecimal x, byte y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(UnsignedLongDecimal x, byte y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, byte y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, byte y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(UnsignedLongDecimal x, byte y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(UnsignedLongDecimal x, byte y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(UnsignedLongDecimal x, short y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(UnsignedLongDecimal x, short y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, short y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, short y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(UnsignedLongDecimal x, short y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(UnsignedLongDecimal x, short y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(UnsignedLongDecimal x, ushort y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
 	public static bool operator ==(UnsignedLongDecimal x, int y) => x.CompareTo(y) == 0;
 	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
 	public static bool operator !=(UnsignedLongDecimal x, int y) => x.CompareTo(y) != 0;
@@ -1795,6 +1919,66 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static bool operator <(UnsignedLongDecimal x, UnsignedLongReal y) => ((LongDecimal)x).CompareTo(y) < 0;
 	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(UnsignedLongDecimal x, double y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(UnsignedLongDecimal x, double y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, double y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, double y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(UnsignedLongDecimal x, double y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(UnsignedLongDecimal x, double y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(UnsignedLongDecimal x, decimal y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(byte x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(byte x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(byte x, UnsignedLongDecimal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(byte x, UnsignedLongDecimal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(byte x, UnsignedLongDecimal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(byte x, UnsignedLongDecimal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(short x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(short x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(short x, UnsignedLongDecimal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(short x, UnsignedLongDecimal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(short x, UnsignedLongDecimal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(short x, UnsignedLongDecimal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(ushort x, UnsignedLongDecimal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
 	public static bool operator ==(int x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
 	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
 	public static bool operator !=(int x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
@@ -1878,6 +2062,30 @@ public sealed class UnsignedLongDecimal : IUnsignedLongReal<UnsignedLongDecimal>
 	public static bool operator >(UnsignedLongReal x, UnsignedLongDecimal y) => ((LongDecimal)y).CompareTo(x) < 0;
 	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
 	public static bool operator <(UnsignedLongReal x, UnsignedLongDecimal y) => ((LongDecimal)y).CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(double x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(double x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(double x, UnsignedLongDecimal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(double x, UnsignedLongDecimal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(double x, UnsignedLongDecimal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(double x, UnsignedLongDecimal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator ==(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongDecimal?, UnsignedLongDecimal?)"/>
+	public static bool operator !=(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >=(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <=(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator >(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongDecimal, UnsignedLongDecimal)"/>
+	public static bool operator <(decimal x, UnsignedLongDecimal y) => y.CompareTo(x) > 0;
 	public static bool operator ==(UnsignedLongDecimal? x, UnsignedLongDecimal? y) => x?.CompareTo(y) == 0;
 	public static bool operator !=(UnsignedLongDecimal? x, UnsignedLongDecimal? y) => x?.CompareTo(y) != 0;
 	public static bool operator >=(UnsignedLongDecimal x, UnsignedLongDecimal y) => x.CompareTo(y) >= 0;

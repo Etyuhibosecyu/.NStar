@@ -43,10 +43,10 @@ public class Comparer<T>(Func<T, T, int> comparer) : IComparer<T>
 	}
 }
 
-public class EComparer<T> : IEqualityComparer<T>
+public readonly struct EComparer<T> : IEqualityComparer<T>
 {
-	private protected readonly Func<T, T, bool> equals;
-	private protected readonly Func<T, int> hashCode;
+	private readonly Func<T, T, bool> equals;
+	private readonly Func<T, int> hashCode;
 
 	public EComparer(Func<T, T, bool> equals)
 	{
@@ -60,7 +60,7 @@ public class EComparer<T> : IEqualityComparer<T>
 		this.hashCode = hashCode;
 	}
 
-	public bool Equals(T? x, T? y)
+	public readonly bool Equals(T? x, T? y)
 	{
 		if (x is null && y is null)
 			return true;
@@ -70,7 +70,10 @@ public class EComparer<T> : IEqualityComparer<T>
 			return false;
 	}
 
-	public int GetHashCode(T obj) => hashCode(obj);
+	public static EComparer<T> FromMember<T2>(Func<T, T2> selector) =>
+		new((x, y) => selector(x)!.Equals(selector(y)), x => selector(x)!.GetHashCode());
+
+	public readonly int GetHashCode(T obj) => hashCode(obj);
 }
 
 public class ListEComparer<T> : IEqualityComparer<G.IList<T>>

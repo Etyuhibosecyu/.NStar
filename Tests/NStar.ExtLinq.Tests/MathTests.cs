@@ -1,21 +1,21 @@
 ﻿using NStar.MathLib;
 using System.Numerics;
 
-namespace NStar.Linq.Tests;
+namespace NStar.ExtLinq.Tests;
 
 [TestClass]
-public class OptimumTests
+public class MathTests
 {
 	private static readonly BigInteger power = new([175, 16, 6]), mod = new([134, 116, 171, 29, 108, 91, 58, 139, 101, 78, 109, 137, 45, 245, 203, 228, 21, 249, 235, 144, 21]);
 
-	private static void OptimumTest(int iterations, Action<G.IEnumerable<MpzT>, ImmutableArray<BigInteger>> MainAction)
+	private static void MathTest(int iterations, Action<G.IEnumerable<MpzT>, ImmutableArray<BigInteger>> MainAction)
 	{
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var bytes = new byte[21];
 		var bytes2 = new List<byte[]>();
 		for (var i = 0; i < iterations; i++)
 		{
-			var (list2, list3) = RedStarLinq.FillArray(random.Next(17), _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(random.Next(17), _ =>
 			{
 				if (bytes2.Length != 0 && random.Next(2) == 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -24,9 +24,9 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			G.IEnumerable<MpzT> a = RedStarLinq.ToList(list2);
+			G.IEnumerable<MpzT> a = RedStarSoftLinq.ToList(list2);
 			MainAction(a, list3);
-			a = RedStarLinq.ToArray(list2);
+			a = RedStarSoftLinq.ToArray(list2);
 			MainAction(a, list3);
 			a = E.ToList(list2);
 			MainAction(a, list3);
@@ -39,7 +39,7 @@ public class OptimumTests
 			bytes2.Clear(false);
 		}
 		{
-			var (list2, list3) = RedStarLinq.FillArray(16, _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(16, _ =>
 			{
 				if (bytes2.Length != 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -48,9 +48,9 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			G.IEnumerable<MpzT> a = RedStarLinq.ToList(list2);
+			G.IEnumerable<MpzT> a = RedStarSoftLinq.ToList(list2);
 			MainAction(a, list3);
-			a = RedStarLinq.ToArray(list2);
+			a = RedStarSoftLinq.ToArray(list2);
 			MainAction(a, list3);
 			a = E.ToList(list2);
 			MainAction(a, list3);
@@ -63,14 +63,14 @@ public class OptimumTests
 		}
 	}
 
-	private static void OptimumTestSpan(int iterations, Action<ReadOnlySpan<MpzT>, ImmutableArray<BigInteger>> MainAction)
+	private static void MathTestSpan(int iterations, Action<ReadOnlySpan<MpzT>, ImmutableArray<BigInteger>> MainAction)
 	{
 		var random = Lock(lockObj, () => new Random(Global.random.Next()));
 		var bytes = new byte[21];
 		var bytes2 = new List<byte[]>();
 		for (var i = 0; i < iterations; i++)
 		{
-			var (list2, list3) = RedStarLinq.FillArray(random.Next(17), _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(random.Next(17), _ =>
 			{
 				if (bytes2.Length != 0 && random.Next(2) == 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -79,12 +79,12 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			MainAction(RedStarLinq.ToArray(list2), list3);
-			MainAction(RedStarLinq.ToArray(list2).AsSpan(), list3);
+			MainAction(RedStarSoftLinq.ToArray(list2), list3);
+			MainAction(RedStarSoftLinq.ToArray(list2).AsSpan(), list3);
 			bytes2.Clear(false);
 		}
 		{
-			var (list2, list3) = RedStarLinq.FillArray(16, _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(16, _ =>
 			{
 				if (bytes2.Length != 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -93,8 +93,8 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			MainAction(RedStarLinq.ToArray(list2), list3);
-			MainAction(RedStarLinq.ToArray(list2).AsSpan(), list3);
+			MainAction(RedStarSoftLinq.ToArray(list2), list3);
+			MainAction(RedStarSoftLinq.ToArray(list2).AsSpan(), list3);
 		}
 	}
 
@@ -106,22 +106,22 @@ public class OptimumTests
 		var b = resultSelector(a.ToArray(selector));
 		var optimum = list.Length == 0 ? T.Zero : E.Aggregate(E.Select(list, selector2), aggregator);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(a.ToList(selector));
 		optimum = list.Length == 0 ? T.Zero : E.Aggregate(E.Select(list, selector2), aggregator);
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(E.ToList(E.Select(a, selector)));
 		optimum = list.Length == 0 ? T.Zero : E.Aggregate(E.Select(list, selector2), aggregator);
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(E.Select(a, selector));
 		optimum = list.Length == 0 ? T.Zero : E.Aggregate(E.Select(list, selector2), aggregator);
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	}
 
@@ -134,25 +134,25 @@ public class OptimumTests
 		var optimum = list.Length == 0 ? T.Zero : T.CreateTruncating(E.Aggregate(E.Select(list, selector2), (x, y) => x + y)
 			/ T2.CreateTruncating(list.Length));
 		var c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(a.ToList(selector));
 		optimum = list.Length == 0 ? T.Zero : T.CreateTruncating(E.Aggregate(E.Select(list, selector2), (x, y) => x + y)
 			/ T2.CreateTruncating(list.Length));
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(E.ToList(E.Select(a, selector)));
 		optimum = list.Length == 0 ? T.Zero : T.CreateTruncating(E.Aggregate(E.Select(list, selector2), (x, y) => x + y)
 			/ T2.CreateTruncating(list.Length));
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = resultSelector(E.Select(a, selector));
 		optimum = list.Length == 0 ? T.Zero : T.CreateTruncating(E.Aggregate(E.Select(list, selector2), (x, y) => x + y)
 			/ T2.CreateTruncating(list.Length));
 		c = E.ToArray(E.Select(E.Where(E.Select(list, selector3), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	}
 
@@ -198,268 +198,271 @@ public class OptimumTests
 		Assert.AreEqual(optimum, b);
 	}
 
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning disable S1244
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 	[TestMethod]
-	public void TestFindAllMax() => OptimumTest(1000, (a, list3) =>
+	public void TestFindAllMax() => MathTest(1000, (a, list3) =>
 	{
-		var b = RedStarLinq.ToArray(a.FindAllMax(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
+		var b = RedStarSoftLinq.ToArray(a.FindAllMax(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod))), x => x.ToBigInteger());
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), x => x.ToBigInteger());
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (double)x / 1000000000000), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (double)x / 1000000000000), x => x.ToBigInteger());
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (double)x / 1000000000000 * (index % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (double)x / 1000000000000 * (index % 5)), x => x.ToBigInteger());
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (int)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (int)x), x => x.ToBigInteger());
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (int)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (int)(x * (index % 5))), x => x.ToBigInteger());
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (uint)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (uint)x), x => x.ToBigInteger());
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (uint)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (uint)(x * (index % 5))), x => x.ToBigInteger());
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (long)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (long)x), x => x.ToBigInteger());
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (long)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (long)(x * (index % 5))), x => x.ToBigInteger());
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestFindAllMaxSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestFindAllMaxSpan() => MathTestSpan(1000, (a, list3) =>
 	{
-		var b = RedStarLinq.ToArray(a.FindAllMax(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
+		var b = RedStarSoftLinq.ToArray(a.FindAllMax(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod))), x => x.ToBigInteger());
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), x => x.ToBigInteger());
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (double)x / 1000000000000), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (double)x / 1000000000000), x => x.ToBigInteger());
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (double)x / 1000000000000 * (index % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (double)x / 1000000000000 * (index % 5)), x => x.ToBigInteger());
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (int)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (int)x), x => x.ToBigInteger());
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (int)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (int)(x * (index % 5))), x => x.ToBigInteger());
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (uint)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (uint)x), x => x.ToBigInteger());
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (uint)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (uint)(x * (index % 5))), x => x.ToBigInteger());
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax(x => (long)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax(x => (long)x), x => x.ToBigInteger());
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMax((x, index) => (long)(x * (index % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMax((x, index) => (long)(x * (index % 5))), x => x.ToBigInteger());
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestFindAllMin() => OptimumTest(1000, (a, list3) =>
+	public void TestFindAllMin() => MathTest(1000, (a, list3) =>
 	{
-		var b = RedStarLinq.ToArray(a.FindAllMin(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
+		var b = RedStarSoftLinq.ToArray(a.FindAllMin(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod))), x => x.ToBigInteger());
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), x => x.ToBigInteger());
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (double)x / 1000000000000), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (double)x / 1000000000000), x => x.ToBigInteger());
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), x => x.ToBigInteger());
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (int)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (int)x), x => x.ToBigInteger());
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (int)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (int)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (uint)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (uint)x), x => x.ToBigInteger());
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (uint)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (uint)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (long)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (long)x), x => x.ToBigInteger());
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (long)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (long)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestFindAllMinSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestFindAllMinSpan() => MathTestSpan(1000, (a, list3) =>
 	{
-		var b = RedStarLinq.ToArray(a.FindAllMin(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
+		var b = RedStarSoftLinq.ToArray(a.FindAllMin(x => x.PowerMod(new MpzT(power), new(mod))), x => x.ToBigInteger());
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod))), x => x.ToBigInteger());
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (decimal)((double)x / 1000000000000 / 1000000000000)), x => x.ToBigInteger());
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), x => x.ToBigInteger());
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (double)x / 1000000000000), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (double)x / 1000000000000), x => x.ToBigInteger());
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), x => x.ToBigInteger());
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (int)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (int)x), x => x.ToBigInteger());
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (int)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (int)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (uint)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (uint)x), x => x.ToBigInteger());
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (uint)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (uint)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin(x => (long)x), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin(x => (long)x), x => x.ToBigInteger());
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
-		b = RedStarLinq.ToArray(a.FindAllMin((x, index) => (long)(x * ((index + 1) % 5))), x => x.ToBigInteger());
+		b = RedStarSoftLinq.ToArray(a.FindAllMin((x, index) => (long)(x * ((index + 1) % 5))), x => x.ToBigInteger());
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => list3[x.index]));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestFindLastMax() => OptimumTest(10000, (a, list3) =>
+	public void TestFindLastMax() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.FindLastMax(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MaxBy(E.Reverse(list3), x => BigInteger.ModPow(x, power, mod));
@@ -500,7 +503,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindLastMaxIndex() => OptimumTest(1000, (a, list3) =>
+	public void TestFindLastMaxIndex() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindLastMaxIndex(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
@@ -560,7 +563,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindLastMaxSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestFindLastMaxSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.FindLastMax(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MaxBy(E.Reverse(list3), x => BigInteger.ModPow(x, power, mod));
@@ -601,7 +604,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindLastMin() => OptimumTest(10000, (a, list3) =>
+	public void TestFindLastMin() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.FindLastMin(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MinBy(E.Reverse(list3), x => BigInteger.ModPow(x, power, mod));
@@ -642,7 +645,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindLastMinIndex() => OptimumTest(1000, (a, list3) =>
+	public void TestFindLastMinIndex() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindLastMinIndex(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
@@ -702,7 +705,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindLastMinSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestFindLastMinSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.FindLastMin(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MinBy(E.Reverse(list3), x => BigInteger.ModPow(x, power, mod));
@@ -743,7 +746,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMax() => OptimumTest(10000, (a, list3) =>
+	public void TestFindMax() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.FindMax(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MaxBy(list3, x => BigInteger.ModPow(x, power, mod));
@@ -784,7 +787,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMaxSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestFindMaxSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.FindMax(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MaxBy(list3, x => BigInteger.ModPow(x, power, mod));
@@ -825,7 +828,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMaxIndex() => OptimumTest(1000, (a, list3) =>
+	public void TestFindMaxIndex() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindMaxIndex(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
@@ -890,161 +893,161 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMaxIndexes() => OptimumTest(1000, (a, list3) =>
+	public void TestFindMaxIndexes() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindMaxIndexes(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMaxIndexes((x, index) => x.PowerMod(new MpzT(power * index), new(mod)), out mpzT);
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMaxIndexes(x => (decimal)((double)x / 1000000000000 / 1000000000000), out var @decimal);
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMaxIndexes((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5), out @decimal);
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMaxIndexes(x => (double)x / 1000000000000, out var @double);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMaxIndexes((x, index) => (double)x / 1000000000000 * (index % 5), out @double);
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMaxIndexes(x => (int)x, out var @int);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMaxIndexes((x, index) => (int)(x * (index % 5)), out @int);
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMaxIndexes(x => (uint)x, out var @uint);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMaxIndexes((x, index) => (uint)(x * (index % 5)), out @uint);
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMaxIndexes(x => (long)x, out var @long);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 		b = a.FindMaxIndexes((x, index) => (long)(x * (index % 5)), out @long);
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 	});
 
 	[TestMethod]
-	public void TestFindMaxIndexesSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestFindMaxIndexesSpan() => MathTestSpan(1000, (a, list3) =>
 	{
 		var b = a.FindMaxIndexes(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMaxIndexes((x, index) => x.PowerMod(new MpzT(power * index), new(mod)), out mpzT);
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMaxIndexes(x => (decimal)((double)x / 1000000000000 / 1000000000000), out var @decimal);
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMaxIndexes((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5), out @decimal);
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMaxIndexes(x => (double)x / 1000000000000, out var @double);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMaxIndexes((x, index) => (double)x / 1000000000000 * (index % 5), out @double);
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMaxIndexes(x => (int)x, out var @int);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMaxIndexes((x, index) => (int)(x * (index % 5)), out @int);
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMaxIndexes(x => (uint)x, out var @uint);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMaxIndexes((x, index) => (uint)(x * (index % 5)), out @uint);
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMaxIndexes(x => (long)x, out var @long);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 		b = a.FindMaxIndexes((x, index) => (long)(x * (index % 5)), out @long);
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 	});
 
 	[TestMethod]
-	public void TestFindMin() => OptimumTest(10000, (a, list3) =>
+	public void TestFindMin() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.FindMin(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MinBy(list3, x => BigInteger.ModPow(x, power, mod));
@@ -1085,161 +1088,161 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMinIndexes() => OptimumTest(1000, (a, list3) =>
+	public void TestFindMinIndexes() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindMinIndexes(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMinIndexes((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod)), out mpzT);
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMinIndexes(x => (decimal)((double)x / 1000000000000 / 1000000000000), out var @decimal);
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMinIndexes((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5), out @decimal);
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMinIndexes(x => (double)x / 1000000000000, out var @double);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMinIndexes((x, index) => (double)x / 1000000000000 * ((index + 1) % 5), out @double);
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMinIndexes(x => (int)x, out var @int);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMinIndexes((x, index) => (int)(x * ((index + 1) % 5)), out @int);
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMinIndexes(x => (uint)x, out var @uint);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMinIndexes((x, index) => (uint)(x * ((index + 1) % 5)), out @uint);
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMinIndexes(x => (long)x, out var @long);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 		b = a.FindMinIndexes((x, index) => (long)(x * ((index + 1) % 5)), out @long);
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 	});
 
 	[TestMethod]
-	public void TestFindMinIndexesSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestFindMinIndexesSpan() => MathTestSpan(1000, (a, list3) =>
 	{
 		var b = a.FindMinIndexes(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMinIndexes((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod)), out mpzT);
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
 		b = a.FindMinIndexes(x => (decimal)((double)x / 1000000000000 / 1000000000000), out var @decimal);
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMinIndexes((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5), out @decimal);
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(decimalOptimum, @decimal);
 		b = a.FindMinIndexes(x => (double)x / 1000000000000, out var @double);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMinIndexes((x, index) => (double)x / 1000000000000 * ((index + 1) % 5), out @double);
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(doubleOptimum, @double);
 		b = a.FindMinIndexes(x => (int)x, out var @int);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMinIndexes((x, index) => (int)(x * ((index + 1) % 5)), out @int);
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(intOptimum, @int);
 		b = a.FindMinIndexes(x => (uint)x, out var @uint);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMinIndexes((x, index) => (uint)(x * ((index + 1) % 5)), out @uint);
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(uintOptimum, @uint);
 		b = a.FindMinIndexes(x => (long)x, out var @long);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 		b = a.FindMinIndexes((x, index) => (long)(x * ((index + 1) % 5)), out @long);
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		Assert.AreEqual(longOptimum, @long);
 	});
 
 	[TestMethod]
-	public void TestFindMinSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestFindMinSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.FindMin(x => x.PowerMod(new MpzT(power), new(mod))) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.MinBy(list3, x => BigInteger.ModPow(x, power, mod));
@@ -1280,7 +1283,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestFindMinIndex() => OptimumTest(1000, (a, list3) =>
+	public void TestFindMinIndex() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.FindMinIndex(x => x.PowerMod(new MpzT(power), new(mod)), out var mpzT);
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
@@ -1340,81 +1343,81 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexesOfMax() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexesOfMax() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexesOfMax();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem, index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => x.PowerMod(new MpzT(power), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (decimal)((double)x / 1000000000000 / 1000000000000));
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5));
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (double)x / 1000000000000);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (double)x / 1000000000000 * (index % 5));
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (int)x);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (int)(x * (index % 5)));
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (uint)x);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (uint)(x * (index % 5)));
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (long)x);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (long)(x * (index % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		ProcessIndexesOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Max, x => x.IndexesOfMax());
+			RedStarSoftLinqMath.Max, x => x.IndexesOfMax());
 		ProcessIndexesOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Max, x => x.IndexesOfMax());
+			RedStarSoftLinqMath.Max, x => x.IndexesOfMax());
 		ProcessIndexesOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index), Max, x => x.IndexesOfMax());
@@ -1447,192 +1450,192 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexesOfMaxSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestIndexesOfMaxSpan() => MathTestSpan(1000, (a, list3) =>
 	{
 		var b = a.IndexesOfMax();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem, index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => x.PowerMod(new MpzT(power), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => x.PowerMod(new MpzT(power * index), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (decimal)((double)x / 1000000000000 / 1000000000000));
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5));
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (double)x / 1000000000000);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (double)x / 1000000000000 * (index % 5));
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (int)x);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (int)(x * (index % 5)));
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (uint)x);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (uint)(x * (index % 5)));
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax(x => (long)x);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMax((x, index) => (long)(x * (index % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => x.PowerMod(new MpzT(power), new(mod))).AsSpan().IndexesOfMax();
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => x.PowerMod(new MpzT(power * index), new(mod))).AsSpan().IndexesOfMax();
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), BigInteger.Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (decimal)((double)x / 1000000000000 / 1000000000000)).AsSpan().IndexesOfMax();
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)).AsSpan().IndexesOfMax();
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (double)x / 1000000000000).AsSpan().IndexesOfMax();
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (double)x / 1000000000000 * (index % 5)).AsSpan().IndexesOfMax();
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (int)x).AsSpan().IndexesOfMax();
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (int)(x * (index % 5))).AsSpan().IndexesOfMax();
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (uint)x).AsSpan().IndexesOfMax();
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (uint)(x * (index % 5))).AsSpan().IndexesOfMax();
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (long)x).AsSpan().IndexesOfMax();
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (long)(x * (index % 5))).AsSpan().IndexesOfMax();
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), Max);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296 + elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestIndexesOfMean() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexesOfMean() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexesOfMean();
 		var optimum2 = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (x, y) => x + y) / list3.Length;
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem, index)), x => Abs((double)x.elem - optimum2) <= Max((double)x.elem, optimum2) / (1L << 32)), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean(x => x.PowerMod(new MpzT(power), new(mod)));
 		optimum2 = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => Abs((double)x.elem - optimum2) <= Max((double)x.elem, optimum2) / (1L << 32)), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean((x, index) => x.PowerMod(new MpzT(power * index), new(mod)));
 		optimum2 = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * index, mod), index)), x => Abs((double)x.elem - optimum2) <= Max((double)x.elem, optimum2) / (1L << 32)), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean(x => (decimal)((double)x / 1000000000000 / 1000000000000));
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5));
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * (index % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean(x => (double)x / 1000000000000);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean((x, index) => (double)x / 1000000000000 * (index % 5));
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * (index % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean(x => (int)x);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), 0L, (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean((x, index) => (int)(x * (index % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), 0L, (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean(x => (uint)x);
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), 0L, (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMean((x, index) => (uint)(x * (index % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), 0L, (x, y) => x + y) / list3.Length;
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * (index % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		ProcessIndexesOfMean(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
@@ -1676,81 +1679,81 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexesOfMin() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexesOfMin() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexesOfMin();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem, index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => x.PowerMod(new MpzT(power), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (decimal)((double)x / 1000000000000 / 1000000000000));
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5));
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (double)x / 1000000000000);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5));
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (int)x);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (int)(x * ((index + 1) % 5)));
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (uint)x);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (uint)(x * ((index + 1) % 5)));
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (long)x);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (long)(x * ((index + 1) % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		ProcessIndexesOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Min, x => x.IndexesOfMin());
+			RedStarSoftLinqMath.Min, x => x.IndexesOfMin());
 		ProcessIndexesOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Min, x => x.IndexesOfMin());
+			RedStarSoftLinqMath.Min, x => x.IndexesOfMin());
 		ProcessIndexesOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index), Min, x => x.IndexesOfMin());
@@ -1783,137 +1786,137 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexesOfMinSpan() => OptimumTestSpan(1000, (a, list3) =>
+	public void TestIndexesOfMinSpan() => MathTestSpan(1000, (a, list3) =>
 	{
 		var b = a.IndexesOfMin();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
 		var c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem, index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => x.PowerMod(new MpzT(power), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod)));
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (decimal)((double)x / 1000000000000 / 1000000000000));
 		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5));
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (double)x / 1000000000000);
 		var doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (double)x / 1000000000000 * ((index + 1) % 5));
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (int)x);
 		var intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (int)(x * ((index + 1) % 5)));
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (uint)x);
 		var uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (uint)(x * ((index + 1) % 5)));
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin(x => (long)x);
 		var longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.IndexesOfMin((x, index) => (long)(x * ((index + 1) % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => x.PowerMod(new MpzT(power), new(mod))).AsSpan().IndexesOfMin();
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power, mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => x.PowerMod(new MpzT(power * (index + 1)), new(mod))).AsSpan().IndexesOfMin();
 		optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * (index + 1), mod)), BigInteger.Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: BigInteger.ModPow(elem, power * (index + 1), mod), index)), x => x.elem == optimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (decimal)((double)x / 1000000000000 / 1000000000000)).AsSpan().IndexesOfMin();
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)).AsSpan().IndexesOfMin();
 		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (decimal)((double)elem / 1000000000000 / 1000000000000) * ((index + 1) % 5), index)), x => x.elem == decimalOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (double)x / 1000000000000).AsSpan().IndexesOfMin();
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000, index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (double)x / 1000000000000 * ((index + 1) % 5)).AsSpan().IndexesOfMin();
 		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * ((index + 1) % 5)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (double)elem / 1000000000000 * ((index + 1) % 5), index)), x => x.elem == doubleOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (int)x).AsSpan().IndexesOfMin();
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (int)(x * ((index + 1) % 5))).AsSpan().IndexesOfMin();
 		intOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (int)(uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == intOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (uint)x).AsSpan().IndexesOfMin();
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (uint)(x * ((index + 1) % 5))).AsSpan().IndexesOfMin();
 		uintOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (uint)(elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == uintOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray(x => (long)x).AsSpan().IndexesOfMin();
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem / 4294967296 % 4294967296 * 4294967296 + elem % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 		b = a.ToArray((x, index) => (long)(x * ((index + 1) % 5))).AsSpan().IndexesOfMin();
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + x * ((index + 1) % 5) % 4294967296)), Min);
 		c = E.ToArray(E.Select(E.Where(E.Select(list3, (elem, index) => (elem: (long)(ulong)(elem * ((index + 1) % 5) / 4294967296 % 4294967296 * 4294967296 + elem * ((index + 1) % 5) % 4294967296), index)), x => x.elem == longOptimum), x => x.index));
-		Assert.IsTrue(RedStarLinq.Equals(b, c));
+		Assert.IsTrue(RedStarSoftLinq.Equals(b, c));
 		Assert.IsTrue(E.SequenceEqual(c, b));
 	});
 
 	[TestMethod]
-	public void TestIndexOfMax() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexOfMax() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexOfMax();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
@@ -1970,11 +1973,11 @@ public class OptimumTests
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Max, x => x.IndexOfMax(), E.FirstOrDefault);
+			RedStarSoftLinqMath.Max, x => x.IndexOfMax(), E.FirstOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Max, x => x.IndexOfMax(), E.FirstOrDefault);
+			RedStarSoftLinqMath.Max, x => x.IndexOfMax(), E.FirstOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index),
@@ -2010,7 +2013,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexOfMean() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexOfMean() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexOfMean();
 		var optimum2 = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (x, y) => x + y) / list3.Length;
@@ -2067,7 +2070,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestIndexOfMin() => OptimumTest(1000, (a, list3) =>
+	public void TestIndexOfMin() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.IndexOfMin();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
@@ -2124,11 +2127,11 @@ public class OptimumTests
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Min, x => x.IndexOfMin(), E.FirstOrDefault);
+			RedStarSoftLinqMath.Min, x => x.IndexOfMin(), E.FirstOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Min, x => x.IndexOfMin(), E.FirstOrDefault);
+			RedStarSoftLinqMath.Min, x => x.IndexOfMin(), E.FirstOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index),
@@ -2164,7 +2167,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestLastIndexOfMax() => OptimumTest(1000, (a, list3) =>
+	public void TestLastIndexOfMax() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.LastIndexOfMax();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
@@ -2221,11 +2224,11 @@ public class OptimumTests
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Max, x => x.LastIndexOfMax(), E.LastOrDefault);
+			RedStarSoftLinqMath.Max, x => x.LastIndexOfMax(), E.LastOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Max, x => x.LastIndexOfMax(), E.LastOrDefault);
+			RedStarSoftLinqMath.Max, x => x.LastIndexOfMax(), E.LastOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index),
@@ -2261,7 +2264,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestLastIndexOfMean() => OptimumTest(1000, (a, list3) =>
+	public void TestLastIndexOfMean() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.LastIndexOfMean();
 		var optimum2 = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (x, y) => x + y) / list3.Length;
@@ -2318,7 +2321,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestLastIndexOfMin() => OptimumTest(1000, (a, list3) =>
+	public void TestLastIndexOfMin() => MathTest(1000, (a, list3) =>
 	{
 		var b = a.LastIndexOfMin();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
@@ -2375,11 +2378,11 @@ public class OptimumTests
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power, mod)), index),
-			RedStarLinqMath.Min, x => x.LastIndexOfMin(), E.LastOrDefault);
+			RedStarSoftLinqMath.Min, x => x.LastIndexOfMin(), E.LastOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
 			(elem, index) => (new MpzT(BigInteger.ModPow(elem, power * index, mod)), index),
-			RedStarLinqMath.Min, x => x.LastIndexOfMin(), E.LastOrDefault);
+			RedStarSoftLinqMath.Min, x => x.LastIndexOfMin(), E.LastOrDefault);
 		ProcessIndexOf(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(elem, index) => ((decimal)((double)elem / 1000000000000 / 1000000000000), index),
@@ -2413,9 +2416,12 @@ public class OptimumTests
 			(elem, index) => ((long)(ulong)(elem * (index % 5) / 4294967296 % 4294967296 * 4294967296
 			+ elem * (index % 5) % 4294967296), index), Min, x => x.LastIndexOfMin(), E.LastOrDefault);
 	});
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning restore S1244
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 
 	[TestMethod]
-	public void TestMax() => OptimumTest(10000, (a, list3) =>
+	public void TestMax() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Max();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
@@ -2464,10 +2470,10 @@ public class OptimumTests
 		Assert.AreEqual(stringOptimum, @string);
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)),
-			RedStarLinqMath.Max, x => x.Max());
+			RedStarSoftLinqMath.Max, x => x.Max());
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)),
-			RedStarLinqMath.Max, x => x.Max());
+			RedStarSoftLinqMath.Max, x => x.Max());
 		ProcessMain(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			Max, x => x.Max());
@@ -2519,7 +2525,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMaxSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestMaxSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.Max();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
@@ -2593,7 +2599,57 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMean() => OptimumTest(10000, (a, list3) =>
+	public void TestMean() => MathTest(10000, (a, list3) =>
+	{
+		var @double = a.Mean();
+		var doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (BigInteger)0, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean(x => x.PowerMod(new MpzT(power), new(mod)));
+		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), (BigInteger)0, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean((x, index) => x.PowerMod(new MpzT(power * index), new(mod)));
+		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), (BigInteger)0, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		var @decimal = a.Mean(x => (decimal)((double)x / 1000000000000 / 1000000000000));
+		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), 0m, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(decimalOptimum, @decimal);
+		@decimal = a.Mean((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5));
+		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), 0m, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(decimalOptimum, @decimal);
+		@double = a.Mean(x => (double)x / 1000000000000);
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean((x, index) => (double)x / 1000000000000 * (index % 5));
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean(x => (int)x);
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean((x, index) => (int)(x * (index % 5)));
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean(x => (uint)x);
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean((x, index) => (uint)(x * (index % 5)));
+		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean(x => (long)x);
+		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), (BigInteger)0, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		@double = a.Mean((x, index) => (long)(x * (index % 5)));
+		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), (BigInteger)0, (x, y) => x + y) / list3.Length;
+		Assert.AreEqual(doubleOptimum, @double);
+		var @ulong = a.Mean(x => (ulong)x / 16);
+		var ulongOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296) / 16), 0uL, (x, y) => x + y) / (ulong)list3.Length;
+		Assert.AreEqual(ulongOptimum, @ulong);
+		@ulong = a.Mean((x, index) => (ulong)(x * (index % 5)) / 16);
+		ulongOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296) / 16), 0uL, (x, y) => x + y) / (ulong)list3.Length;
+		Assert.AreEqual(ulongOptimum, @ulong);
+	});
+
+	[TestMethod]
+	public void TestMeanSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var @double = a.Mean();
 		var doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (BigInteger)0, (x, y) => x + y) / list3.Length;
@@ -2637,51 +2693,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMeanSpan() => OptimumTestSpan(10000, (a, list3) =>
-	{
-		var @double = a.Mean();
-		var doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(list3, (BigInteger)0, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean(x => x.PowerMod(new MpzT(power), new(mod)));
-		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), (BigInteger)0, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean((x, index) => x.PowerMod(new MpzT(power * index), new(mod)));
-		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, (x, index) => BigInteger.ModPow(x, power * index, mod)), (BigInteger)0, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		var @decimal = a.Mean(x => (decimal)((double)x / 1000000000000 / 1000000000000));
-		var decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (decimal)((double)x / 1000000000000 / 1000000000000)), 0m, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(decimalOptimum, @decimal);
-		@decimal = a.Mean((x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5));
-		decimalOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5)), 0m, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(decimalOptimum, @decimal);
-		@double = a.Mean(x => (double)x / 1000000000000);
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (double)x / 1000000000000), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean((x, index) => (double)x / 1000000000000 * (index % 5));
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (double)x / 1000000000000 * (index % 5)), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean(x => (int)x);
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (int)(uint)(x % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean((x, index) => (int)(x * (index % 5)));
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (int)(uint)(x * (index % 5) % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean(x => (uint)x);
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (uint)(x % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean((x, index) => (uint)(x * (index % 5)));
-		doubleOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (uint)(x * (index % 5) % 4294967296)), 0d, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean(x => (long)x);
-		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, x => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296)), (BigInteger)0, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-		@double = a.Mean((x, index) => (long)(x * (index % 5)));
-		doubleOptimum = list3.Length == 0 ? 0 : (double)E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), (BigInteger)0, (x, y) => x + y) / list3.Length;
-		Assert.AreEqual(doubleOptimum, @double);
-	});
-
-	[TestMethod]
-	public void TestMedian() => OptimumTest(10000, (a, list3) =>
+	public void TestMedian() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Median();
 		var optimum = list3.Length == 0 ? 0 : E.Order(list3).Wrap(x => E.Any(x) ? E.ElementAt(x, (E.Count(x) - 1) / 2) : 0);
@@ -2731,7 +2743,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMedianSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestMedianSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.Median();
 		var optimum = list3.Length == 0 ? 0 : E.Order(list3).Wrap(x => E.Any(x) ? E.ElementAt(x, (E.Count(x) - 1) / 2) : 0);
@@ -2775,7 +2787,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMin() => OptimumTest(10000, (a, list3) =>
+	public void TestMin() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Min();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
@@ -2823,9 +2835,9 @@ public class OptimumTests
 		stringOptimum = list3.Length == 0 ? null : E.Min(E.Select(list3, (x, index) => (x * (index % 5)).ToString()));
 		Assert.AreEqual(stringOptimum, @string);
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
-			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)), RedStarLinqMath.Min, x => x.Min());
+			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)), RedStarSoftLinqMath.Min, x => x.Min());
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
-			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)), RedStarLinqMath.Min, x => x.Min());
+			(x, index) => new MpzT(BigInteger.ModPow(x, power * index, mod)), RedStarSoftLinqMath.Min, x => x.Min());
 		ProcessMain(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000),
 			(x, index) => (decimal)((double)x / 1000000000000 / 1000000000000), Min, x => x.Min());
 		ProcessMain(a, list3, (x, index) => (decimal)((double)x / 1000000000000 / 1000000000000) * (index % 5),
@@ -2872,7 +2884,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestMinSpan() => OptimumTestSpan(10000, (a, list3) =>
+	public void TestMinSpan() => MathTestSpan(10000, (a, list3) =>
 	{
 		var mpzT = a.Min();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Min);
@@ -2953,7 +2965,7 @@ public class OptimumTests
 		var bytes2 = new List<byte[]>();
 		for (var i = 0; i < 10000; i++)
 		{
-			var (list2, list3) = RedStarLinq.FillArray(random.Next(0, 17), _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(random.Next(0, 17), _ =>
 			{
 				if (bytes2.Length != 0 && random.Next(2) == 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -2962,9 +2974,9 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			G.IReadOnlyList<MpzT> a = RedStarLinq.ToList(list2);
+			G.IReadOnlyList<MpzT> a = RedStarSoftLinq.ToList(list2);
 			ProcessA(a, list3);
-			a = RedStarLinq.ToArray(list2);
+			a = RedStarSoftLinq.ToArray(list2);
 			ProcessA(a, list3);
 			a = E.ToList(list2);
 			ProcessA(a, list3);
@@ -2973,7 +2985,7 @@ public class OptimumTests
 			bytes2.Clear(false);
 		}
 		{
-			var (list2, list3) = RedStarLinq.FillArray(16, _ =>
+			var (list2, list3) = RedStarSoftLinq.FillArray(16, _ =>
 			{
 				if (bytes2.Length != 0)
 					Array.Copy(bytes2.Random(), bytes, 21);
@@ -2982,9 +2994,9 @@ public class OptimumTests
 				bytes2.Add(bytes);
 				return (new MpzT(bytes, -1), new BigInteger(bytes));
 			}).Wrap(x => (ImmutableArray.Create(x.ToArray(y => y.Item1)), ImmutableArray.Create(x.ToArray(y => y.Item2))));
-			G.IReadOnlyList<MpzT> a = RedStarLinq.ToList(list2);
+			G.IReadOnlyList<MpzT> a = RedStarSoftLinq.ToList(list2);
 			ProcessA(a, list3);
-			a = RedStarLinq.ToArray(list2);
+			a = RedStarSoftLinq.ToArray(list2);
 			ProcessA(a, list3);
 			a = E.ToList(list2);
 			ProcessA(a, list3);
@@ -2996,7 +3008,6 @@ public class OptimumTests
 			//var mpzT = a.PMax();
 			//var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, BigInteger.Max);
 			//Assert.IsTrue(optimum == new BigInteger([.. mpzT.ToByteArray(-1), 0]));
-			BigInteger power = new([175, 16, 6]), mod = new([134, 116, 171, 29, 108, 91, 58, 139, 101, 78, 109, 137, 45, 245, 203, 228, 21, 249, 235, 144, 21]);
 			var mpzT = a.PMax(x => x.PowerMod(new MpzT(power), new(mod)));
 			var optimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => BigInteger.ModPow(x, power, mod)), BigInteger.Max);
 			Assert.AreEqual(optimum, new BigInteger([.. mpzT.ToByteArray(-1), 0]));
@@ -3076,7 +3087,7 @@ public class OptimumTests
 	}
 
 	[TestMethod]
-	public void TestProduct() => OptimumTest(10000, (a, list3) =>
+	public void TestProduct() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Product();
 		var optimum = list3.Length == 0 ? 1 : E.Aggregate(list3, (BigInteger)1, (x, y) => x * y);
@@ -3148,7 +3159,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestProgression() => OptimumTest(10000, (a, list3) =>
+	public void TestProgression() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Progression((x, y) => x + y) ?? MpzT.Zero;
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, (BigInteger)0, (x, y) => x + y);
@@ -3231,7 +3242,7 @@ public class OptimumTests
 	});
 
 	[TestMethod]
-	public void TestSum() => OptimumTest(10000, (a, list3) =>
+	public void TestSum() => MathTest(10000, (a, list3) =>
 	{
 		var mpzT = a.Sum();
 		var optimum = list3.Length == 0 ? 0 : E.Aggregate(list3, (BigInteger)0, (x, y) => x + y);
@@ -3272,6 +3283,12 @@ public class OptimumTests
 		@long = a.Sum((x, index) => (long)(x * (index % 5)));
 		longOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296)), 0L, (x, y) => x + y);
 		Assert.AreEqual(longOptimum, @long);
+		var @ulong = a.Sum(x => (ulong)x / 16);
+		var ulongOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, x => (ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296) / 16), 0uL, (x, y) => x + y);
+		Assert.AreEqual(ulongOptimum, @ulong);
+		@ulong = a.Sum((x, index) => (ulong)(x * (index % 5)) / 16);
+		ulongOptimum = list3.Length == 0 ? 0 : E.Aggregate(E.Select(list3, (x, index) => (ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296) / 16), 0uL, (x, y) => x + y);
+		Assert.AreEqual(ulongOptimum, @ulong);
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power), new(mod)),
 			(x, index) => new MpzT(BigInteger.ModPow(x, power, mod)), (x, y) => x + y, x => x.Sum());
 		ProcessMain(a, list3, (x, index) => x.PowerMod(new MpzT(power * index), new(mod)),
@@ -3284,17 +3301,25 @@ public class OptimumTests
 			(x, y) => x + y, x => x.Sum());
 		ProcessMain(a, list3, (x, index) => (double)x / 1000000000000 * (index % 5),
 			(x, index) => (double)x / 1000000000000 * (index % 5), (x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (int)x, (x, index) => (int)(uint)(x % 4294967296), (x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (int)(x * (index % 5)), (x, index) => (int)(uint)(x * (index % 5) % 4294967296),
+		ProcessMain(a, list3, (x, index) => (int)x / 16, (x, index) => (int)(uint)(x % 4294967296) / 16,
 			(x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (uint)x, (x, index) => (uint)(x % 4294967296), (x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (uint)(x * (index % 5)), (x, index) => (uint)(x * (index % 5) % 4294967296),
+		ProcessMain(a, list3, (x, index) => (int)(x * (index % 5)) / 16,
+			(x, index) => (int)(uint)(x * (index % 5) % 4294967296) / 16, (x, y) => x + y, x => x.Sum());
+		ProcessMain(a, list3, (x, index) => (uint)x / 16, (x, index) => (uint)(x % 4294967296) / 16,
 			(x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (long)x,
-			(x, index) => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296),
+		ProcessMain(a, list3, (x, index) => (uint)(x * (index % 5)) / 16,
+			(x, index) => (uint)(x * (index % 5) % 4294967296) / 16, (x, y) => x + y, x => x.Sum());
+		ProcessMain(a, list3, (x, index) => (long)x / 16,
+			(x, index) => (long)(ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296) / 16,
 			(x, y) => x + y, x => x.Sum());
-		ProcessMain(a, list3, (x, index) => (long)(x * (index % 5)),
-			(x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296 + x * (index % 5) % 4294967296),
+		ProcessMain(a, list3, (x, index) => (long)(x * (index % 5)) / 16,
+			(x, index) => (long)(ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296
+			+ x * (index % 5) % 4294967296) / 16, (x, y) => x + y, x => x.Sum());
+		ProcessMain(a, list3, (x, index) => (ulong)x / 16,
+			(x, index) => (ulong)(x / 4294967296 % 4294967296 * 4294967296 + x % 4294967296) / 16,
 			(x, y) => x + y, x => x.Sum());
+		ProcessMain(a, list3, (x, index) => (ulong)(x * (index % 5)) / 16,
+			(x, index) => (ulong)(x * (index % 5) / 4294967296 % 4294967296 * 4294967296
+			+ x * (index % 5) % 4294967296) / 16, (x, y) => x + y, x => x.Sum());
 	});
 }

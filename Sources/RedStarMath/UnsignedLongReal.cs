@@ -18,6 +18,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 		Subtract,
 	}
 
+	private const string NotSupported = "Это свойство или метод не поддерживается в " + nameof(UnsignedLongReal) + ".";
 	private static readonly ConcurrentDictionary<int, MpuT> MantissaMasks = [], MantissaOverflows = [];
 	internal readonly MpuT m;
 	internal readonly UnsignedLongReal? e;
@@ -117,6 +118,11 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			e = new UnsignedLongReal(bytes.Slice(eStart, bytes.Length - mantissaByteLength), order, mantissaLength)
 				is var num && num > 0 ? num : null;
 		}
+		var bitLength = m.BitLength;
+		if (bitLength <= MantissaLength)
+			return;
+		var shiftAmount = bitLength - MantissaLength;
+		m = m.ShiftRightRound(shiftAmount);
 	}
 
 	~UnsignedLongReal() => Dispose();
@@ -124,7 +130,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	public static UnsignedLongReal AdditiveIdentity => Zero;
 	/// <summary>Gets the count of bits in the binary representation of the number.</summary>
 	public UnsignedLongReal BitLength => Compute(this, null!, ComputeOperation.BitLength);
-	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.E => throw new NotSupportedException();
+	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.E => throw new NotSupportedException(NotSupported);
 	UnsignedLongReal? IUnsignedLongReal<UnsignedLongReal>.Exponent => e;
 	MpuT IUnsignedLongReal<UnsignedLongReal>.Mantissa => m;
 	private int MantissaByteLength => GetArrayLength(MantissaLength, 8);
@@ -134,16 +140,49 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	private MpuT MantissaOverflow => MantissaOverflows.GetOrAdd(MantissaLength, x => MpuT.One << x);
 	MpuT IUnsignedLongReal<UnsignedLongReal>.MantissaOverflow => MantissaOverflow;
 	public static UnsignedLongReal MultiplicativeIdentity => One;
-	static UnsignedLongReal ISignedNumber<UnsignedLongReal>.NegativeOne => throw new NotSupportedException();
+	static UnsignedLongReal ISignedNumber<UnsignedLongReal>.NegativeOne => throw new NotSupportedException(NotSupported);
 	public static UnsignedLongReal One { get; } = new(1, MinMantissaLength);
-	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.Pi => throw new NotSupportedException();
+	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.Pi => throw new NotSupportedException(NotSupported);
 	public static int Radix => 2;
-	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.Tau => throw new NotSupportedException();
+	static UnsignedLongReal IFloatingPointConstants<UnsignedLongReal>.Tau => throw new NotSupportedException(NotSupported);
 	public static UnsignedLongReal Zero { get; } = new(0, MinMantissaLength);
 
 	public static UnsignedLongReal Abs(UnsignedLongReal op) => new(op.m, op.e);
 
 	public object Clone() => new UnsignedLongReal(m, e, MantissaLength);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="byte"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(byte other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="short"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(short other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="ushort"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(ushort other)
+	{
+		if (e is not null)
+			return 1;
+		return m.CompareTo(other);
+	}
 
 	/// <summary>
 	/// Сравнивает данное число с <see langword="int"/>.
@@ -223,21 +262,35 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 		return (MantissaOverflow + m << eDiff - 1).CompareTo(other);
 	}
 
+	/// <summary>
+	/// Сравнивает данное число с <see langword="double"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(double other) => ((LongReal)this).CompareTo(other);
+
+	/// <summary>
+	/// Сравнивает данное число с <see langword="decimal"/>.
+	/// См. описание <see cref="CompareTo(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public int CompareTo(decimal other) => ((LongDecimal)this).CompareTo(other);
+
 	public int CompareTo(UnsignedLongReal? other) => (int)Compute(this, other!, ComputeOperation.Compare).m - 1;
 
 	public int CompareTo(object? obj) => obj switch
 	{
 		null => 1,
-		byte y => CompareTo((int)y),
-		short si => CompareTo(si),
-		ushort usi => CompareTo((int)usi),
-		int i => CompareTo(i),
-		uint ui => CompareTo(ui),
-		long li => CompareTo(li),
-		ulong uli => CompareTo(uli),
-		MpzT z => CompareTo(z),
-		MpuT uz => CompareTo(uz),
-		UnsignedLongReal ulr => CompareTo(ulr),
+		byte n => CompareTo((int)n),
+		short n => CompareTo(n),
+		ushort n => CompareTo((int)n),
+		int n => CompareTo(n),
+		uint n => CompareTo(n),
+		long n => CompareTo(n),
+		ulong n => CompareTo(n),
+		MpzT n => CompareTo(n),
+		MpuT n => CompareTo(n),
+		double r => CompareTo(r),
+		decimal r => CompareTo(r),
+		UnsignedLongReal r => CompareTo(r),
 		BigInteger bi => CompareTo(new MpzT(bi)),
 		IComparable ic => -ic.CompareTo(this),
 		_ => 0,
@@ -268,7 +321,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			if (x.e is null)
 				return new((MpuT)(Math.Sign(x.m.CompareTo(y.MantissaOverflow + y.m << (int)y.e! - 1)) + MpuT.One), null);
 			else if (y.e is null)
-				return new((MpuT)(Math.Sign((x.MantissaOverflow + x.m << (int)x.e! - 1).CompareTo(y.m)) + MpuT.One), null);
+				return new((MpuT)(Math.Sign((x.MantissaOverflow + x.m << (int)x.e - 1).CompareTo(y.m)) + MpuT.One), null);
 			var mlDiff = x.MantissaLength - y.MantissaLength;
 			if (mlDiff >= 0)
 				return new((MpuT)(Math.Sign(x.m.CompareTo(y.m << mlDiff)) + MpuT.One), null);
@@ -280,22 +333,23 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 				return x;
 			mlDiff = mantissaLength - x.MantissaLength;
 			var xMantissaOverfow = x.MantissaOverflow;
+			UnsignedLongReal newE;
 			if (mlDiff > 0)
 			{
 				if (x.e is null)
 					return new(x.m, mantissaLength);
 				else if (Mpir.MpuCmpSi(Compute(x.e, mlDiff, ComputeOperation.Compare).m, 1) <= 0)
 					return new(xMantissaOverfow + x.m << (int)x.e - 1, mantissaLength);
-				else
-					return new(x.m << mlDiff, Compute(x.e, mlDiff, ComputeOperation.Subtract), mantissaLength);
+				newE = Compute(x.e, (long)mantissaLength << 1 | 1, ComputeOperation.ChangeML);
+				return new(x.m << mlDiff, Compute(newE, mlDiff, ComputeOperation.Subtract), mantissaLength);
 			}
 			else
 			{
 				mlDiff = -mlDiff;
 				if (x.e is null)
 					return new(x.m, mantissaLength);
-				else
-					return new(x.m.ShiftRightRound(mlDiff), Compute(x, mlDiff, ComputeOperation.Add), mantissaLength);
+				newE = Compute(x.e, (long)mantissaLength << 1 | 1, ComputeOperation.ChangeML);
+				return new(x.m.ShiftRightRound(mlDiff), Compute(newE, mlDiff, ComputeOperation.Add), mantissaLength);
 			}
 			case ComputeOperation.Add:
 			mantissaLength = Math.Max(x.MantissaLength, y.MantissaLength);
@@ -312,7 +366,6 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			xBitLength = Compute(x, null!, ComputeOperation.BitLength);
 			yBitLength = Compute(y, null!, ComputeOperation.BitLength);
 			var yMantissaOverflow = y.MantissaOverflow;
-			UnsignedLongReal newE;
 			if (x.e is null || Mpir.MpuCmpSi(Compute(xBitLength, mantissaLength, ComputeOperation.Compare).m, 1) <= 0
 				&& Mpir.MpuCmpSi(Compute(yBitLength, mantissaLength, ComputeOperation.Compare).m, 1) <= 0)
 			{
@@ -343,7 +396,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			else if (Mpir.MpuCmpSi(Compute(x.e, y.e, ComputeOperation.Compare).m, 1) >= 0)
 			{
 				var blDiff = Compute(xBitLength, yBitLength, ComputeOperation.Subtract);
-				if (blDiff.e is null && blDiff.m == 0)
+				if (blDiff.e is null && Mpir.MpuCmpSi(blDiff.m, 0) == 0)
 				{
 					newE = Compute(Compute(x.e, One, ComputeOperation.Add), xmlDiff, ComputeOperation.Subtract);
 					newE = Compute(newE, (long)mantissaLength << 1, ComputeOperation.ChangeML);
@@ -365,7 +418,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			else
 			{
 				var blDiff = Compute(xBitLength, yBitLength, ComputeOperation.Subtract);
-				if (blDiff.e is null && blDiff.m == 0)
+				if (blDiff.e is null && Mpir.MpuCmpSi(blDiff.m, 0) == 0)
 				{
 					newE = Compute(y.e, ymlDiff - 1, ComputeOperation.Subtract);
 					newE = Compute(newE, (long)mantissaLength << 1, ComputeOperation.ChangeML);
@@ -422,7 +475,7 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 			else if (Compute(x.e, y.e, ComputeOperation.Compare).m == 1)
 			{
 				var mDiff = x.m - y.m;
-				if (mDiff == 0)
+				if (Mpir.MpuCmpSi(mDiff, 0) == 0)
 					return new(MpuT.Zero, null, mantissaLength);
 				var shiftAmount = mantissaLength - mDiff.BitLength + 1;
 				if (Mpir.MpuCmpSi(Compute(x.e, shiftAmount, ComputeOperation.Compare).m, 1) <= 0)
@@ -569,6 +622,39 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	}
 
 	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="byte"/>.
+	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(byte other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals((uint)other);
+	}
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="short"/>.
+	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(short other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals(other);
+	}
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="ushort"/>.
+	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(ushort other)
+	{
+		if (e is not null)
+			return false;
+		return m.Equals((uint)other);
+	}
+
+	/// <summary>
 	/// Проверяет, равно ли данное число указанному числу типа <see langword="int"/>.
 	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
 	/// </summary>
@@ -644,21 +730,35 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 		return (MantissaOverflow + m << eDiff - 1).Equals(other);
 	}
 
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="double"/>.
+	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(double other) => CompareTo(other) == 0;
+
+	/// <summary>
+	/// Проверяет, равно ли данное число указанному числу типа <see langword="decimal"/>.
+	/// См. описание <see cref="Equals(UnsignedLongReal)"/> для более подробных сведений.
+	/// </summary>
+	public bool Equals(decimal other) => CompareTo(other) == 0;
+
 	public bool Equals(UnsignedLongReal? other) => CompareTo(other) == 0;
 
 	public override bool Equals(object? obj) => obj switch
 	{
 		null => false,
-		byte y => CompareTo((int)y) == 0,
-		short si => CompareTo(si) == 0,
-		ushort usi => CompareTo((int)usi) == 0,
-		int i => CompareTo(i) == 0,
-		uint ui => CompareTo(ui) == 0,
-		long li => CompareTo(li) == 0,
-		ulong uli => CompareTo(uli) == 0,
-		MpzT z => CompareTo(z) == 0,
-		MpuT uz => CompareTo(uz) == 0,
-		UnsignedLongReal ulr => CompareTo(ulr) == 0,
+		byte n => CompareTo((int)n) == 0,
+		short n => CompareTo(n) == 0,
+		ushort n => CompareTo((int)n) == 0,
+		int n => CompareTo(n) == 0,
+		uint n => CompareTo(n) == 0,
+		long n => CompareTo(n) == 0,
+		ulong n => CompareTo(n) == 0,
+		MpzT n => CompareTo(n) == 0,
+		MpuT n => CompareTo(n) == 0,
+		double r => CompareTo(r) == 0,
+		decimal r => CompareTo(r) == 0,
+		UnsignedLongReal r => CompareTo(r) == 0,
 		BigInteger bi => CompareTo(new MpzT(bi)) == 0,
 		IConvertible ic => ic.Equals(this),
 		_ => false,
@@ -707,7 +807,9 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	public static bool IsPow2(UnsignedLongReal value) => value.PopCount() == 1;
 	public static bool IsRealNumber(UnsignedLongReal value) => true;
 	public static bool IsSubnormal(UnsignedLongReal value) => value.e is null;
-	public static bool IsZero(UnsignedLongReal value) => Mpir.MpuCmpSi(value.m, 0) == 0 && value.e is null;
+	/// <summary>Проверяет, является ли данное число нулем (возвращает true или false).</summary>
+	public bool IsZero() => Mpir.MpuCmpSi(m, 0) == 0 && e is null;
+	public static bool IsZero(UnsignedLongReal value) => value.IsZero();
 
 	public static UnsignedLongReal Log2(UnsignedLongReal value)
 	{
@@ -723,19 +825,29 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	public static UnsignedLongReal MinMagnitude(UnsignedLongReal x, UnsignedLongReal y) => x.CompareTo(y) < 0 ? x : y;
 	public static UnsignedLongReal MinMagnitudeNumber(UnsignedLongReal x, UnsignedLongReal y) => x.CompareTo(y) < 0 ? x : y;
 
-	public static UnsignedLongReal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => new(s.ToString());
+	/// <summary>
+	/// Читает число из указанного <see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see>,
+	/// выбрасывая <see cref="FormatException"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s"><see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see> для чтения из него числа.</param>
+	/// <returns>Прочитанное число.</returns>
+	public static UnsignedLongReal Parse(ReadOnlySpan<char> s) => Parse(s, NumberStyles.None, null);
+
+	public static UnsignedLongReal Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
+		Parse(s, NumberStyles.None, provider);
 	public static UnsignedLongReal Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider) =>
-		new(s.ToString());
+		new(MpuT.Parse(s, style, provider));
 
 	/// <summary>
 	/// Читает число из указанной строки, выбрасывая <see cref="FormatException"/> в случае неудачи.
 	/// </summary>
 	/// <param name="s">Строка для чтения из нее числа.</param>
 	/// <returns>Прочитанное число.</returns>
-	public static UnsignedLongReal Parse(string? s) => new(s);
+	public static UnsignedLongReal Parse(string? s) => Parse(s.AsSpan(), NumberStyles.None, null);
 
-	public static UnsignedLongReal Parse(string s, IFormatProvider? provider) => new(s);
-	public static UnsignedLongReal Parse(string s, NumberStyles style, IFormatProvider? provider) => new(s);
+	public static UnsignedLongReal Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), NumberStyles.None, provider);
+	public static UnsignedLongReal Parse(string s, NumberStyles style, IFormatProvider? provider) =>
+		Parse(s.AsSpan(), style, provider);
 	/// <summary>Возвращает количество единиц в двоичном представлении данного числа.</summary>
 	public int PopCount() => m.PopCount() + (e is null ? 0 : 1);
 	public static UnsignedLongReal PopCount(UnsignedLongReal value) => value.PopCount();
@@ -935,20 +1047,17 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 		}
 	}
 
+	/// <summary>
+	/// Пробует прочитать число из указанного <see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see>,
+	/// возвращая <see langword="true"/> в случае успеха и <see langword="false"/> в случае неудачи.
+	/// </summary>
+	/// <param name="s"><see cref="ReadOnlySpan{char}">ReadOnlySpan&lt;char&gt;</see> для чтения из него числа.</param>
+	/// <param name="result">Прочитанное число, или пустое значение (ноль, null и т. д.) в случае неудачи.</param>
+	/// <returns>Булево значение, отражающее, удалось ли прочитать число.</returns>
+	public static bool TryParse(ReadOnlySpan<char> s, [MaybeNullWhen(false)] out UnsignedLongReal result) =>
+		TryParse(s, NumberStyles.None, null, out result);
 	public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out UnsignedLongReal result)
-	{
-		try
-		{
-			result = Parse(s, provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+		[MaybeNullWhen(false)] out UnsignedLongReal result) => TryParse(s, NumberStyles.None, provider, out result);
 
 	public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider,
 		[MaybeNullWhen(false)] out UnsignedLongReal result)
@@ -972,48 +1081,14 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	/// <param name="s">Строка для чтения из нее числа.</param>
 	/// <param name="result">Прочитанное число, или пустое значение (ноль, null и т. д.) в случае неудачи.</param>
 	/// <returns>Булево значение, отражающее, удалось ли прочитать число.</returns>
-	public static bool TryParse(string? s, [MaybeNullWhen(false)] out UnsignedLongReal result)
-	{
-		try
-		{
-			result = Parse(s);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+	public static bool TryParse(string? s, [MaybeNullWhen(false)] out UnsignedLongReal result) =>
+		TryParse(s.AsSpan(), NumberStyles.None, null, out result);
 
-	public static bool TryParse(string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out UnsignedLongReal result)
-	{
-		try
-		{
-			result = Parse(s ?? "", provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+	public static bool TryParse(string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out UnsignedLongReal result) =>
+		TryParse(s.AsSpan(), NumberStyles.None, provider, out result);
 
 	public static bool TryParse(string? s, NumberStyles style, IFormatProvider? provider,
-		[MaybeNullWhen(false)] out UnsignedLongReal result)
-	{
-		try
-		{
-			result = Parse(s ?? "", style, provider);
-			return true;
-		}
-		catch (FormatException)
-		{
-			result = default;
-			return false;
-		}
-	}
+		[MaybeNullWhen(false)] out UnsignedLongReal result) => TryParse(s.AsSpan(), style, provider, out result);
 
 	public static bool TryReadBigEndian(ReadOnlySpan<byte> source, bool isUnsigned, out UnsignedLongReal value)
 	{
@@ -1328,29 +1403,29 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static short operator /(short x, UnsignedLongReal y) => (short)(x / (y & uint.MaxValue));
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(UnsignedLongReal x, short y) => (LongReal)x / y;
+	public static LongReal operator /(UnsignedLongReal x, short y) => ((LongReal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static ushort operator /(ushort x, UnsignedLongReal y) => (ushort)(x / (y & uint.MaxValue));
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static UnsignedLongReal operator /(UnsignedLongReal x, ushort y) => x / (uint)y;
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(int x, UnsignedLongReal y) => x / (LongReal)y;
+	public static LongReal operator /(int x, UnsignedLongReal y) => (x / (LongReal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(UnsignedLongReal x, int y) => (LongReal)x / y;
+	public static LongReal operator /(UnsignedLongReal x, int y) => ((LongReal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static UnsignedLongReal operator /(uint x, UnsignedLongReal y) => x / (y & uint.MaxValue);
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(long x, UnsignedLongReal y) => x / (LongReal)y;
+	public static LongReal operator /(long x, UnsignedLongReal y) => (x / (LongReal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(UnsignedLongReal x, long y) => (LongReal)x / y;
+	public static LongReal operator /(UnsignedLongReal x, long y) => ((LongReal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static UnsignedLongReal operator /(ulong x, UnsignedLongReal y) => new UnsignedLongReal(x) / y;
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static UnsignedLongReal operator /(UnsignedLongReal x, ulong y) => x / new UnsignedLongReal(y);
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(MpzT x, UnsignedLongReal y) => x / (LongReal)y;
+	public static LongReal operator /(MpzT x, UnsignedLongReal y) => (x / (LongReal)y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
-	public static LongReal operator /(UnsignedLongReal x, MpzT y) => (LongReal)x / y;
+	public static LongReal operator /(UnsignedLongReal x, MpzT y) => ((LongReal)x / y).Truncate();
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
 	public static UnsignedLongReal operator /(MpuT x, UnsignedLongReal y) => new UnsignedLongReal(x) / y;
 	/// <inheritdoc cref="operator /(UnsignedLongReal, UnsignedLongReal)"/>
@@ -1705,6 +1780,42 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	}
 
 	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(UnsignedLongReal x, byte y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(UnsignedLongReal x, byte y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(UnsignedLongReal x, byte y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(UnsignedLongReal x, byte y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(UnsignedLongReal x, byte y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(UnsignedLongReal x, byte y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(UnsignedLongReal x, short y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(UnsignedLongReal x, short y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(UnsignedLongReal x, short y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(UnsignedLongReal x, short y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(UnsignedLongReal x, short y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(UnsignedLongReal x, short y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(UnsignedLongReal x, ushort y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(UnsignedLongReal x, ushort y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(UnsignedLongReal x, ushort y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(UnsignedLongReal x, ushort y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(UnsignedLongReal x, ushort y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(UnsignedLongReal x, ushort y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
 	public static bool operator ==(UnsignedLongReal x, int y) => x.CompareTo(y) == 0;
 	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
 	public static bool operator !=(UnsignedLongReal x, int y) => x.CompareTo(y) != 0;
@@ -1777,6 +1888,66 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
 	public static bool operator <(UnsignedLongReal x, MpuT y) => x.CompareTo(y) < 0;
 	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(UnsignedLongReal x, double y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(UnsignedLongReal x, double y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(UnsignedLongReal x, double y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(UnsignedLongReal x, double y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(UnsignedLongReal x, double y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(UnsignedLongReal x, double y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(UnsignedLongReal x, decimal y) => x.CompareTo(y) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(UnsignedLongReal x, decimal y) => x.CompareTo(y) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(UnsignedLongReal x, decimal y) => x.CompareTo(y) >= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(UnsignedLongReal x, decimal y) => x.CompareTo(y) <= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(UnsignedLongReal x, decimal y) => x.CompareTo(y) > 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(UnsignedLongReal x, decimal y) => x.CompareTo(y) < 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(byte x, UnsignedLongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(byte x, UnsignedLongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(byte x, UnsignedLongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(byte x, UnsignedLongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(byte x, UnsignedLongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(byte x, UnsignedLongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(short x, UnsignedLongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(short x, UnsignedLongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(short x, UnsignedLongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(short x, UnsignedLongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(short x, UnsignedLongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(short x, UnsignedLongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(ushort x, UnsignedLongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(ushort x, UnsignedLongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(ushort x, UnsignedLongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(ushort x, UnsignedLongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(ushort x, UnsignedLongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(ushort x, UnsignedLongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
 	public static bool operator ==(int x, UnsignedLongReal y) => y.CompareTo(x) == 0;
 	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
 	public static bool operator !=(int x, UnsignedLongReal y) => y.CompareTo(x) != 0;
@@ -1848,6 +2019,30 @@ public sealed class UnsignedLongReal : IUnsignedLongReal<UnsignedLongReal>
 	public static bool operator >(MpuT x, UnsignedLongReal y) => y.CompareTo(x) < 0;
 	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
 	public static bool operator <(MpuT x, UnsignedLongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(double x, UnsignedLongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(double x, UnsignedLongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(double x, UnsignedLongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(double x, UnsignedLongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(double x, UnsignedLongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(double x, UnsignedLongReal y) => y.CompareTo(x) > 0;
+	/// <inheritdoc cref="operator ==(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator ==(decimal x, UnsignedLongReal y) => y.CompareTo(x) == 0;
+	/// <inheritdoc cref="operator !=(UnsignedLongReal?, UnsignedLongReal?)"/>
+	public static bool operator !=(decimal x, UnsignedLongReal y) => y.CompareTo(x) != 0;
+	/// <inheritdoc cref="operator }=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >=(decimal x, UnsignedLongReal y) => y.CompareTo(x) <= 0;
+	/// <inheritdoc cref="operator {=(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <=(decimal x, UnsignedLongReal y) => y.CompareTo(x) >= 0;
+	/// <inheritdoc cref="operator }(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator >(decimal x, UnsignedLongReal y) => y.CompareTo(x) < 0;
+	/// <inheritdoc cref="operator {(UnsignedLongReal, UnsignedLongReal)"/>
+	public static bool operator <(decimal x, UnsignedLongReal y) => y.CompareTo(x) > 0;
 	public static bool operator ==(UnsignedLongReal? x, UnsignedLongReal? y) => x?.CompareTo(y) == 0;
 	public static bool operator !=(UnsignedLongReal? x, UnsignedLongReal? y) => x?.CompareTo(y) != 0;
 	public static bool operator >=(UnsignedLongReal x, UnsignedLongReal y) => x.CompareTo(y) >= 0;

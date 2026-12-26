@@ -8,6 +8,8 @@
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Platforms>AnyCPU</Platforms>
 		<TargetFrameworkProfile />
+		<DebugType>portable</DebugType>
+		<WarningLevel>8</WarningLevel>
 	</PropertyGroup>
 	<ItemGroup Condition="'$(Platform)' == 'x86'">
 		<Content Include="xmpir32.dll">
@@ -21,6 +23,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\NStar.Dictionaries\NStar.Dictionaries.csproj" />
-		<ProjectReference Include="..\NStar.Linq\NStar.Linq.csproj" />
+		<ProjectReference Include="..\NStar.ExtLinq\NStar.ExtLinq.csproj" />
 	</ItemGroup>
 </Project>

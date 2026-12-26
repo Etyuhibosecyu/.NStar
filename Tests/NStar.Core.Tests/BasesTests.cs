@@ -138,7 +138,7 @@ public record class BaseListTests<T, TCertain>(TCertain TestCollection, Immutabl
 			}
 			array = a.ToArray();
 			array2 = [.. b];
-			Assert.IsTrue(RedStarLinq.Equals(array, array2));
+			Assert.IsTrue(RedStarSoftLinq.Equals(array, array2));
 			Assert.IsTrue(E.SequenceEqual(array, array2));
 		}
 	}
@@ -162,7 +162,7 @@ public record class BaseListTests<T, TCertain>(TCertain TestCollection, Immutabl
 				b.Add(elem);
 			}
 			a.TrimExcess();
-			Assert.IsTrue(RedStarLinq.Equals(a, b));
+			Assert.IsTrue(RedStarSoftLinq.Equals(a, b));
 			Assert.IsTrue(E.SequenceEqual(a, b));
 		}
 	}
@@ -303,22 +303,22 @@ public record class BaseStringIndexableTests<TCertain>(TCertain TestCollection, 
 			var method = typeof(TCertain).GetConstructor([typeof(string[])]);
 			var a = method?.Invoke([array]) as TCertain ?? throw new InvalidOperationException();
 			b = [.. a];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.Append(b, random.Next(1000).ToString("D3"))];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.Skip(b, 1)];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.Prepend(b, random.Next(1000).ToString("D3"))];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.SkipLast(b, 1)];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.Append(E.SkipLast(b, 1), random.Next(1000).ToString("D3"))];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 			b = [.. E.Prepend(E.Skip(b, 1), random.Next(1000).ToString("D3"))];
-			Assert.AreEqual(RedStarLinq.Equals(a, b), a.Equals(b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), a.Equals(b));
 #pragma warning disable IDE0028 // Упростите инициализацию коллекции
 			b = new G.List<string>();
-			Assert.AreEqual(RedStarLinq.Equals(a, b), E.SequenceEqual(a, b));
+			Assert.AreEqual(RedStarSoftLinq.Equals(a, b), E.SequenceEqual(a, b));
 #pragma warning restore IDE0028 // Упростите инициализацию коллекции
 		}
 		Assert.IsFalse(TestCollection.Equals((G.IEnumerable<string>)null!));

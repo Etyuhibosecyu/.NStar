@@ -1,6 +1,6 @@
 ﻿global using NStar.Mpir;
 global using NStar.Core;
-global using NStar.Linq;
+global using NStar.ExtLinq;
 global using System;
 global using System.Numerics;
 global using static NStar.Core.Extents;
@@ -9,7 +9,7 @@ global using G = System.Collections.Generic;
 
 namespace NStar.MathLib.Extras;
 
-public static class RedStarLinqMathExtras
+public static class RedStarSoftLinqMathExtras
 {
 	internal static readonly Random random = new();
 
@@ -2119,7 +2119,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2134,8 +2134,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2147,7 +2147,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2162,8 +2162,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2206,7 +2206,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2221,8 +2221,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2234,7 +2234,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2249,8 +2249,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2365,7 +2365,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2380,8 +2380,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2393,7 +2393,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2408,8 +2408,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2452,7 +2452,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2467,8 +2467,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2480,7 +2480,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2495,8 +2495,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2623,7 +2623,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2638,8 +2638,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2651,7 +2651,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2666,8 +2666,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2710,7 +2710,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2725,8 +2725,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2738,7 +2738,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -2753,8 +2753,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2796,7 +2796,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list)
 		{
 			var length = list.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = T.Zero;
 			var j = 0;
 			T f;
@@ -2811,8 +2811,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = item) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -2824,7 +2824,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = T.Zero;
 			var j = 0;
 			T f;
@@ -2839,8 +2839,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = item) > indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -3335,12 +3335,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3355,12 +3355,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3375,12 +3375,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3395,12 +3395,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3415,12 +3415,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3435,12 +3435,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3455,12 +3455,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3475,12 +3475,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3495,12 +3495,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3515,12 +3515,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3535,12 +3535,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3555,12 +3555,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexesOf(list_.Median());
 		}
 		else
@@ -3804,7 +3804,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -3819,8 +3819,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -3832,7 +3832,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -3847,8 +3847,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -3891,7 +3891,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -3906,8 +3906,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -3919,7 +3919,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list3)
 		{
 			var length = list3.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = TResult.Zero;
 			var j = 0;
 			TResult f;
@@ -3934,8 +3934,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = function(item, i)) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -3977,7 +3977,7 @@ public static class RedStarLinqMathExtras
 		if (source is G.IList<T> list)
 		{
 			var length = list.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = T.Zero;
 			var j = 0;
 			T f;
@@ -3992,8 +3992,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = item) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -4005,7 +4005,7 @@ public static class RedStarLinqMathExtras
 		else if (source is G.IReadOnlyList<T> list2)
 		{
 			var length = list2.Count;
-			var result = RedStarLinq.EmptyList<int>(length);
+			var result = RedStarSoftLinq.EmptyList<int>(length);
 			var indicator = T.Zero;
 			var j = 0;
 			T f;
@@ -4020,8 +4020,8 @@ public static class RedStarLinqMathExtras
 				else if ((f = item) < indicator)
 				{
 					indicator = f;
-					result[j = 0] = i;
-					j++;
+					result[0] = i;
+					j = 1;
 				}
 				else if (f == indicator)
 					result[j++] = i;
@@ -4359,12 +4359,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else
@@ -4379,12 +4379,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else
@@ -4399,12 +4399,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else
@@ -4419,12 +4419,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Mean());
 		}
 		else
@@ -4439,13 +4439,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4462,13 +4462,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4485,13 +4485,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4508,13 +4508,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4531,13 +4531,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4554,13 +4554,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.IndexOf(value);
 		}
@@ -4577,7 +4577,7 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -4586,7 +4586,7 @@ public static class RedStarLinqMathExtras
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -4609,7 +4609,7 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -4618,7 +4618,7 @@ public static class RedStarLinqMathExtras
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -4792,12 +4792,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4812,12 +4812,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4832,12 +4832,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4852,12 +4852,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4872,12 +4872,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4892,12 +4892,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4912,12 +4912,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4932,12 +4932,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4952,12 +4952,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4972,12 +4972,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -4992,12 +4992,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -5012,12 +5012,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.IndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.IndexOf(list_.Median());
 		}
 		else
@@ -5708,12 +5708,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else
@@ -5725,12 +5725,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else
@@ -5742,12 +5742,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else
@@ -5759,12 +5759,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Mean());
 		}
 		else
@@ -5776,13 +5776,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5795,13 +5795,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (int)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5814,13 +5814,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5833,13 +5833,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (uint)(list_.Sum(x => (long)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5852,13 +5852,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5871,13 +5871,13 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var value = (long)(list_.Sum(x => (MpzT)x) / Max(list_.Length, 1));
 			return list_.LastIndexOf(value);
 		}
@@ -5890,7 +5890,7 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -5899,7 +5899,7 @@ public static class RedStarLinqMathExtras
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -5915,7 +5915,7 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -5924,7 +5924,7 @@ public static class RedStarLinqMathExtras
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			var sum = list_.Sum();
 			var value = sum / Max(list_.Length, 1);
 			if (value * list_.Length != sum)
@@ -6066,12 +6066,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6083,12 +6083,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6100,12 +6100,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6117,12 +6117,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6134,12 +6134,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6151,12 +6151,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6168,12 +6168,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6185,12 +6185,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6202,12 +6202,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6219,12 +6219,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6236,12 +6236,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6253,12 +6253,12 @@ public static class RedStarLinqMathExtras
 		ArgumentNullException.ThrowIfNull(function);
 		if (source is G.IList<T> list2)
 		{
-			var list_ = RedStarLinq.Convert(list2.GetSlice(), function);
+			var list_ = RedStarSoftLinq.Convert(list2.GetSlice(), function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else if (source is G.IReadOnlyList<T> list3)
 		{
-			var list_ = RedStarLinq.Convert(list3, function);
+			var list_ = RedStarSoftLinq.Convert(list3, function);
 			return list_.LastIndexOf(list_.Median());
 		}
 		else
@@ -6683,6 +6683,9 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning disable S1244
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 	public static List<T> FindAllMax<T>(this ReadOnlySpan<T> source, Func<T, double> function)
 	{
 		ArgumentNullException.ThrowIfNull(function);
@@ -7875,12 +7878,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -7899,12 +7902,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -7923,12 +7926,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -7947,12 +7950,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -7971,12 +7974,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -7995,12 +7998,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8019,12 +8022,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8043,12 +8046,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8067,12 +8070,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8091,12 +8094,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8115,12 +8118,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8139,12 +8142,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function)
+	public static int FindLastMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8163,12 +8166,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8187,12 +8190,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8211,12 +8214,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8235,12 +8238,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8259,12 +8262,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8283,12 +8286,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8307,12 +8310,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8331,12 +8334,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8355,12 +8358,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8379,12 +8382,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8403,12 +8406,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -8427,12 +8430,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function)
+	public static int FindLastMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = length - 1; i >= 0; i--)
 		{
@@ -9027,12 +9030,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9051,12 +9054,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9075,12 +9078,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9099,12 +9102,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9123,12 +9126,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9147,12 +9150,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9171,12 +9174,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9195,12 +9198,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9219,12 +9222,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9243,12 +9246,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9267,12 +9270,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9291,12 +9294,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function)
+	public static int FindMaxIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9315,12 +9318,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9339,12 +9342,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, decimal> function, out decimal indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		decimal indicator = 0;
+		indicator = 0;
 		decimal f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9363,12 +9366,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9387,12 +9390,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, double> function, out double indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		double indicator = 0;
+		indicator = 0;
 		double f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9411,12 +9414,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9435,12 +9438,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, int> function, out int indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = 0;
+		indicator = 0;
 		int f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9459,12 +9462,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9483,12 +9486,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, uint> function, out uint indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		uint indicator = 0;
+		indicator = 0;
 		uint f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9507,12 +9510,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9531,12 +9534,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, long> function, out long indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		long indicator = 0;
+		indicator = 0;
 		long f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9555,12 +9558,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = 0; i < length; i++)
 		{
@@ -9579,12 +9582,12 @@ public static class RedStarLinqMathExtras
 		return result;
 	}
 
-	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function)
+	public static int FindMinIndex<T>(this ReadOnlySpan<T> source, Func<T, int, MpzT> function, out MpzT indicator)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
 		var result = -1;
-		var indicator = MpzT.Zero;
+		indicator = MpzT.Zero;
 		MpzT f;
 		for (var i = 0; i < length; i++)
 		{
@@ -11779,7 +11782,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		decimal f;
@@ -11794,8 +11797,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11809,7 +11812,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		decimal f;
@@ -11824,8 +11827,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11839,7 +11842,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		double f;
@@ -11854,8 +11857,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11869,7 +11872,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		double f;
@@ -11884,8 +11887,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11899,7 +11902,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		int f;
@@ -11914,8 +11917,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11929,7 +11932,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		int f;
@@ -11944,8 +11947,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11959,7 +11962,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		uint f;
@@ -11974,8 +11977,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -11989,7 +11992,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		uint f;
@@ -12004,8 +12007,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12019,7 +12022,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		long f;
@@ -12034,8 +12037,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12049,7 +12052,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		long f;
@@ -12064,8 +12067,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12079,7 +12082,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		MpzT f;
@@ -12094,8 +12097,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12109,7 +12112,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		MpzT f;
@@ -12124,8 +12127,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12139,7 +12142,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		decimal f;
@@ -12154,8 +12157,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12169,7 +12172,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		decimal f;
@@ -12184,8 +12187,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12199,7 +12202,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		double f;
@@ -12214,8 +12217,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12229,7 +12232,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		double f;
@@ -12244,8 +12247,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12259,7 +12262,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		int f;
@@ -12274,8 +12277,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12289,7 +12292,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		int f;
@@ -12304,8 +12307,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12319,7 +12322,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		uint f;
@@ -12334,8 +12337,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12349,7 +12352,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		uint f;
@@ -12364,8 +12367,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12379,7 +12382,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		long f;
@@ -12394,8 +12397,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12409,7 +12412,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		long f;
@@ -12424,8 +12427,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12439,7 +12442,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		MpzT f;
@@ -12454,8 +12457,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12469,7 +12472,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		indicator = 0;
 		var j = 0;
 		MpzT f;
@@ -12484,8 +12487,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12499,7 +12502,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -12514,8 +12517,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12529,7 +12532,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -12544,8 +12547,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12559,7 +12562,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -12574,8 +12577,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12589,7 +12592,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -12604,8 +12607,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12619,7 +12622,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -12634,8 +12637,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12649,7 +12652,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -12664,8 +12667,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12679,7 +12682,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -12694,8 +12697,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12709,7 +12712,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -12724,8 +12727,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12739,7 +12742,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -12754,8 +12757,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12769,7 +12772,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -12784,8 +12787,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12799,7 +12802,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -12814,8 +12817,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12829,7 +12832,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -12844,8 +12847,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12858,7 +12861,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<decimal> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -12873,8 +12876,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12887,7 +12890,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<double> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -12902,8 +12905,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12916,7 +12919,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<int> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -12931,8 +12934,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12945,7 +12948,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<uint> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -12960,8 +12963,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -12974,7 +12977,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<long> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -12989,8 +12992,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13003,7 +13006,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMax(this ReadOnlySpan<MpzT> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -13018,8 +13021,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) > indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13261,7 +13264,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -13276,8 +13279,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13291,7 +13294,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -13306,8 +13309,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13321,7 +13324,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -13336,8 +13339,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13351,7 +13354,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -13366,8 +13369,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13376,12 +13379,15 @@ public static class RedStarLinqMathExtras
 		result.TrimExcess();
 		return result;
 	}
+#pragma warning disable IDE0079 // Удалить ненужное подавление
+#pragma warning restore S1244
+#pragma warning restore IDE0079 // Удалить ненужное подавление
 
 	public static List<int> IndexesOfMin<T>(this ReadOnlySpan<T> source, Func<T, int> function)
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -13396,8 +13402,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13411,7 +13417,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -13426,8 +13432,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13441,7 +13447,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -13456,8 +13462,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13471,7 +13477,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -13486,8 +13492,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13501,7 +13507,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -13516,8 +13522,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13531,7 +13537,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -13546,8 +13552,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13561,7 +13567,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -13576,8 +13582,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13591,7 +13597,7 @@ public static class RedStarLinqMathExtras
 	{
 		ArgumentNullException.ThrowIfNull(function);
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -13606,8 +13612,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = function(item, i)) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13620,7 +13626,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<decimal> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		decimal indicator = 0;
 		var j = 0;
 		decimal f;
@@ -13635,8 +13641,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13649,7 +13655,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<double> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		double indicator = 0;
 		var j = 0;
 		double f;
@@ -13664,8 +13670,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13678,7 +13684,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<int> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = 0;
 		var j = 0;
 		int f;
@@ -13693,8 +13699,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13707,7 +13713,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<uint> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		uint indicator = 0;
 		var j = 0;
 		uint f;
@@ -13722,8 +13728,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13736,7 +13742,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<long> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		long indicator = 0;
 		var j = 0;
 		long f;
@@ -13751,8 +13757,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;
@@ -13765,7 +13771,7 @@ public static class RedStarLinqMathExtras
 	public static List<int> IndexesOfMin(this ReadOnlySpan<MpzT> source)
 	{
 		var length = source.Length;
-		var result = RedStarLinq.EmptyList<int>(length);
+		var result = RedStarSoftLinq.EmptyList<int>(length);
 		var indicator = MpzT.Zero;
 		var j = 0;
 		MpzT f;
@@ -13780,8 +13786,8 @@ public static class RedStarLinqMathExtras
 			else if ((f = item) < indicator)
 			{
 				indicator = f;
-				result[j = 0] = i;
-				j++;
+				result[0] = i;
+				j = 1;
 			}
 			else if (f == indicator)
 				result[j++] = i;

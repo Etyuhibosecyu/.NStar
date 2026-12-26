@@ -6,7 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace NStar.RemoveDoubles;
 
-public static class RedStarLinqRemoveDoubles
+public static class RedStarRemoveDoubles
 {
 	public static List<T> RemoveDoubles<T, TResult>(this G.IEnumerable<T> source, Func<T, TResult> function)
 	{

@@ -38,7 +38,7 @@ public readonly record struct Chain(int Start, int Length) : IReadOnlyList<int>
 	public readonly List<int> ToList()
 	{
 		var start = Start;
-		var list = RedStarLinq.EmptyList<int>(Length);
+		var list = RedStarSoftLinq.EmptyList<int>(Length);
 		if (Length >= 256)
 			Parallel.For(0, Length, i => list[i] = start + i);
 		else
